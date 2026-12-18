@@ -1,0 +1,102 @@
+[size=5][b]Defilade — Tradução PT-BR Completa (v0.2.0)[/b][/size]
+
+Tradução [b]100% em português brasileiro (PT-BR)[/b] para [b]Defilade[/b] (Steam, Windows x64 — buildid [b]27483321[/b]), aplicada em tempo de execução [b]sem modificar nenhum arquivo original do jogo[/b].
+
+[line]
+
+[size=4][b]Principais Recursos[/b][/size]
+[list]
+[*][b]Cobertura 100% PT-BR:[/b] 12.583 strings de interface e scripts + 3.117 padrões dinâmicos em tempo de execução + legendas do tutorial e do instrutor.
+[*][b]Seletor de idioma nativo em Opções -> Idioma:[/b] botão [b]PORTUGUÊS[/b] com a bandeira do Brasil ao lado de [b]ENGLISH[/b] e [b]简体中文[/b], alternando o idioma em tempo real [b]sem reiniciar o jogo[/b].
+[*][b]Auto-layout universal de UI:[/b] proteção contra estouro e corte de texto na HUD tática e menus (dimensionamento proporcional de botões, quebra de linhas para toggles e autoajuste de fonte nos controles).
+[*][b]Zero arquivos originais alterados:[/b] [b]Defilade.exe[/b] e [b]Defilade.pck[/b] permanecem intactos — totalmente seguro para multiplayer, replays, conquistas e atualizações do Steam.
+[*][b]Privacidade / Telemetria:[/b] o envio de relatórios Sentry é desativado automaticamente enquanto o mod estiver ativo.
+[*][b]Open-Source (MIT):[/b] código-fonte completo do loader, scripts e dicionário disponíveis no GitHub.
+[/list]
+
+[line]
+
+[size=4][b]Instalação[/b][/size]
+
+[b]Instalação Manual (Recomendada):[/b]
+[list=1]
+[*]Baixe [b]Defilade_ptBR-win64-v0.2.0.zip[/b] na aba [b]Files[/b] (~935 KB).
+[*]Abra a pasta de instalação do Defilade (no Steam: clique com o botão direito em [b]Defilade[/b] -> [b]Gerenciar[/b] -> [b]Explorar arquivos locais[/b]).
+[*]Extraia o conteúdo do arquivo [b].zip[/b] diretamente na pasta raiz do jogo (onde está [b]Defilade.exe[/b]).
+[*]Verifique se ficaram lado a lado na pasta do jogo:
+[code]Defilade.exe
+Defilade.pck
+hid.dll
+defilade_ptbr\  (pasta contendo os scripts e arquivos .json da tradução)[/code]
+[*]Inicie o jogo normalmente pelo Steam.
+[/list]
+
+[i]Nota para quem usa o repositório completo do GitHub:[/i] também há scripts PowerShell automatizados ([b]install.ps1[/b] e [b]uninstall.ps1[/b]) que localizam a biblioteca Steam automaticamente.
+
+[line]
+
+[size=4][b]Como Trocar o Idioma no Jogo[/b][/size]
+[list=1]
+[*]Acesse [b]Opções[/b] ([i]Options[/i]).
+[*]Na opção [b]Idioma[/b] ([i]Language[/i]), escolha entre [b]ENGLISH[/b], [b]简体中文[/b] ou [b]PORTUGUÊS[/b] (bandeira do Brasil).
+[*]A troca é instantânea (sem reiniciar) e salva automaticamente em [b]defilade_ptbr\config.cfg[/b].
+[/list]
+
+Se preferir alterar manualmente antes de abrir o jogo, edite [b]defilade_ptbr\config.cfg[/b]:
+[code]lang = "pt_BR"   ; valores aceitos: "pt_BR", "en", "zh_CN"[/code]
+
+[line]
+
+[size=4][b]Compatibilidade e Segurança[/b][/size]
+[list]
+[*][b]Versão testada:[/b] Defilade Steam Windows x64 — buildid [b]27483321[/b].
+[*][b]Multiplayer e Replays:[/b] seguros. O mod aplica apenas o overlay de tradução e layout visual no cache do usuário ([i]%APPDATA%\Godot\app_userdata\Defilade\defilade_ptbr[/i]), sem alterar a lógica de simulação ou arquivos originais.
+[*][b]Incompatibilidade conhecida:[/b] não use em conjunto com outros mods que também instalem um arquivo [b]hid.dll[/b] na pasta do jogo (como [i]Defilade_zh[/i] ou [i]Defilade_ru[/i]). Remova o [b]hid.dll[/b] anterior antes de instalar.
+[*][b]Linux / Steam Deck (Proton):[/b] adicione o comando abaixo nas Opções de Inicialização do jogo no Steam:
+[code]WINEDLLOVERRIDES="hid=n,b" %COMMAND%[/code]
+[*][b]Integridade do arquivo (SHA-256):[/b]
+[code]61c777623eebe1df4a4ea9b3a15ee1f7b40cbc21948fc38740037149ea5abb2c  Defilade_ptBR-win64-v0.2.0.zip[/code]
+[*][b]Falsos positivos de antivírus:[/b] [b]hid.dll[/b] é um proxy leve compilado em código aberto que encaminha as 47 exportações do [b]System32\hid.dll[/b] e importa apenas [b]KERNEL32.dll[/b].
+[/list]
+
+[line]
+
+[size=4][b]Desinstalação[/b][/size]
+[list=1]
+[*]Feche o jogo.
+[*]Exclua [b]hid.dll[/b] e a pasta [b]defilade_ptbr\[/b] da pasta de instalação do Defilade.
+[*](Opcional) Exclua a pasta de cache em:
+[code]%APPDATA%\Godot\app_userdata\Defilade\defilade_ptbr[/code]
+[/list]
+
+[line]
+
+[size=4][b]Solução de Problemas[/b][/size]
+[spoiler]
+[list]
+[*][b]O jogo abre em inglês:[/b] confirme que [b]hid.dll[/b] e [b]defilade_ptbr\[/b] estão diretamente ao lado de [b]Defilade.exe[/b] (e não dentro de uma subpasta extra) e que [b]config.cfg[/b] tem [i]enabled = true[/i] e [i]lang = "pt_BR"[/i].
+[*][b]Textos estranhos após atualização do Defilade:[/b] feche o jogo, remova a pasta de cache abaixo e abra novamente para recriar o cache:
+[code]%APPDATA%\Godot\app_userdata\Defilade\defilade_ptbr[/code]
+[*][b]Reportar erro de tradução ou texto cortado:[/b] abra uma issue no repositório do GitHub (ou deixe um comentário na aba [b]Bugs[/b] / [b]Posts[/b]) informando a tela e, se possível, um print.
+[/list]
+[/spoiler]
+
+[line]
+
+[size=4][b]Changelog[/b][/size]
+[b]v0.2.0[/b]
+[list]
+[*]Adicionado seletor de idioma nativo em [b]Opções -> Idioma[/b] com botão [b]PORTUGUÊS[/b] (ícone da bandeira do Brasil) e troca dinâmica sem reiniciar.
+[*]Adicionado sistema universal de auto-layout e proteção contra estouro de texto (botões proporcionais na HUD, quebra de linhas em toggles e autoajuste de fonte em controles).
+[*]Tradução completa revisada para o buildid [b]27483321[/b] (12.583 strings + 3.117 padrões dinâmicos + legendas do tutorial e instrutor).
+[/list]
+
+[line]
+
+[size=4][b]Código-Fonte, Créditos e Licença[/b][/size]
+[list]
+[*][b]Repositório oficial (GitHub):[/b] [url=https://github.com/leulfonseca/defilade-ptbr]github.com/leulfonseca/defilade-ptbr[/url]
+[*][b]Base técnica:[/b] loader e arquitetura de tradução em tempo de execução adaptados de [url=https://github.com/Minidoracat/Defilade_zh]Minidoracat/Defilade_zh[/url] sob licença [b]MIT[/b].
+[*][b]Licença:[/b] [b]MIT License[/b] (veja [b]defilade_ptbr\LICENSE[/b]).
+[*][b]Defilade[/b] é desenvolvido pela [b]RBGames[/b]. Projeto comunitário sem afiliação oficial.
+[/list]

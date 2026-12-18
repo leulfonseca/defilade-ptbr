@@ -1,0 +1,872 @@
+[
+  {
+    "id": "perf_disabled_count",
+    "regex": "^SWITCHED OFF: (.+) · \\+(\\d+) MORE$",
+    "replace_pt_BR": "DESATIVADO: $t1 · +$2 MAIS",
+    "tests": {
+      "match": [
+        {
+          "in": "SWITCHED OFF: SHADOWS · +3 MORE"
+        }
+      ],
+      "no_match": [
+        "SHADOWS · +3 MORE",
+        "SWITCHED OFF: SHADOWS"
+      ]
+    },
+    "key": "SWITCHED"
+  },
+  {
+    "id": "clip_size_time",
+    "regex": "^(\\d+(?:\\.\\d+)? [MG]B  ·  )(.+)$",
+    "replace_pt_BR": "$1$T2",
+    "tests": {
+      "match": [
+        {
+          "in": "42 MB  ·  just now"
+        },
+        {
+          "in": "1.2 GB  ·  3 hours ago"
+        }
+      ],
+      "no_match": [
+        "RED  ·  just now",
+        "42 MB"
+      ]
+    },
+    "contains": "B  ·  "
+  },
+  {
+    "id": "hunt_seat",
+    "regex": "^(BLUE|YELLOW|GREEN|CYAN|PURPLE|RED|WHITE|ORANGE|MAGENTA|GREY)(  |      )(you|AI|empty)((?:  |      )?)(\\d+(?: men)?)?$",
+    "replace_pt_BR": "$T1$2$t3$4$t5",
+    "tests": {
+      "match": [
+        {
+          "in": "BLUE      you      40 men"
+        },
+        {
+          "in": "RED  AI  24"
+        },
+        {
+          "in": "GREEN      empty"
+        }
+      ],
+      "no_match": [
+        "BLUE      Name      40 men",
+        "RED joined",
+        "RED YOU"
+      ]
+    },
+    "contains": "  "
+  },
+  {
+    "id": "reserve_vehicle",
+    "regex": "^(1) VEHICLE$",
+    "replace_pt_BR": "$1 VEÍCULO",
+    "tests": {
+      "match": [
+        {
+          "in": "1 VEHICLE",
+          "pt_BR": "1 VEÍCULO"
+        }
+      ],
+      "no_match": [
+        "ONE VEHICLE",
+        "1 VEHICLE HERE"
+      ]
+    },
+    "key": "VEHICLE"
+  },
+  {
+    "id": "reserve_drives",
+    "regex": "^(\\d+) VEHICLES? DRIVES? HERE$",
+    "replace_pt_BR": "$1 VEÍCULO(S) SEGUEM PARA CÁ",
+    "tests": {
+      "match": [
+        {
+          "in": "1 VEHICLE DRIVES HERE",
+          "pt_BR": "1 VEÍCULO(S) SEGUEM PARA CÁ"
+        },
+        {
+          "in": "2 VEHICLES DRIVE HERE",
+          "pt_BR": "2 VEÍCULO(S) SEGUEM PARA CÁ"
+        }
+      ],
+      "no_match": [
+        "1 SOLDIER DRIVES HERE",
+        "2 VEHICLES HERE"
+      ]
+    },
+    "key": "HERE"
+  },
+  {
+    "id": "men_remaining",
+    "regex": "^(\\d+) (?:MEN|MAN) LEFT$",
+    "replace_pt_BR": "$1 RESTANTES",
+    "tests": {
+      "match": [
+        {
+          "in": "2 MEN LEFT",
+          "pt_BR": "2 RESTANTES"
+        }
+      ],
+      "no_match": [
+        "Bob LEFT",
+        "LEFT"
+      ]
+    },
+    "key": "LEFT"
+  },
+  {
+    "id": "aar_plan",
+    "regex": "^(A LOOK AT|RAID|ASSAULT|ARMOUR AT|AIR ASSAULT ON|ALL IN ON) ([A-Z0-9 \\-]+)$",
+    "replace_pt_BR": "$T1 $T2",
+    "tests": {
+      "match": [
+        {
+          "in": "A LOOK AT POINT A"
+        },
+        {
+          "in": "ASSAULT THE FARM"
+        }
+      ],
+      "no_match": [
+        "ASSAULT Bob",
+        "RAID",
+        "Bob THE FARM"
+      ]
+    },
+    "contains": " "
+  },
+  {
+    "id": "squad_contact_place",
+    "contains": "! ",
+    "regex": "^((?:FRONT|REAR)(?: LEFT| RIGHT)?|LEFT|RIGHT)! ([A-Z '’-]+)!$",
+    "replace_pt_BR": "$T1! $T2!",
+    "tests": {
+      "match": [
+        {
+          "in": "FRONT LEFT! IN THE TRENCH!"
+        }
+      ],
+      "no_match": [
+        "Bob! IN THE TRENCH!",
+        "FRONT LEFT!"
+      ]
+    }
+  },
+  {
+    "id": "squad_alternate_route",
+    "contains": "! ",
+    "regex": "^([A-Z '’-]+), (LEFT|RIGHT)! ([A-Z '’-]+)!$",
+    "replace_pt_BR": "$T1, $T2! $T3!",
+    "tests": {
+      "match": [
+        {
+          "in": "SARGE, LEFT! USE THE WALLS!"
+        }
+      ],
+      "no_match": [
+        "Bob, LEFT! USE THE WALLS!",
+        "SARGE, LEFT!"
+      ]
+    }
+  },
+  {
+    "id": "quick_match_search_count",
+    "key": "FINDING",
+    "regex": "^(FINDING (?:1V1|2V2)  ·  (?:ANY GAME|SKIRMISH RTS|FRONTLINES)  ·  (?:AUTO|NEARBY|WORLDWIDE)  ·  \\d+:\\d{2})(  ·  \\d+ searching)$",
+    "replace_pt_BR": "$T1$T2",
+    "tests": {
+      "match": [
+        {
+          "in": "FINDING 2V2  ·  SKIRMISH RTS  ·  WORLDWIDE  ·  11:37  ·  12 searching"
+        }
+      ],
+      "no_match": [
+        "FINDING 1V1  ·  ANY GAME  ·  AUTO  ·  0:05",
+        "FINDING Bob  ·  2 searching"
+      ]
+    }
+  },
+  {
+    "id": "quick_match_clock",
+    "contains": "     ",
+    "regex": "^(\\d+:\\d{2}     )(.+?)((?:     \\d+ searching)?)$",
+    "replace_pt_BR": "$1$T2$t3",
+    "tests": {
+      "match": [
+        {
+          "in": "0:09     Looking for a 1v1 on Steam ..."
+        },
+        {
+          "in": "12:09     In a room: waiting for 1 more player ...     3 searching"
+        },
+        {
+          "in": "3:36     In a room: waiting for 2 more players ...     2 searching"
+        }
+      ],
+      "no_match": [
+        "0:09  Opening a room ...",
+        "Player     2 searching"
+      ]
+    }
+  },
+  {
+    "id": "quick_match_choice",
+    "contains": "  ·  ",
+    "regex": "^(1V1|2V2)  ·  (ANY GAME|SKIRMISH RTS|FRONTLINES)$",
+    "replace_pt_BR": "$1  ·  $T2",
+    "tests": {
+      "match": [
+        {
+          "in": "1V1  ·  ANY GAME"
+        },
+        {
+          "in": "2V2  ·  FRONTLINES"
+        }
+      ],
+      "no_match": [
+        "1V1  ·  Alice",
+        "2v2  ·  CLASSIC"
+      ]
+    }
+  },
+  {
+    "id": "quick_match_again",
+    "key": "AGAIN",
+    "regex": "^(PLAY AGAIN  )(1V1|2V2)$",
+    "replace_pt_BR": "$T1$2",
+    "tests": {
+      "match": [
+        {
+          "in": "PLAY AGAIN  1V1"
+        }
+      ],
+      "no_match": [
+        "PLAY AGAIN  Bob",
+        "PLAY AGAIN"
+      ]
+    }
+  },
+  {
+    "id": "lobby_occupancy",
+    "key": "in",
+    "regex": "^(PvP|CO-OP)   ·   (\\d+(?: of \\d+)? in)$",
+    "replace_pt_BR": "$T1   ·   $T2",
+    "tests": {
+      "match": [
+        {
+          "in": "CO-OP   ·   1 of 2 in"
+        },
+        {
+          "in": "PvP   ·   2 in"
+        }
+      ],
+      "no_match": [
+        "RED   ·   3 in",
+        "CO-OP   ·   1 of 2"
+      ]
+    }
+  },
+  {
+    "id": "lobby_password",
+    "key": "password",
+    "regex": "^((?:(?:PvP|CO-OP)   ·   )?\\d+ of \\d+ in)   ·   (password)$",
+    "replace_pt_BR": "$T1   ·   $T2",
+    "tests": {
+      "match": [
+        {
+          "in": "PvP   ·   2 of 4 in   ·   password"
+        },
+        {
+          "in": "2 of 4 in   ·   password"
+        }
+      ],
+      "no_match": [
+        "Alice   ·   password",
+        "4 of 4 in"
+      ]
+    }
+  },
+  {
+    "id": "lobby_second_side",
+    "key": "II",
+    "regex": "^(WEST|EAST) II$",
+    "replace_pt_BR": "$T1 II",
+    "tests": {
+      "match": [
+        {
+          "in": "EAST II"
+        }
+      ],
+      "no_match": [
+        "PLAYER II",
+        "WEST III"
+      ]
+    }
+  },
+  {
+    "id": "lobby_two_sides",
+    "key": "and",
+    "regex": "^(WEST|EAST|REBELS|MILITIA)( II)? and (WEST|EAST|REBELS|MILITIA)( II)?$",
+    "replace_pt_BR": "$T1$2 e $T3$4",
+    "tests": {
+      "match": [
+        {
+          "in": "WEST and EAST"
+        }
+      ],
+      "no_match": [
+        "Alice and Bob",
+        "WEST and Player"
+      ]
+    }
+  },
+  {
+    "id": "lobby_three_sides",
+    "key": "and",
+    "regex": "^(WEST|EAST|REBELS|MILITIA)( II)? and (WEST|EAST|REBELS|MILITIA)( II)? and (WEST|EAST|REBELS|MILITIA)( II)?$",
+    "replace_pt_BR": "$T1$2, $T3$4 e $T5$6",
+    "tests": {
+      "match": [
+        {
+          "in": "WEST II and EAST and REBELS"
+        }
+      ],
+      "no_match": [
+        "WEST and EAST",
+        "A and B and C"
+      ]
+    }
+  },
+  {
+    "id": "lobby_more_sides",
+    "key": "and",
+    "regex": "^((?:[A-Z]+(?: II)? and ){1,2}[A-Z]+(?: II)?) and ([A-Z]+(?: II)? and [A-Z]+(?: II)?)$",
+    "replace_pt_BR": "$T1, $T2",
+    "tests": {
+      "match": [
+        {
+          "in": "EAST and REBELS and WEST II and EAST II"
+        },
+        {
+          "in": "WEST and EAST and REBELS and WEST II and MILITIA"
+        }
+      ],
+      "no_match": [
+        "WEST and EAST and REBELS",
+        "Alice and Bob and Charlie and Dave"
+      ]
+    }
+  },
+  {
+    "id": "seats_summary",
+    "contains": "  ·  ",
+    "regex": "^(\\d+(?:v\\d+)+)  ·  (ECHELON|CLASSIC|\\d+ BOTS)$",
+    "replace_pt_BR": "$1  ·  $t2",
+    "tests": {
+      "match": [
+        {
+          "in": "1v1  ·  ECHELON"
+        },
+        {
+          "in": "2v2  ·  3 BOTS"
+        }
+      ],
+      "no_match": [
+        "1v1  ·  Player",
+        "Alice  ·  CLASSIC"
+      ]
+    }
+  },
+  {
+    "id": "demo_footer",
+    "prefix": "DEMO · ",
+    "contains": "RBGames",
+    "regex": "^DEMO · (v[0-9.]+\\s+build\\s+.+?) · © (20[0-9]{2} RBGames)$",
+    "replace_pt_BR": "DEMO · $1 · © $2",
+    "tests": {
+      "match": [
+        {
+          "in": "DEMO · v0.1.212  build 04 Dec 06:23 · © 2026 RBGames",
+          "pt_BR": "DEMO · v0.1.212  build 04 Dec 06:23 · © 2026 RBGames"
+        }
+      ],
+      "no_match": [
+        "DEMO_PLAYER_NAME",
+        "Player said DEMO · hi"
+      ]
+    }
+  },
+  {
+    "id": "early_access_footer",
+    "prefix": "EARLY ACCESS · ",
+    "contains": "RBGames",
+    "regex": "^EARLY ACCESS · (v[0-9.]+\\s+build\\s+.+?) · © (20[0-9]{2} RBGames)$",
+    "replace_pt_BR": "ACESSO ANTECIPADO · $1 · © $2",
+    "tests": {
+      "match": [
+        {
+          "in": "EARLY ACCESS · v0.1.249  build 17 Dec 19:02 · © 2026 RBGames",
+          "pt_BR": "ACESSO ANTECIPADO · v0.1.249  build 17 Dec 19:02 · © 2026 RBGames"
+        }
+      ],
+      "no_match": [
+        "EARLY ACCESS",
+        "Player said EARLY ACCESS"
+      ]
+    }
+  },
+  {
+    "id": "menu_hint_bar",
+    "prefix": "↑↓ choose",
+    "contains": "F11",
+    "regex": "^↑↓ choose\\s+ENTER select\\s+F11 fullscreen\\s+F3 frame time$",
+    "replace_pt_BR": "↑↓ escolher      ENTER selecionar      F11 tela cheia      F3 tempo de quadro",
+    "tests": {
+      "match": [
+        {
+          "in": "↑↓ choose      ENTER select      F11 fullscreen      F3 frame time",
+          "pt_BR": "↑↓ escolher      ENTER selecionar      F11 tela cheia      F3 tempo de quadro"
+        }
+      ],
+      "no_match": [
+        "choose your unit"
+      ]
+    }
+  },
+  {
+    "id": "fpv_pilot_status",
+    "prefix": "FPV  ",
+    "regex": "^FPV  (MOVING TO POST|SETTING UP|AIRBORNE|PACKING UP|READY)$",
+    "replace_pt_BR": "FPV  $T1",
+    "tests": {
+      "match": [
+        {
+          "in": "FPV  AIRBORNE"
+        }
+      ],
+      "no_match": [
+        "FPV  JONES",
+        "FPV  JOHN SMITH"
+      ]
+    }
+  },
+  {
+    "id": "graphics_renderer_note",
+    "prefix": "the men think, see and shoot",
+    "contains": "Renderer:",
+    "regex": "^the men think, see and shoot the same at every preset\\. Renderer: (.+)$",
+    "replace_pt_BR": "os soldados pensam, enxergam e atiram igual em qualquer predefinição. Renderizador: $1",
+    "tests": {
+      "match": [
+        {
+          "in": "the men think, see and shoot the same at every preset. Renderer: vulkan",
+          "pt_BR": "os soldados pensam, enxergam e atiram igual em qualquer predefinição. Renderizador: vulkan"
+        }
+      ],
+      "no_match": [
+        "Renderer: vulkan"
+      ]
+    }
+  },
+  {
+    "id": "aar_plan_result",
+    "key": "The",
+    "regex": "^(The (?:probe|raid|assault|armour|airborne|combined) is (?:over|called off)): (.+?\\.) (.+)$",
+    "replace_pt_BR": "$T1: $t2 $t3",
+    "tests": {
+      "match": [
+        {
+          "in": "The raid is called off: it was not strong enough to win. Nobody came."
+        },
+        {
+          "in": "The assault is over: Its men broke. Too few."
+        }
+      ],
+      "no_match": [
+        "The Smith is over: Its men broke. Too few.",
+        "THE RAID IS OVER: ITS MEN BROKE. TOO FEW.",
+        "Raid called off"
+      ]
+    }
+  },
+  {
+    "id": "pronoun_it",
+    "key": "it",
+    "regex": "^it$",
+    "replace_pt_BR": "ele",
+    "tests": {
+      "match": [
+        {
+          "in": "it",
+          "pt_BR": "ele"
+        }
+      ],
+      "no_match": [
+        "item",
+        "IT",
+        "it is"
+      ]
+    }
+  },
+  {
+    "id": "chapter_number",
+    "regex": "^(\\d+)  ·  ([A-Z][A-Z ]*)$",
+    "replace_pt_BR": "$1  ·  $t2",
+    "tests": {
+      "match": [
+        {
+          "in": "1  ·  YOUR MEN"
+        }
+      ],
+      "no_match": [
+        "1 · YOUR MEN",
+        "YOUR MEN  ·  1",
+        "7  ·  7 MEN"
+      ]
+    }
+  },
+  {
+    "id": "loading_sized_mission",
+    "key": "mission",
+    "regex": "^building (?:a|an) (.+?) mission -- this takes longer \\.\\.\\.$",
+    "replace_pt_BR": "gerando missão $t1 — isso demora mais...",
+    "tests": {
+      "match": [
+        {
+          "in": "building a SMALL mission -- this takes longer ..."
+        }
+      ],
+      "no_match": [
+        "building the mission ...",
+        "building the front -- this takes longer ..."
+      ]
+    }
+  },
+  {
+    "id": "steam_lobby_off",
+    "key": "lobby",
+    "regex": "^Steam is not running, so the online lobby is off\\. Start Steam and open the game again\\.$",
+    "replace_pt_BR": "O Steam não está em execução, portanto a sala online está desativada. Inicie o Steam e abra o jogo novamente.",
+    "tests": {
+      "match": [
+        {
+          "in": "Steam is not running, so the online lobby is off. Start Steam and open the game again.",
+          "pt_BR": "O Steam não está em execução, portanto a sala online está desativada. Inicie o Steam e abra o jogo novamente."
+        }
+      ],
+      "no_match": [
+        "Steam is not running.",
+        "Steam is not running, so the online lobby is off. Start Steam and open the game again, or play on this network."
+      ]
+    }
+  },
+  {
+    "id": "steam_lobby_off_lan",
+    "key": "lobby",
+    "regex": "^Steam is not running, so the online lobby is off\\. Start Steam and open the game again, or play on this network\\.$",
+    "replace_pt_BR": "O Steam não está em execução, portanto a sala online está desativada. Inicie o Steam e abra o jogo novamente, ou jogue nesta rede local.",
+    "tests": {
+      "match": [
+        {
+          "in": "Steam is not running, so the online lobby is off. Start Steam and open the game again, or play on this network.",
+          "pt_BR": "O Steam não está em execução, portanto a sala online está desativada. Inicie o Steam e abra o jogo novamente, ou jogue nesta rede local."
+        }
+      ],
+      "no_match": [
+        "Steam is not running, so the online lobby is off. Start Steam and open the game again."
+      ]
+    }
+  },
+  {
+    "id": "scope_readout_hold",
+    "key": "ZERO",
+    "contains": "     ZERO ",
+    "regex": "^(\\d+x)     (ZERO -?\\d+)     (\\d+ M)     (HOLD .+)$",
+    "replace_pt_BR": "$1     $t2     $t3     $t4",
+    "tests": {
+      "match": [
+        {
+          "in": "4x     ZERO 100     350 M     HOLD 1.2 UNDER"
+        }
+      ],
+      "no_match": [
+        "4x     ZERO 100     350 M",
+        "4x ZERO 100 350 M HOLD 1.2 UNDER"
+      ]
+    }
+  },
+  {
+    "id": "scope_readout",
+    "key": "ZERO",
+    "contains": "     ZERO ",
+    "regex": "^(\\d+x)     (ZERO -?\\d+)     (\\d+ M|R  LASE)$",
+    "replace_pt_BR": "$1     $t2     $t3",
+    "tests": {
+      "match": [
+        {
+          "in": "4x     ZERO 100     R  LASE"
+        },
+        {
+          "in": "8x     ZERO 300     420 M"
+        }
+      ],
+      "no_match": [
+        "4x     ZERO 100     350 M     HOLD 1.2 UNDER",
+        "4x ZERO 100 R LASE"
+      ]
+    }
+  },
+  {
+    "id": "radio_vocal_prefix",
+    "last": true,
+    "regex": "^(\\([A-Z ]+\\)|HMM \\.\\.\\.) ([^a-z]+)$",
+    "replace_pt_BR": "$T1 $T2",
+    "tests": {
+      "match": [
+        {
+          "in": "(BREATHING) CONTACT, MOVING"
+        },
+        {
+          "in": "HMM ... STAY LOW"
+        }
+      ],
+      "no_match": [
+        "(BREATHING)",
+        "(breathing) contact"
+      ]
+    }
+  },
+  {
+    "id": "pause_renderer_note",
+    "key": "renderer",
+    "prefix": "renderer ",
+    "regex": "^renderer ([a-z0-9 ._-]+)$",
+    "replace_pt_BR": "renderizador $1",
+    "tests": {
+      "match": [
+        {
+          "in": "renderer vulkan",
+          "pt_BR": "renderizador vulkan"
+        }
+      ],
+      "no_match": [
+        "Renderer vulkan",
+        "renderer"
+      ]
+    }
+  },
+  {
+    "id": "radio_join",
+    "last": true,
+    "contains": ", ",
+    "regex": "^([^,a-z]+), ([^a-z]+)$",
+    "replace_pt_BR": "$T1, $T2",
+    "tests": {
+      "match": [
+        {
+          "in": "CONTACT, MOVING, STAY LOW"
+        }
+      ],
+      "no_match": [
+        "Contact, moving",
+        "CONTACT MOVING"
+      ]
+    }
+  },
+  {
+    "id": "storey_hatch_up",
+    "key": "UP",
+    "contains": " / ",
+    "regex": "^(\\d+) / (\\d+) UP((?:, \\d+ WAIT)?)$",
+    "replace_pt_BR": "$1 / $2 SUBINDO$t3",
+    "tests": {
+      "match": [
+        {
+          "in": "3 / 8 UP",
+          "pt_BR": "3 / 8 SUBINDO"
+        },
+        {
+          "in": "3 / 8 UP, 2 WAIT"
+        }
+      ],
+      "no_match": [
+        "BRING 3 UP",
+        "3 / 8 UPS"
+      ]
+    }
+  },
+  {
+    "id": "storey_hatch_down",
+    "key": "DOWN",
+    "contains": " / ",
+    "regex": "^(\\d+) / (\\d+) DOWN((?:, \\d+ WAIT)?)$",
+    "replace_pt_BR": "$1 / $2 DESCENDO$t3",
+    "tests": {
+      "match": [
+        {
+          "in": "0 / 4 DOWN",
+          "pt_BR": "0 / 4 DESCENDO"
+        },
+        {
+          "in": "1 / 4 DOWN, 3 WAIT"
+        }
+      ],
+      "no_match": [
+        "DOWN",
+        "1 / 4 DOWNED"
+      ]
+    }
+  },
+  {
+    "id": "ied_look_tab",
+    "prefix": "IED  ·  ",
+    "regex": "^IED  ·  ([A-Z][A-Z ]*)$",
+    "replace_pt_BR": "IED  ·  $T1",
+    "tests": {
+      "match": [
+        {
+          "in": "IED  ·  TYRES"
+        },
+        {
+          "in": "IED  ·  BIN BAGS"
+        }
+      ],
+      "no_match": [
+        "IED  ·  ",
+        "IED · TYRES"
+      ]
+    }
+  },
+  {
+    "id": "nickname_quotes",
+    "prefix": "“",
+    "regex": "^“([^“”]+)”$",
+    "replace_pt_BR": "“$T1”",
+    "tests": {
+      "match": [
+        {
+          "in": "“CAT”"
+        }
+      ],
+      "no_match": [
+        "“CAT” and “OWL”",
+        "\"CAT\""
+      ]
+    }
+  },
+  {
+    "id": "fpv_callsign",
+    "regex": "^(BLINK|HORNET|WASP|KESTREL|MAGPIE|RAVEN|SWIFT|OWL) (\\d+)$",
+    "replace_pt_BR": "$T1 $2",
+    "tests": {
+      "match": [
+        {
+          "in": "OWL 3"
+        },
+        {
+          "in": "HORNET 12"
+        }
+      ],
+      "no_match": [
+        "OWL",
+        "SQUAD 3"
+      ]
+    }
+  },
+  {
+    "id": "roster_tags_you_host",
+    "key": "HOST",
+    "prefix": "YOU  ·  HOST",
+    "regex": "^YOU  ·  HOST$",
+    "replace_pt_BR": "VOCÊ  ·  ANFITRIÃO",
+    "tests": {
+      "match": [
+        {
+          "in": "YOU  ·  HOST",
+          "pt_BR": "VOCÊ  ·  ANFITRIÃO"
+        }
+      ],
+      "no_match": [
+        "YOU  ·  HOST  ·  OUT"
+      ]
+    }
+  },
+  {
+    "id": "roster_tags_you_host_out",
+    "key": "HOST",
+    "prefix": "YOU  ·  HOST",
+    "regex": "^YOU  ·  HOST  ·  OUT$",
+    "replace_pt_BR": "VOCÊ  ·  ANFITRIÃO  ·  FORA",
+    "tests": {
+      "match": [
+        {
+          "in": "YOU  ·  HOST  ·  OUT",
+          "pt_BR": "VOCÊ  ·  ANFITRIÃO  ·  FORA"
+        }
+      ],
+      "no_match": [
+        "YOU  ·  HOST"
+      ]
+    }
+  },
+  {
+    "id": "roster_tags_host_out",
+    "key": "HOST",
+    "prefix": "HOST  ·  ",
+    "regex": "^HOST  ·  OUT$",
+    "replace_pt_BR": "ANFITRIÃO  ·  FORA",
+    "tests": {
+      "match": [
+        {
+          "in": "HOST  ·  OUT",
+          "pt_BR": "ANFITRIÃO  ·  FORA"
+        }
+      ],
+      "no_match": [
+        "HOST"
+      ]
+    }
+  },
+  {
+    "id": "roster_tags_you_out",
+    "key": "OUT",
+    "prefix": "YOU  ·  ",
+    "regex": "^YOU  ·  OUT$",
+    "replace_pt_BR": "VOCÊ  ·  FORA",
+    "tests": {
+      "match": [
+        {
+          "in": "YOU  ·  OUT",
+          "pt_BR": "VOCÊ  ·  FORA"
+        }
+      ],
+      "no_match": [
+        "YOU"
+      ]
+    }
+  },
+  {
+    "id": "conquest_site_label",
+    "key": "THE",
+    "regex": "^([A-Z])  (THE (?:TRENCHES|FARM|VILLAGE))$",
+    "replace_pt_BR": "$1  $T2",
+    "tests": {
+      "match": [
+        {
+          "in": "A  THE FARM"
+        },
+        {
+          "in": "C  THE TRENCHES"
+        }
+      ],
+      "no_match": [
+        "A  THE FARMS",
+        "AB  THE FARM"
+      ]
+    }
+  }
+]

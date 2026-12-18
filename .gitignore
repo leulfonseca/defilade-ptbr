@@ -1,0 +1,6 @@
+dist/
+temp/
+__pycache__/
+*.pyc
+data/patterns_upstream.json
+data/pt_BR_batches/
