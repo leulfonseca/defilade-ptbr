@@ -10,6 +10,7 @@ const _PATCHER_SCRIPT := preload("patcher.gd")
 const _CREDIT_SCRIPT := preload("credit.gd")
 const _LAYOUT_SCRIPT := preload("ui_layout.gd")
 const _PICKER_SCRIPT := preload("lang_picker.gd")
+const _VOICE_SCRIPT := preload("voice_loader.gd")
 
 var _base_dir: String = ""
 var _lang: String = "pt_BR"
@@ -18,6 +19,7 @@ var _translator: Translation = null
 var _tr_active: bool = false
 var _layout: RefCounted = null
 var _picker: RefCounted = null
+var _voice: RefCounted = null
 var _miss_timer: float = 0.0
 var _released: bool = false
 var _locale_pending := false
@@ -67,6 +69,7 @@ func _init() -> void:
 	_layout = _LAYOUT_SCRIPT.new()
 	_picker = _PICKER_SCRIPT.new()
 	_base_dir = _resolve_base_dir()
+	_voice = _VOICE_SCRIPT.new(_base_dir)
 	_load_config()
 	if OS.get_environment("DEFILADE_PTBR_MODE") == "probe" and _lang == "en":
 		return
@@ -133,6 +136,9 @@ func switch_language(new_lang: String) -> void:
 			_tr_active = false
 		_apply_native_lang("en", true)
 		TranslationServer.set_locale("en")
+
+	if _voice != null:
+		_voice.call("clear_cache")
 
 	_picker.call("refresh_all", _lang)
 	if get_tree() != null and get_tree().root != null:
@@ -254,6 +260,26 @@ func ui_direct_parts(strip: Variant) -> Array:
 func ui_on_option_value(row: Variant) -> void:
 	if _layout != null:
 		_layout.call("on_option_value", row)
+
+
+func voice_tutorial_prepare(tut: Variant, i: int) -> void:
+	if _voice != null and tut is Object:
+		_voice.call("tutorial_prepare", tut, i, _lang)
+
+
+func voice_hq_stream(hq: Variant, path: String) -> AudioStream:
+	if _voice != null:
+		var s: Variant = _voice.call("hq_stream", hq, path, _lang)
+		return s as AudioStream if s is AudioStream else null
+	if ResourceLoader.exists(path):
+		var loaded: Variant = load(path)
+		return loaded as AudioStream if loaded is AudioStream else null
+	return null
+
+
+func voice_hq_preview(host: Variant) -> void:
+	if _voice != null and host is Node:
+		_voice.call("hq_preview", host, _lang)
 
 
 func _run_probe() -> void:

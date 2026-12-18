@@ -186,6 +186,7 @@
   "files": [
     "scripts/core/demo_front.gdc",
     "scripts/core/showcase.gdc",
+    "scripts/fx/hq_voice.gdc",
     "scripts/logistics/campaign_reinforcements.gdc",
     "scripts/mission/editor/mission_card_edit.gdc",
     "scripts/mission/editor/mission_editor.gdc",
@@ -384,6 +385,36 @@
         [
           "id",
           "room"
+        ],
+        true
+      ]
+    ],
+    "scripts/ui/tutorial.gdc": [
+      [
+        "_play_clip",
+        "voice_tutorial_prepare",
+        [
+          "self",
+          "i"
+        ],
+        false
+      ]
+    ],
+    "scripts/fx/hq_voice.gdc": [
+      [
+        "_stream",
+        "voice_hq_stream",
+        [
+          "self",
+          "path"
+        ],
+        true
+      ],
+      [
+        "preview",
+        "voice_hq_preview",
+        [
+          "host"
         ],
         true
       ]

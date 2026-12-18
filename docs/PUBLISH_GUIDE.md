@@ -1,4 +1,4 @@
-# Guia de Publicação — Defilade PT-BR (v0.2.0)
+# Guia de Publicação — Defilade PT-BR (v0.3.0)
 
 Este guia reúne o passo a passo para publicar o mod **Defilade PT-BR** no **GitHub Releases**, no **Nexus Mods** e nos **Guias da Comunidade Steam**, além de explicar a situação atual da Oficina Steam (Steam Workshop) e como migrar caso a desenvolvedora habilite o suporte no futuro.
 
@@ -23,27 +23,28 @@ Antes de subir os arquivos, confirme que o pacote da versão está atualizado e 
 1. Execute a verificação e o empacotamento (caso ainda não tenha feito):
    ```powershell
    python scripts\verify.py
-   python scripts\build.py --version v0.2.0
+   python scripts\build.py --version v0.3.0
    ```
-2. Confirme os artefatos em `dist\`:
-   - `dist\Defilade_ptBR-win64-v0.2.0.zip` (~935 KB; contém na raiz `hid.dll` e a pasta `defilade_ptbr\`).
+2. Confirme os artefatos de lançamento:
+   - `Instalar_Defilade_PTBR.bat` (~55 KB; instalador gráfico 1-clique online/offline).
+   - `dist\Defilade_ptBR-win64-v0.3.0.zip` (~953 KB; contém `Instalar_Defilade_PTBR.bat`, `hid.dll` e a pasta `defilade_ptbr\`).
+   - `dist\Defilade_ptBR_Vozes-v0.1.0.zip` (~22,2 MB; pacote opcional de dublagem PT-BR: 802 `.ogg` + `tutorial_pt_BR.json` em `defilade_ptbr\audio_pt_BR\`).
    - `dist\SHA256SUMS.txt`:
      ```text
-     61c777623eebe1df4a4ea9b3a15ee1f7b40cbc21948fc38740037149ea5abb2c  Defilade_ptBR-win64-v0.2.0.zip
+     e888942ff81bd803c29cf04c82d4c6b320eb9b712254f408d601cdb2d46a5d11  Instalar_Defilade_PTBR.bat
+     2fc160ebac086d501391821df334394091652fcac6a24824f40dfa54ec6c440b  Defilade_ptBR-win64-v0.3.0.zip
+     169c2e8553bb49c625a6f7af6b11e88d34f41758293d10f6a3388123987b4a8e  Defilade_ptBR_Vozes-v0.1.0.zip
      ```
 3. (Recomendado) Capture 4 a 5 capturas de tela em 1920x1080 dentro do jogo para ilustrar as páginas do GitHub, Nexus Mods e Steam:
    - Menu principal traduzido.
    - Tela **Opções -> Idioma** exibindo o botão **PORTUGUÊS** com a bandeira do Brasil.
    - HUD tática em combate (mostrando botões proporcionais e texto sem cortes).
    - Legenda do tutorial/instrutor ou tela de campanha/briefing em PT-BR.
-4. (Opcional, recomendado para transparência) Envie `dist\hid.dll` ou `dist\Defilade_ptBR-win64-v0.2.0.zip` ao [VirusTotal](https://www.virustotal.com/) e guarde o link da análise. Como `hid.dll` é uma DLL proxy não assinada (ainda que importe exclusivamente `KERNEL32.dll` e seja 100% open-source), disponibilizar o SHA-256 e o código-fonte evita dúvidas dos jogadores.
-
-> **Atenção ao placeholder no arquivo `.bbcode`:**  
-> O arquivo `docs/STEAM_GUIDE.bbcode` contém o marcador `SEU_ID_NEXUS` para a página do Nexus Mods (o usuário do GitHub já está configurado como `leulfonseca`). Substitua `SEU_ID_NEXUS` pelo ID real assim que concluir o Passo 2.
+4. (Opcional, recomendado para transparência) Envie `dist\hid.dll` ou `dist\Defilade_ptBR-win64-v0.3.0.zip` ao [VirusTotal](https://www.virustotal.com/) e guarde o link da análise. Como `hid.dll` é uma DLL proxy não assinada (ainda que importe exclusivamente `KERNEL32.dll` e seja 100% open-source), disponibilizar o SHA-256 e o código-fonte evita dúvidas dos jogadores.
 
 ---
 
-## Passo 1: Publicar no GitHub e criar a Release (`v0.2.0`)
+## Passo 1: Publicar no GitHub e criar a Release (`v0.3.0`)
 
 ### 1.1. Preparar o repositório Git (caso ainda não esteja versionado)
 
@@ -59,8 +60,7 @@ Faça o commit inicial e conecte ao repositório público criado no GitHub (ex.:
 
 ```powershell
 git add .
-git commit -m "Release v0.2.0: traducao PT-BR completa com seletor nativo e auto-layout"
-git remote add origin https://github.com/leulfonseca/defilade-ptbr.git
+git commit -m "feat: v0.3.0 PT-BR voice loader, ElevenLabs v4 voice pack script, 1-click GUI installer & Steam guide"
 git push -u origin main
 ```
 
@@ -69,46 +69,53 @@ git push -u origin main
 **Opção A — Via GitHub CLI (`gh`):**
 
 ```powershell
-git tag -a v0.2.0 -m "Defilade PT-BR v0.2.0"
-git push origin v0.2.0
-
-gh release create v0.2.0 `
-  dist\Defilade_ptBR-win64-v0.2.0.zip `
+gh release create v0.3.0 `
+  Instalar_Defilade_PTBR.bat `
+  dist\Defilade_ptBR-win64-v0.3.0.zip `
+  dist\Defilade_ptBR_Vozes-v0.1.0.zip `
   dist\SHA256SUMS.txt `
-  --title "Defilade PT-BR v0.2.0 (buildid 27483321)" `
+  --target main `
+  --latest `
+  --title "Defilade PT-BR v0.3.0 (buildid 27483321)" `
   --notes-file -
 ```
 
 **Opção B — Via interface web do GitHub:**
 
 1. Acesse o repositório -> aba **Releases** -> **Draft a new release**.
-2. Em **Choose a tag**, crie a tag `v0.2.0` apontando para `main`.
-3. Em **Release title**, use: `Defilade PT-BR v0.2.0 (buildid 27483321)`.
-4. Anexe os dois arquivos em **Attach binaries**:
-   - `dist\Defilade_ptBR-win64-v0.2.0.zip`
+2. Em **Choose a tag**, crie a tag `v0.3.0` apontando para `main`.
+3. Em **Release title**, use: `Defilade PT-BR v0.3.0 (buildid 27483321)`.
+4. Anexe os quatro arquivos em **Attach binaries**:
+   - `Instalar_Defilade_PTBR.bat`
+   - `dist\Defilade_ptBR-win64-v0.3.0.zip`
+   - `dist\Defilade_ptBR_Vozes-v0.1.0.zip`
    - `dist\SHA256SUMS.txt`
 5. Cole a descrição sugerida abaixo e clique em **Publish release**.
 
 #### Modelo de Release Notes (GitHub)
 
 ```markdown
-## Defilade — Tradução PT-BR v0.2.0
+## Defilade — Tradução PT-BR v0.3.0
 
 Compatível com **Defilade** (Steam, Windows x64, buildid `27483321`).
 
+### Instalação com 1 Clique (Mais Fácil — Windows)
+1. Feche o Defilade.
+2. Baixe **`Instalar_Defilade_PTBR.bat`** abaixo e dê **dois cliques**.
+3. Escolha se deseja instalar apenas os textos ou também a **Dublagem de Vozes PT-BR** e clique em **Instalar / Atualizar**.
+
 ### Novidades e destaques
+- **Instalador Gráfico com 1 Clique (`Instalar_Defilade_PTBR.bat`)**: detecta a pasta do Defilade automaticamente, baixa/verifica integridade SHA-256 e permite instalar, atualizar ou desinstalar sem usar terminal.
+- **Pacote Opcional de Vozes PT-BR (`Defilade_ptBR_Vozes-v0.1.0.zip`)**: dublagem em português brasileiro (ElevenLabs v4) para o Tutorial completo (10 clipes com legendas/cues sincronizados) e Alto Comando Ocidental e Oriental (792 clipes incluindo rádio militar — total de 802 `.ogg`).
 - **100% traduzido para português brasileiro**: 12.583 textos de interface e scripts + 3.117 padrões dinâmicos em tempo de execução + legendas do tutorial e do instrutor.
-- **Seletor de idioma nativo em Opções -> Idioma**: alterna instantaneamente entre `ENGLISH`, `简体中文` e `PORTUGUÊS` (com ícone da bandeira do Brasil) sem reiniciar o jogo.
+- **Seletor de idioma nativo em Opções -> Idioma**: alterna textos e vozes instantaneamente entre `ENGLISH`, `简体中文` e `PORTUGUÊS` (com bandeira do Brasil) sem reiniciar o jogo.
 - **Auto-layout universal de UI**: dimensionamento proporcional de botões na HUD, quebra de linhas para toggles e ajuste automático de fonte em controles para evitar cortes de texto.
 - **Zero arquivos originais modificados**: `Defilade.exe` e `Defilade.pck` permanecem intactos — seguro para multiplayer, replays e atualizações do Steam.
 
-### Instalação rápida
-1. Baixe `Defilade_ptBR-win64-v0.2.0.zip`.
-2. Extraia o conteúdo (`hid.dll` e a pasta `defilade_ptbr\`) diretamente na pasta de instalação do jogo (onde está `Defilade.exe`, normalmente `...\steamapps\common\Defilade\`).
-3. Abra o jogo normalmente pelo Steam.
-
 ### Verificação de integridade (SHA-256)
-`61c777623eebe1df4a4ea9b3a15ee1f7b40cbc21948fc38740037149ea5abb2c  Defilade_ptBR-win64-v0.2.0.zip`
+e888942ff81bd803c29cf04c82d4c6b320eb9b712254f408d601cdb2d46a5d11  Instalar_Defilade_PTBR.bat
+2fc160ebac086d501391821df334394091652fcac6a24824f40dfa54ec6c440b  Defilade_ptBR-win64-v0.3.0.zip
+169c2e8553bb49c625a6f7af6b11e88d34f41758293d10f6a3388123987b4a8e  Defilade_ptBR_Vozes-v0.1.0.zip
 
 ### Licença e créditos
 Distribuído sob licença **MIT**. Arquitetura do loader e tradução em tempo de execução adaptadas de [Minidoracat/Defilade_zh](https://github.com/Minidoracat/Defilade_zh) (MIT).
@@ -125,18 +132,19 @@ Distribuído sob licença **MIT**. Arquitetura do loader e tradução em tempo d
    - **Mod Name**: `Defilade - Tradução PT-BR (Português Brasileiro)`
    - **Mod Language**: `Portuguese (Brazilian)` (ou `Portuguese`)
    - **Category**: `Translations` (ou `Localization` / `User Interface`, conforme as categorias disponíveis no jogo)
-   - **Version**: `0.2.0`
-   - **Short Summary**: `Tradução 100% PT-BR para Defilade (12.583 textos + 3.117 padrões dinâmicos), seletor nativo com bandeira do Brasil em Opções e auto-layout de UI, sem alterar arquivos originais.`
+   - **Version**: `0.3.0`
+   - **Short Summary**: `Tradução 100% PT-BR para Defilade (12.583 textos + 3.117 padrões dinâmicos), pacote opcional de vozes PT-BR, instalador 1-clique, seletor nativo com bandeira do Brasil e auto-layout de UI.`
    - **Description**: alterne o editor para modo **BBCode / Source**, abra `docs/NEXUS_DESCRIPTION.bbcode` (já apontando para `leulfonseca/defilade-ptbr`) e cole o conteúdo completo.
 5. Em **Permissions and Credits**:
    - **Author**: seu nome/usuário + `defilade-ptbr contributors`.
    - **Credits**: mencione explicitamente `Minidoracat/Defilade_zh` (MIT License) pela arquitetura original do loader e do runtime de tradução, e a `RBGames` pelo jogo Defilade.
    - **Distribution / Modification Permissions**: alinhar com a licença **MIT** (permitir modificação e redistribuição com atribuição).
 6. Em **Files**:
-   - Envie `dist\Defilade_ptBR-win64-v0.2.0.zip` como **Main File**.
-   - **File Name**: `Defilade PT-BR v0.2.0 (buildid 27483321)`
-   - **Version**: `0.2.0`
-   - **Description**: `Extraia diretamente na pasta raiz do Defilade (ao lado de Defilade.exe). SHA-256: 61c777623eebe1df4a4ea9b3a15ee1f7b40cbc21948fc38740037149ea5abb2c`
+   - Envie `dist\Defilade_ptBR-win64-v0.3.0.zip` como **Main File**.
+   - **File Name**: `Defilade PT-BR v0.3.0 (buildid 27483321)`
+   - **Version**: `0.3.0`
+   - **Description**: `Extraia e execute Instalar_Defilade_PTBR.bat (ou extraia direto na pasta do Defilade). SHA-256: 2fc160ebac086d501391821df334394091652fcac6a24824f40dfa54ec6c440b`
+   - Envie `dist\Defilade_ptBR_Vozes-v0.1.0.zip` como **Optional File** (`Version: 0.1.0`, `SHA-256: 169c2e8553bb49c625a6f7af6b11e88d34f41758293d10f6a3388123987b4a8e`).
    - **Nota sobre gerenciadores (Vortex)**: como o pacote instala `hid.dll` e `defilade_ptbr\` na pasta raiz do jogo (ao lado de `Defilade.exe`), oriente os usuários a usar a **instalação manual** (extrair o `.zip` na pasta do jogo), a menos que a extensão do jogo no Vortex esteja configurada para implantar direto na raiz.
 7. Em **Images**: adicione a imagem principal (banner/capa) e as capturas de tela do jogo traduzido.
 8. Revise a pré-visualização e clique em **Publish Mod**. Copie o número do mod na URL (`https://www.nexusmods.com/defilade/mods/SEU_ID_NEXUS`).
@@ -153,7 +161,7 @@ O Guia da Comunidade Steam é o principal ponto de entrada para jogadores que pr
    ```
 2. Clique em **Criar um guia** (*Create a Guide*).
 3. Preencha os dados iniciais:
-   - **Título**: `Tradução PT-BR Completa (100% Português Brasileiro) — v0.2.0`
+   - **Título**: `Tradução PT-BR Completa + Vozes PT-BR (100% Português Brasileiro) — v0.3.0`
    - **Idioma**: `Português (Brasil)`
    - **Categorias**: marque **Modding or Configuration** (Modificações ou Configuração) e, se apropriado, **Game Modes** / **Walkthroughs**.
    - **Imagem de capa**: envie uma imagem limpa (ex.: 512x512 ou 16:9 com o logo/tela do jogo + selo "PT-BR").

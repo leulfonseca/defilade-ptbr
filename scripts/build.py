@@ -184,6 +184,11 @@ def main() -> int:
     mod_dst = stage / "defilade_ptbr"
     shutil.copytree(ROOT / "mod" / "defilade_ptbr", mod_dst)
     shutil.copy2(loader_path, stage / "hid.dll")
+    installer_bat = ROOT / "Instalar_Defilade_PTBR.bat"
+    if not installer_bat.exists():
+        print("[ERROR] Instalar_Defilade_PTBR.bat not found at repository root.", file=sys.stderr)
+        return 1
+    shutil.copy2(installer_bat, stage / installer_bat.name)
 
     bundle, pats = compile_lang_bundle(ROOT, "pt_BR")
     (mod_dst / "messages_pt_BR.json").write_text(

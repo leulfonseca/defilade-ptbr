@@ -6,7 +6,7 @@ extends RefCounted
 ## 不散布任何改過的遊戲腳本或資源；每次開機比對原檔雜湊，遊戲或譯文更新時自動重建。
 ## 與 scripts/gdc_const.py 的 patch_gdc_bytes 逐位元一致（比對解壓後的主體）。
 
-const PATCH_FORMAT := 7  # bumped for layout callbacks support
+const PATCH_FORMAT := 8  # bumped for PT-BR voice hooks and synced tutorial_pt_BR.json overlay
 const RESTART_MSG := {
 	"pt_BR": "Após atualização do jogo, %d script(s) não puderam ser aplicados pela tradução PT-BR. Reinicie o jogo: esses scripts usarão o original e o restante continuará em português.",
 }
@@ -26,6 +26,7 @@ const TK_EQUAL := 28
 const TK_RETURN := 48
 const TK_FUNC := 60
 const TK_SELF := 65
+const TK_VOID := 71
 const TK_BRACKET_OPEN := 73
 const TK_BRACKET_CLOSE := 74
 const TK_BRACE_OPEN := 75
@@ -447,6 +448,7 @@ static func find_callback_points(g: Gdc, callbacks: Array) -> Array:
 			if close < 0:
 				continue
 			var colon := -1
+			var is_void := false
 			var depth := 0
 			for j in range(close + 1, n):
 				var tt := toks[j * 2] & 0x7F
@@ -454,12 +456,14 @@ static func find_callback_points(g: Gdc, callbacks: Array) -> Array:
 					depth += 1
 				elif _is_closer(tt):
 					depth -= 1
+				elif depth == 0 and tt == TK_VOID:
+					is_void = true
 				elif depth == 0 and tt == TK_COLON:
 					colon = j
 					break
 			if colon < 0:
 				continue
-			points.append([colon + 1, String(cb[1]), cb[2], bool(cb[3]) if cb.size() > 3 else false])
+			points.append([colon + 1, String(cb[1]), cb[2], bool(cb[3]) if cb.size() > 3 else false, is_void])
 			break
 	return points
 
@@ -508,7 +512,7 @@ static func patch_gdc_bytes(raw: PackedByteArray, ctx: String, calls: Dictionary
 					args_ok = false
 					break
 			if args_ok:
-				cb_at[cp[0]] = [eng_id, gm_id, key_const, m_id, arg_toks, bool(cp[3])]
+				cb_at[cp[0]] = [eng_id, gm_id, key_const, m_id, arg_toks, bool(cp[3]), bool(cp[4])]
 
 	var opens: Dictionary = {}
 	var closes: Dictionary = {}
@@ -542,7 +546,9 @@ static func patch_gdc_bytes(raw: PackedByteArray, ctx: String, calls: Dictionary
 			]))
 		if cb_at.has(i):
 			var cb_info: Array = cb_at[i]
-			if bool(cb_info[5]):
+			var is_ret := bool(cb_info[5])
+			var is_void := bool(cb_info[6])
+			if is_ret and not is_void:
 				out.append_array(PackedInt32Array([_mk(TK_RETURN), ln]))
 			out.append_array(PackedInt32Array([
 				_mk(TK_IDENTIFIER, int(cb_info[0])), ln, _mk(TK_PERIOD), ln,
@@ -556,7 +562,10 @@ static func patch_gdc_bytes(raw: PackedByteArray, ctx: String, calls: Dictionary
 				if ai > 0:
 					out.append_array(PackedInt32Array([_mk(TK_COMMA), ln]))
 				out.append_array(PackedInt32Array([arg_toks[ai], ln]))
-			out.append_array(PackedInt32Array([_mk(TK_PAREN_CLOSE), ln, _mk(TK_SEMICOLON), ln]))
+			if is_ret and is_void:
+				out.append_array(PackedInt32Array([_mk(TK_PAREN_CLOSE), ln, _mk(TK_SEMICOLON), ln, _mk(TK_RETURN), ln, _mk(TK_SEMICOLON), ln]))
+			else:
+				out.append_array(PackedInt32Array([_mk(TK_PAREN_CLOSE), ln, _mk(TK_SEMICOLON), ln]))
 		for _o in int(opens.get(i, 0)):
 			for k in range(1, 8, 2):
 				wrap_open[k] = ln
@@ -838,15 +847,19 @@ static func _mount_scripts(cache_dir: String, lang: String, messages_path: Strin
 	var callbacks_map: Dictionary = sinks.get("callbacks", {}) if sinks.get("callbacks", {}) is Dictionary else {}
 	var files: Array = sinks.get("files", []) if sinks.get("files", []) is Array else []
 	var tut_clips: Dictionary = parsed.get("tutorial_clips", {}) if parsed.get("tutorial_clips", {}) is Dictionary else {}
-	if files.is_empty() and tut_clips.is_empty():
+	var base_dir := messages_path.get_base_dir()
+	var voice_tut_path := base_dir.path_join("audio_pt_BR/tutorial/tutorial_pt_BR.json")
+	var voice_tut_bytes := FileAccess.get_file_as_bytes(voice_tut_path) if FileAccess.file_exists(voice_tut_path) else PackedByteArray()
+	var voice_tut_hash := _sha256_bytes(voice_tut_bytes) if not voice_tut_bytes.is_empty() else ""
+	if files.is_empty() and tut_clips.is_empty() and voice_tut_bytes.is_empty():
 		return true
 
 	var zip_path := "%s/overlay_%s.zip" % [cache_dir, lang]
 	var manifest_path := "%s/overlay_%s.json" % [cache_dir, lang]
 	# 教官台詞另包，不必為了改譯文重建腳本。
-	var self_path := messages_path.get_base_dir().path_join("patcher.gd")
+	var self_path := base_dir.path_join("patcher.gd")
 	var self_hash := _sha256_bytes(FileAccess.get_file_as_bytes(self_path)) if FileAccess.file_exists(self_path) else ""
-	var rules_hash := _sha256_bytes(("%d\n%s\n%s\n%s" % [PATCH_FORMAT, self_hash, JSON.stringify(sinks), JSON.stringify(tut_clips)]).to_utf8_buffer())
+	var rules_hash := _sha256_bytes(("%d\n%s\n%s\n%s\n%s" % [PATCH_FORMAT, self_hash, JSON.stringify(sinks), JSON.stringify(tut_clips), voice_tut_hash]).to_utf8_buffer())
 
 	var current_hashes: Dictionary = {}
 	var orig: Dictionary = {}  # rel -> 原版位元組（重建與自檢退回用）
@@ -857,7 +870,7 @@ static func _mount_scripts(cache_dir: String, lang: String, messages_path: Strin
 			orig[String(rel)] = b
 			current_hashes[String(rel)] = _sha256_bytes(b)
 	var tut_rel := "Assets/Audio/tutorial/tutorial.json"
-	if not tut_clips.is_empty() and FileAccess.file_exists("res://" + tut_rel):
+	if (not tut_clips.is_empty() or not voice_tut_bytes.is_empty()) and FileAccess.file_exists("res://" + tut_rel):
 		current_hashes[tut_rel] = _sha256_bytes(FileAccess.get_file_as_bytes("res://" + tut_rel))
 
 	# excluded：這組規則與原檔下修補後編不過的檔。zip 裡還有它們就表示排除還沒生效，要重建。
@@ -898,12 +911,20 @@ static func _mount_scripts(cache_dir: String, lang: String, messages_path: Strin
 				zp.close_file()
 				in_zip.append(String(rel))
 
-		if not tut_clips.is_empty() and current_hashes.has(tut_rel):
-			var orig_tut := FileAccess.get_file_as_string("res://" + tut_rel)
-			var out_tut := _patch_tutorial_json(orig_tut, tut_clips)
-			if out_tut != "":
+		if current_hashes.has(tut_rel):
+			var out_tut_bytes := PackedByteArray()
+			if not voice_tut_bytes.is_empty():
+				var parsed_vt: Variant = JSON.parse_string(voice_tut_bytes.get_string_from_utf8())
+				if parsed_vt is Dictionary and (parsed_vt as Dictionary).get("clips") is Array:
+					out_tut_bytes = voice_tut_bytes
+			if out_tut_bytes.is_empty() and not tut_clips.is_empty():
+				var orig_tut := FileAccess.get_file_as_string("res://" + tut_rel)
+				var out_tut := _patch_tutorial_json(orig_tut, tut_clips)
+				if out_tut != "":
+					out_tut_bytes = out_tut.to_utf8_buffer()
+			if not out_tut_bytes.is_empty():
 				zp.start_file(tut_rel)
-				zp.write_file(out_tut.to_utf8_buffer())
+				zp.write_file(out_tut_bytes)
 				zp.close_file()
 				in_zip.append(tut_rel)
 
