@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Synthesize the PT-BR voice pack for Defilade using ElevenLabs v4 + FFmpeg.
+Synthesize the PT-BR voice pack v0.2.0 for Defilade using ElevenLabs v4 + FFmpeg DSP.
 
 Phase 1 scope:
-- Tutorial (10 clips): tut_01.ogg .. tut_10.ogg + synced tutorial_pt_BR.json
-- West HQ (99 lines x 2 takes x clean/_post = 396 .ogg files)
-- East HQ (99 lines x 2 takes x clean/_post = 396 .ogg files)
-Total: 406 TTS generations + 396 local FFmpeg _post radio clips = 802 .ogg files.
+- Tutorial (10 clips): tut_01.ogg .. tut_10.ogg (32 kHz mono briefing-mic DSP) + synced tutorial_pt_BR.json
+- West HQ (99 lines x 2 takes x radio/_post = 396 .ogg files, 48 kHz mono VHF military radio DSP)
+- East HQ (99 lines x 2 takes x radio/_post = 396 .ogg files, 48 kHz mono VHF military radio DSP)
+Total: 406 TTS generations -> 802 DSP-processed .ogg files + 1 tutorial manifest = 803 zip entries.
 
 Uses a SHA-256 disk cache in dist/voice_cache/ so interrupted or repeated runs
 never spend duplicate ElevenLabs credits.
@@ -20,12 +20,14 @@ import hashlib
 import json
 import os
 import random
+import re
 import subprocess
 import sys
 import threading
 import time
 import urllib.error
 import urllib.request
+import zipfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
@@ -37,21 +39,160 @@ EAST_PT_PATH = DATA_DIR / "hq_east_pt_BR.json"
 DIST_DIR = REPO_ROOT / "dist"
 CACHE_DIR = DIST_DIR / "voice_cache"
 OUT_DIR = DIST_DIR / "audio_pt_BR"
+DEFAULT_ZIP_PATH = DIST_DIR / "Defilade_ptBR_Vozes-v0.2.0.zip"
 
 MODEL_ID = "eleven_v4"
 LANGUAGE_CODE = "pt"
 OUTPUT_FORMAT = "mp3_44100_128"
 
-VOICE_TUTORIAL = "UNlPbm2VdUhPl6lNL6D6"  # Diego (native PT-BR narrator)
-VOICE_WEST_HQ = "onwK4e9ZLuTAKqWW03F9"   # Daniel (authoritative broadcast/command)
-VOICE_EAST_HQ = "pNInz6obpgDQGcFmaJgB"   # Adam (dominant firm military)
+VOICE_TUTORIAL = "acdKA5HckGxoxxvy40dA"  # Nassif (native PT-BR tactical/documentary instructor)
+VOICE_WEST_HQ = "onwK4e9ZLuTAKqWW03F9"   # Daniel (authoritative broadcast/command, cached)
+VOICE_EAST_HQ = "y3X5crcIDtFawPx7bcNq"   # Eliel (native PT-BR deep gravelly commanding)
 
-RADIO_DSP_FILTER = (
-    "highpass=f=320,"
-    "lowpass=f=3200,"
-    "acompressor=threshold=-18dB:ratio=4:attack=5:release=60,"
-    "volume=1.15"
-)
+TUTORIAL_DELIVERY_PREFIX = "[serious] [calm] "
+TUTORIAL_TARGET_RAW_MEAN_DB = -14.5
+
+# Forensic military DSP filtergraphs calibrated against Defilade's original EN assets.
+# Each profile uses FFmpeg -filter_complex with -map [out] and libvorbis -q:a 5 -ac 1.
+# Both HCxxx_k.ogg (direct radio) and HCxxx_k_post.ogg (command-post speaker) play on
+# Godot's unfiltered HqVoice bus, so both receive authentic VHF military radio processing.
+DSP_PROFILES: dict[str, dict[str, Any]] = {
+    "tutorial": {
+        "sample_rate": 32000,
+        "channels": 1,
+        "vorbis_quality": 5,
+        "map": "[out]",
+        "filter_complex": (
+            "[0:a]aformat=sample_rates=32000:channel_layouts=mono,{pre_gain}"
+            "highpass=f=245:poles=2,equalizer=f=185:t=q:w=1.1:g=-16.5,"
+            "equalizer=f=520:t=q:w=1.15:g=8.5,equalizer=f=1100:t=q:w=1.2:g=-1.5,"
+            "treble=g=-7.5:f=2600:t=q:w=0.6,lowpass=f=11000:poles=2,"
+            "acompressor=threshold=-20dB:ratio=2.8:attack=5:release=85:makeup=3dB,"
+            "equalizer=f=1600:t=q:w=0.9:g=2.5,volume=3.2dB,"
+            "asoftclip=type=tanh:threshold=0.74:output=1.0,"
+            "equalizer=f=1600:t=q:w=0.9:g=-2.5,lowpass=f=11500:poles=2,"
+            "volume=1.5dB,alimiter=limit=-1.1dB:attack=2:release=50:level=false[v];"
+            "anoisesrc=color=pink:sample_rate=32000:seed={seed},"
+            "highpass=f=240:poles=2,highpass=f=240:poles=2,lowpass=f=11000:poles=2,"
+            "equalizer=f=480:t=q:w=1.0:g=6.0,volume=0.025[n];"
+            "[v][n]amix=inputs=2:duration=first:normalize=0,afade=t=in:st=0:d=0.02[out]"
+        ),
+    },
+    "hq_west_radio": {
+        "sample_rate": 48000,
+        "channels": 1,
+        "vorbis_quality": 5,
+        "map": "[out]",
+        "filter_complex": (
+            "[0:a]aformat=sample_rates=48000:channel_layouts=mono,{pre_gain}"
+            "volume=2.0dB,highpass=f=240:poles=2,lowpass=f=3600:poles=2,"
+            "acompressor=threshold=-24dB:ratio=4.5:attack=3:release=55:makeup=5dB,"
+            "equalizer=f=1800:t=q:w=0.9:g=5.5,volume=13.5dB,"
+            "asoftclip=type=tanh:threshold=0.28:output=1.0,"
+            "equalizer=f=1800:t=q:w=0.9:g=-3.0,"
+            "highpass=f=305:poles=2,highpass=f=305:poles=2,"
+            "lowpass=f=2540:poles=2,lowpass=f=2540:poles=2,lowpass=f=2540:poles=2,"
+            "equalizer=f=185:t=q:w=1.15:g=-15.0,equalizer=f=530:t=q:w=1.15:g=10.5,"
+            "equalizer=f=1250:t=q:w=1.25:g=-11.0,equalizer=f=2000:t=q:w=1.35:g=8.5,"
+            "alimiter=limit=-1.0dB:attack=2:release=40:level=false[v];"
+            "anoisesrc=color=white:sample_rate=48000:seed={seed},"
+            "highpass=f=300:poles=2,highpass=f=300:poles=2,"
+            "lowpass=f=2540:poles=2,lowpass=f=2540:poles=2,lowpass=f=2540:poles=2,"
+            "equalizer=f=550:t=q:w=1.0:g=3.0,volume=0.048[n];"
+            "[v][n]amix=inputs=2:duration=first:normalize=0,"
+            "afade=t=in:st=0:d=0.015,volume=-3.2dB,"
+            "alimiter=limit=-4.7dB:attack=2:release=40:level=false[out]"
+        ),
+    },
+    "hq_west_post": {
+        "sample_rate": 48000,
+        "channels": 1,
+        "vorbis_quality": 5,
+        "map": "[out]",
+        "filter_complex": (
+            "[0:a]aformat=sample_rates=48000:channel_layouts=mono,{pre_gain}"
+            "volume=2.0dB,highpass=f=240:poles=2,lowpass=f=3600:poles=2,"
+            "acompressor=threshold=-24dB:ratio=4.5:attack=3:release=55:makeup=5dB,"
+            "equalizer=f=1800:t=q:w=0.9:g=5.5,volume=13.5dB,"
+            "asoftclip=type=tanh:threshold=0.28:output=1.0,"
+            "equalizer=f=1800:t=q:w=0.9:g=-3.0,"
+            "highpass=f=305:poles=2,highpass=f=305:poles=2,"
+            "lowpass=f=2540:poles=2,lowpass=f=2540:poles=2,lowpass=f=2540:poles=2,"
+            "equalizer=f=185:t=q:w=1.15:g=-15.0,equalizer=f=530:t=q:w=1.15:g=10.5,"
+            "equalizer=f=1250:t=q:w=1.25:g=-11.0,equalizer=f=2000:t=q:w=1.35:g=8.5,"
+            "alimiter=limit=-1.0dB:attack=2:release=40:level=false[v];"
+            "anoisesrc=color=white:sample_rate=48000:seed={seed},"
+            "highpass=f=300:poles=2,highpass=f=300:poles=2,"
+            "lowpass=f=2540:poles=2,lowpass=f=2540:poles=2,lowpass=f=2540:poles=2,"
+            "equalizer=f=550:t=q:w=1.0:g=3.0,volume=0.056[n];"
+            "[v][n]amix=inputs=2:duration=first:normalize=0,"
+            "afade=t=in:st=0:d=0.015,apad=pad_dur=0.38,asplit=2[dry][w0];"
+            "[w0]aecho=1.0:0.88:11|23|41|67|101|149:0.55|0.42|0.31|0.20|0.11|0.05,"
+            "aecho=1.0:0.88:17|37|73|127|197:0.45|0.30|0.17|0.08|0.03,"
+            "lowpass=f=2300:poles=2,volume=0.22[wet];"
+            "[dry][wet]amix=inputs=2:duration=first:normalize=0,volume=-3.6dB,"
+            "alimiter=limit=-4.7dB:attack=2:release=40:level=false[out]"
+        ),
+    },
+    "hq_east_radio": {
+        "sample_rate": 48000,
+        "channels": 1,
+        "vorbis_quality": 5,
+        "map": "[out]",
+        "filter_complex": (
+            "[0:a]aformat=sample_rates=48000:channel_layouts=mono,{pre_gain}"
+            "volume=-2.5dB,highpass=f=240:poles=2,lowpass=f=3600:poles=2,"
+            "acompressor=threshold=-24dB:ratio=3.2:attack=3:release=55:makeup=5dB,"
+            "equalizer=f=1800:t=q:w=0.9:g=6.5,volume=12.5dB,"
+            "asoftclip=type=tanh:threshold=0.30:output=1.0,"
+            "equalizer=f=1800:t=q:w=0.9:g=-3.5,"
+            "highpass=f=275:poles=2,highpass=f=275:poles=2,"
+            "lowpass=f=2760:poles=2,lowpass=f=2760:poles=2,lowpass=f=2760:poles=2,"
+            "equalizer=f=180:t=q:w=1.15:g=-12.0,equalizer=f=265:t=q:w=1.5:g=6.5,"
+            "equalizer=f=400:t=q:w=1.4:g=-4.5,equalizer=f=630:t=q:w=1.1:g=8.0,"
+            "equalizer=f=1220:t=q:w=1.3:g=-9.5,equalizer=f=1680:t=q:w=1.35:g=4.5,"
+            "alimiter=limit=-1.0dB:attack=2:release=40:level=false[v];"
+            "anoisesrc=color=white:sample_rate=48000:seed={seed},"
+            "highpass=f=300:poles=2,highpass=f=300:poles=2,"
+            "lowpass=f=2760:poles=2,lowpass=f=2760:poles=2,lowpass=f=2760:poles=2,"
+            "equalizer=f=550:t=q:w=1.0:g=3.0,volume=0.032[n];"
+            "[v][n]amix=inputs=2:duration=first:normalize=0,"
+            "afade=t=in:st=0:d=0.015,volume=-2.0dB,"
+            "alimiter=limit=-4.7dB:attack=2:release=40:level=false[out]"
+        ),
+    },
+    "hq_east_post": {
+        "sample_rate": 48000,
+        "channels": 1,
+        "vorbis_quality": 5,
+        "map": "[out]",
+        "filter_complex": (
+            "[0:a]aformat=sample_rates=48000:channel_layouts=mono,{pre_gain}"
+            "volume=-2.5dB,highpass=f=240:poles=2,lowpass=f=3600:poles=2,"
+            "acompressor=threshold=-24dB:ratio=3.2:attack=3:release=55:makeup=5dB,"
+            "equalizer=f=1800:t=q:w=0.9:g=6.5,volume=12.5dB,"
+            "asoftclip=type=tanh:threshold=0.30:output=1.0,"
+            "equalizer=f=1800:t=q:w=0.9:g=-3.5,"
+            "highpass=f=275:poles=2,highpass=f=275:poles=2,"
+            "lowpass=f=2760:poles=2,lowpass=f=2760:poles=2,lowpass=f=2760:poles=2,"
+            "equalizer=f=180:t=q:w=1.15:g=-12.0,equalizer=f=265:t=q:w=1.5:g=6.5,"
+            "equalizer=f=400:t=q:w=1.4:g=-4.5,equalizer=f=630:t=q:w=1.1:g=8.0,"
+            "equalizer=f=1220:t=q:w=1.3:g=-9.5,equalizer=f=1680:t=q:w=1.35:g=4.5,"
+            "alimiter=limit=-1.0dB:attack=2:release=40:level=false[v];"
+            "anoisesrc=color=white:sample_rate=48000:seed={seed},"
+            "highpass=f=300:poles=2,highpass=f=300:poles=2,"
+            "lowpass=f=2760:poles=2,lowpass=f=2760:poles=2,lowpass=f=2760:poles=2,"
+            "equalizer=f=550:t=q:w=1.0:g=3.0,volume=0.038[n];"
+            "[v][n]amix=inputs=2:duration=first:normalize=0,"
+            "afade=t=in:st=0:d=0.015,apad=pad_dur=0.38,asplit=2[dry][w0];"
+            "[w0]aecho=1.0:0.88:11|23|41|67|101|149:0.55|0.42|0.31|0.20|0.11|0.05,"
+            "aecho=1.0:0.88:17|37|73|127|197:0.45|0.30|0.17|0.08|0.03,"
+            "lowpass=f=2300:poles=2,volume=0.22[wet];"
+            "[dry][wet]amix=inputs=2:duration=first:normalize=0,volume=-2.4dB,"
+            "alimiter=limit=-4.7dB:attack=2:release=40:level=false[out]"
+        ),
+    },
+}
 
 # Original tutorial clip descriptors (from res://Assets/Audio/tutorial/tutorial.json)
 TUTORIAL_CLIPS: list[dict[str, Any]] = [
@@ -455,26 +596,59 @@ def get_or_synthesize(
     return mp3_path, meta, False
 
 
+def deterministic_seed(tag: str) -> int:
+    """Return a deterministic positive integer seed for per-clip radio static."""
+    return int(hashlib.sha256(tag.encode("utf-8")).hexdigest()[:7], 16)
+
+
+def probe_mean_volume_db(path: Path) -> float | None:
+    """Measure mean_volume in dB via FFmpeg volumedetect."""
+    cmd = ["ffmpeg", "-v", "info", "-i", str(path), "-af", "volumedetect", "-f", "null", "-"]
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    m = re.search(r"mean_volume:\s*([-\d.]+)\s*dB", res.stderr)
+    return float(m.group(1)) if m else None
+
+
 def encode_ogg_from_mp3(
     mp3_path: Path,
     out_ogg: Path,
-    mono: bool = False,
-    audio_filter: str | None = None,
+    profile_name: str,
+    seed_tag: str,
+    pre_gain_db: float = 0.0,
 ) -> None:
-    """Encode cached MP3 to Ogg Vorbis using FFmpeg (atomic write)."""
+    """Encode cached MP3 to Ogg Vorbis with a calibrated military DSP filtergraph (atomic write)."""
+    profile = DSP_PROFILES[profile_name]
+    seed = deterministic_seed(seed_tag)
+    pre_gain = f"volume={pre_gain_db:.2f}dB," if abs(pre_gain_db) >= 0.05 else ""
+    filter_complex = profile["filter_complex"].format(seed=seed, pre_gain=pre_gain)
+
     out_ogg.parent.mkdir(parents=True, exist_ok=True)
     tmp_ogg = out_ogg.with_name(f"{out_ogg.stem}.{os.getpid()}.{threading.get_ident()}.tmp.ogg")
-    cmd = ["ffmpeg", "-y", "-v", "error", "-i", str(mp3_path)]
-    if audio_filter:
-        cmd += ["-af", audio_filter]
-    cmd += ["-c:a", "libvorbis", "-q:a", "5", "-ar", "44100"]
-    if mono:
-        cmd += ["-ac", "1"]
-    cmd.append(str(tmp_ogg))
+    cmd = [
+        "ffmpeg",
+        "-y",
+        "-v",
+        "error",
+        "-i",
+        str(mp3_path),
+        "-filter_complex",
+        filter_complex,
+        "-map",
+        str(profile["map"]),
+        "-c:a",
+        "libvorbis",
+        "-q:a",
+        str(profile["vorbis_quality"]),
+        "-ar",
+        str(profile["sample_rate"]),
+        "-ac",
+        str(profile["channels"]),
+        str(tmp_ogg),
+    ]
     try:
         res = subprocess.run(cmd, capture_output=True, text=True)
         if res.returncode != 0:
-            raise RuntimeError(f"ffmpeg failed for {out_ogg.name}: {res.stderr.strip()}")
+            raise RuntimeError(f"ffmpeg failed for {out_ogg.name} ({profile_name}): {res.stderr.strip()}")
         os.replace(tmp_ogg, out_ogg)
     finally:
         if tmp_ogg.exists():
@@ -526,8 +700,26 @@ def alignment_to_words(
         buf: list[str] = []
         w_start: float | None = None
         w_end: float | None = None
+        in_tag = False
         for ch, s, e in zip(chars, starts, ends):
-            if str(ch).isspace():
+            c = str(ch)
+            if c == "[":
+                if buf and w_start is not None and w_end is not None:
+                    words.append({
+                        "w": "".join(buf),
+                        "t": round(max(0.0, float(w_start)), 2),
+                        "d": round(max(float(w_end) - float(w_start), 0.06), 2),
+                    })
+                    buf = []
+                    w_start = None
+                    w_end = None
+                in_tag = True
+                continue
+            if in_tag:
+                if c == "]":
+                    in_tag = False
+                continue
+            if c.isspace():
                 if buf and w_start is not None and w_end is not None:
                     words.append({
                         "w": "".join(buf),
@@ -541,7 +733,7 @@ def alignment_to_words(
                 if w_start is None:
                     w_start = float(s)
                 w_end = float(e)
-                buf.append(str(ch))
+                buf.append(c)
         if buf and w_start is not None and w_end is not None:
             words.append({
                 "w": "".join(buf),
@@ -551,7 +743,8 @@ def alignment_to_words(
 
     if not words:
         # Proportional fallback if alignment is absent
-        tokens = pt_text.split()
+        clean_pt = re.sub(r"\[[^\]]*\]", " ", pt_text)
+        tokens = clean_pt.split()
         total_chars = max(1, sum(len(tok) for tok in tokens))
         cursor = 0.1
         usable = max(0.5, duration - 0.2)
@@ -636,6 +829,27 @@ def fetch_subscription(api_key: str) -> dict[str, Any] | None:
         return None
 
 
+def package_voice_zip(out_dir: Path, zip_path: Path) -> tuple[int, int, str]:
+    """Package dist/audio_pt_BR/ into defilade_ptbr/audio_pt_BR/... zip atomically."""
+    files = sorted(p for p in out_dir.rglob("*") if p.is_file())
+    zip_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_zip = zip_path.with_name(f"{zip_path.name}.{os.getpid()}.tmp")
+    try:
+        with zipfile.ZipFile(tmp_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+            for f in files:
+                arcname = f"defilade_ptbr/audio_pt_BR/{f.relative_to(out_dir).as_posix()}"
+                zf.write(f, arcname=arcname)
+        os.replace(tmp_zip, zip_path)
+    finally:
+        if tmp_zip.exists():
+            try:
+                tmp_zip.unlink()
+            except OSError:
+                pass
+    data = zip_path.read_bytes()
+    return len(files), len(data), hashlib.sha256(data).hexdigest()
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Build Defilade PT-BR voice pack.")
     ap.add_argument(
@@ -647,6 +861,12 @@ def main() -> int:
     ap.add_argument("--workers", type=int, default=3, help="Max concurrent TTS workers (default: 3)")
     ap.add_argument("--limit", type=int, default=0, help="Optional cap on tasks (for testing)")
     ap.add_argument("--dry-run", action="store_true", help="Show counts and cache status without calling API")
+    ap.add_argument(
+        "--zip-out",
+        default=str(DEFAULT_ZIP_PATH),
+        help=f"Output voice pack zip path (default: {DEFAULT_ZIP_PATH})",
+    )
+    ap.add_argument("--no-zip", action="store_true", help="Skip packaging the output zip archive")
     args = ap.parse_args()
 
     api_key = os.environ.get("ELEVENLABS_API_KEY", "").strip() or None
@@ -659,7 +879,7 @@ def main() -> int:
         pt = entries.get(clip["en"])
         if not pt:
             raise SystemExit(f"Missing PT-BR tutorial translation in {PO_PATH} for {clip['file']}")
-        tut_jobs.append({**clip, "pt": pt})
+        tut_jobs.append({**clip, "pt": pt, "tts_text": f"{TUTORIAL_DELIVERY_PREFIX}{pt}"})
 
     west_jobs: list[dict[str, Any]] = []
     for hid in sorted(WEST_HQ_WORDS.keys()):
@@ -687,7 +907,7 @@ def main() -> int:
     run_east = args.only in ("all", "east")
 
     if args.dry_run:
-        tut_chars = sum(len(j["pt"]) for j in tut_jobs) if run_tut else 0
+        tut_chars = sum(len(j["tts_text"]) for j in tut_jobs) if run_tut else 0
         west_chars = sum(len(j["pt"]) for j in west_jobs) if run_west else 0
         east_chars = sum(len(j["pt"]) for j in east_jobs) if run_east else 0
         print(
@@ -717,12 +937,24 @@ def main() -> int:
             mp3_path, meta, hit = get_or_synthesize(
                 api_key=api_key,
                 voice_id=VOICE_TUTORIAL,
-                text=job["pt"],
+                text=job["tts_text"],
                 take_index=1,
                 with_timestamps=True,
             )
+            raw_mean = probe_mean_volume_db(mp3_path)
+            pre_gain_db = (
+                max(0.0, min(14.0, TUTORIAL_TARGET_RAW_MEAN_DB - raw_mean))
+                if raw_mean is not None
+                else 0.0
+            )
             out_ogg = tut_out_dir / job["file"]
-            encode_ogg_from_mp3(mp3_path, out_ogg, mono=False, audio_filter=None)
+            encode_ogg_from_mp3(
+                mp3_path,
+                out_ogg,
+                profile_name="tutorial",
+                seed_tag=f"tutorial:{job['file']}",
+                pre_gain_db=pre_gain_db,
+            )
             dur = round(probe_duration(out_ogg), 2)
             words = alignment_to_words(job["pt"], meta, dur)
             chunks = build_chunks(words)
@@ -739,9 +971,13 @@ def main() -> int:
                     stats["cache_hits"] += 1
                 else:
                     stats["api_calls"] += 1
-                    stats["chars_billed"] += len(job["pt"])
+                    stats["chars_billed"] += len(job["tts_text"])
             tag = "cache" if hit else "api"
-            print(f"[tutorial] {job['file']} ({tag}) dur={dur:.2f}s words={len(words)} chunks={len(chunks)} cues={len(cues)}", flush=True)
+            print(
+                f"[tutorial] {job['file']} ({tag}) dur={dur:.2f}s gain=+{pre_gain_db:.1f}dB "
+                f"words={len(words)} chunks={len(chunks)} cues={len(cues)}",
+                flush=True,
+            )
             return job["file"], clip_obj
 
         results_map: dict[str, dict[str, Any]] = {}
@@ -761,12 +997,21 @@ def main() -> int:
             print(f"[tutorial] Wrote {tut_json_path} ({len(ordered_clips)} clips)", flush=True)
 
     # 2. HQ helper
-    def run_hq_batch(label: str, voice_id: str, jobs: list[dict[str, Any]], subdir: str) -> None:
+    def run_hq_batch(
+        label: str,
+        voice_id: str,
+        jobs: list[dict[str, Any]],
+        subdir: str,
+        radio_profile: str,
+        post_profile: str,
+    ) -> None:
         selected = jobs[: args.limit] if args.limit > 0 else jobs
         hq_dir = OUT_DIR / "hq" / subdir
         hq_dir.mkdir(parents=True, exist_ok=True)
         total = len(selected)
         done_count = 0
+        batch_hits = 0
+        batch_api = 0
 
         def process_hq(job: dict[str, Any]) -> tuple[str, bool]:
             mp3_path, _, hit = get_or_synthesize(
@@ -776,10 +1021,20 @@ def main() -> int:
                 take_index=job["take"],
                 with_timestamps=False,
             )
-            clean_ogg = hq_dir / f"{job['stem']}.ogg"
+            radio_ogg = hq_dir / f"{job['stem']}.ogg"
             post_ogg = hq_dir / f"{job['stem']}_post.ogg"
-            encode_ogg_from_mp3(mp3_path, clean_ogg, mono=True, audio_filter=None)
-            encode_ogg_from_mp3(mp3_path, post_ogg, mono=True, audio_filter=RADIO_DSP_FILTER)
+            encode_ogg_from_mp3(
+                mp3_path,
+                radio_ogg,
+                profile_name=radio_profile,
+                seed_tag=f"{label}:{job['stem']}:radio",
+            )
+            encode_ogg_from_mp3(
+                mp3_path,
+                post_ogg,
+                profile_name=post_profile,
+                seed_tag=f"{label}:{job['stem']}:post",
+            )
             with stats_lock:
                 if hit:
                     stats["cache_hits"] += 1
@@ -793,16 +1048,29 @@ def main() -> int:
             for fut in as_completed(futs):
                 stem, hit = fut.result()
                 done_count += 1
+                if hit:
+                    batch_hits += 1
+                else:
+                    batch_api += 1
                 if done_count % 25 == 0 or done_count == total:
                     print(
                         f"[{label}] {done_count}/{total} takes done (last={stem}, {'cache' if hit else 'api'})",
                         flush=True,
                     )
+        print(f"[{label}] summary: cache_hits={batch_hits}/{total} api_calls={batch_api}/{total}", flush=True)
 
     if run_west:
-        run_hq_batch("hq/west", VOICE_WEST_HQ, west_jobs, "west")
+        run_hq_batch("hq/west", VOICE_WEST_HQ, west_jobs, "west", "hq_west_radio", "hq_west_post")
     if run_east:
-        run_hq_batch("hq/east", VOICE_EAST_HQ, east_jobs, "east")
+        run_hq_batch("hq/east", VOICE_EAST_HQ, east_jobs, "east", "hq_east_radio", "hq_east_post")
+
+    if args.only == "all" and args.limit == 0 and not args.no_zip:
+        zip_path = Path(args.zip_out)
+        n_files, n_bytes, sha = package_voice_zip(OUT_DIR, zip_path)
+        print(
+            f"[zip] Wrote {zip_path} ({n_files} files, {n_bytes:,} bytes, sha256={sha})",
+            flush=True,
+        )
 
     elapsed = time.time() - t0
     print(

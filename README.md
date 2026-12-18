@@ -8,7 +8,7 @@ Mod de tradução **100% em português brasileiro (PT-BR)** para **Defilade** (S
 ## Destaques da v0.3.0
 
 - **Tradução 100% PT-BR**: 12.583 strings de interface/scripts + 3.117 padrões dinâmicos em tempo de execução + legendas do tutorial e do instrutor.
-- **Pacote Opcional de Vozes PT-BR (`Defilade_ptBR_Vozes-v0.1.0.zip`)**: dublagem em português brasileiro (ElevenLabs v4) para o **Tutorial completo** (10 clipes com legendas e *cues* sincronizados) e **Comandos de QG Ocidental e Oriental** (792 clipes incluindo versões com efeito de rádio militar — total de 802 arquivos `.ogg`). Totalmente opcional: se não instalado, o jogo usa automaticamente o áudio original em inglês sem erros.
+- **Pacote Opcional de Vozes PT-BR (`Defilade_ptBR_Vozes-v0.2.0.zip`, ~16,2 MB)**: dublagem em português brasileiro com elenco dedicado (**Nassif** no Tutorial, **Daniel** no QG Ocidental e **Eliel** no QG Oriental) e **processamento DSP autêntico de rádio militar VHF** para o **Tutorial completo** (10 clipes em perfil de briefing/intercomunicador com legendas e *cues* sincronizados) e **Comandos de QG Ocidental e Oriental** (792 clipes com rádio militar VHF e variantes `_post` — total de 802 arquivos `.ogg`). Totalmente opcional: se não instalado, o jogo usa automaticamente o áudio original em inglês sem erros.
 - **Seletor de idioma nativo em Opções -> Idioma**: adiciona o botão 🇧🇷 **PORTUGUÊS** com a bandeira do Brasil ao lado de `ENGLISH` e `简体中文`, alternando textos e vozes instantaneamente sem reiniciar o jogo.
 - **Auto-layout universal de UI**: proteção contra texto cortado ou estourado, com dimensionamento proporcional de botões da HUD, quebra de linhas em toggles e ajuste automático de fonte em controles.
 - **Zero arquivos originais modificados**: seguro para multiplayer, replays, conquistas e atualizações do Steam.
@@ -39,7 +39,7 @@ Não precisa mexer em código, terminal nem procurar pastas manualmente:
 
 1. Feche o Defilade e acesse **[GitHub Releases](https://github.com/leulfonseca/defilade-ptbr/releases)**.
 2. Baixe **`Defilade_ptBR-win64-v0.3.0.zip`** (~1 MB) e extraia `hid.dll` e a pasta `defilade_ptbr\` diretamente na pasta do jogo (onde está `Defilade.exe`, ex.: `...\steamapps\common\Defilade\`). *(O `.zip` também traz `Instalar_Defilade_PTBR.bat`, que instala offline ao receber dois cliques.)*
-3. *(Opcional — Dublagem PT-BR)* Baixe **`Defilade_ptBR_Vozes-v0.1.0.zip`** e extraia na mesma pasta do jogo (cria `defilade_ptbr\audio_pt_BR\`).
+3. *(Opcional — Dublagem PT-BR)* Baixe **`Defilade_ptBR_Vozes-v0.2.0.zip`** (~16,2 MB) e extraia na mesma pasta do jogo (cria `defilade_ptbr\audio_pt_BR\`).
 4. Abra o jogo normalmente pelo Steam.
 
 > **Linux / Steam Deck (Proton):** adicione `WINEDLLOVERRIDES="hid=n,b" %command%` nas Opções de Inicialização do jogo no Steam.
