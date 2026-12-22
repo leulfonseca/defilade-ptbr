@@ -276,26 +276,37 @@ def encode_radio_ogg(mp3_path: Path, ogg_path: Path, force: bool = False) -> Non
         return
     mean_db, _ = probe_mean_db_and_dur(mp3_path)
     gain_db = max(-8.0, min(12.0, -16.5 - mean_db))
+    seed = int(hashlib.md5(ogg_path.name.encode("utf-8")).hexdigest()[:8], 16) % 99991
     ogg_path.parent.mkdir(parents=True, exist_ok=True)
     tmp = ogg_path.with_suffix(".tmp.ogg")
 
     def run(trim: bool) -> float:
-        parts = ["aformat=sample_rates=16000:channel_layouts=mono", "highpass=f=80:poles=2"]
-        if trim:
-            parts.extend([
-                "silenceremove=start_periods=1:start_threshold=-42dB:start_duration=0.01",
-                "areverse",
-                "silenceremove=start_periods=1:start_threshold=-42dB:start_duration=0.02",
-                "areverse",
-            ])
-        parts.extend([
-            f"volume={gain_db:+.2f}dB",
-            "alimiter=limit=-1.5dB:attack=2:release=40:level=false",
-            "afade=t=in:st=0:d=0.008",
-        ])
+        trim_chain = (
+            "silenceremove=start_periods=1:start_threshold=-42dB:start_duration=0.01,"
+            "areverse,silenceremove=start_periods=1:start_threshold=-42dB:start_duration=0.02,areverse,"
+            if trim else ""
+        )
+        fc = (
+            f"[0:a]aformat=sample_rates=16000:channel_layouts=mono,{trim_chain}"
+            f"volume={gain_db:+.2f}dB,"
+            "highpass=f=330:poles=2,highpass=f=330:poles=2,"
+            "lowpass=f=2850:poles=2,lowpass=f=2850:poles=2,"
+            "equalizer=f=210:t=q:w=1.1:g=-11.0,"
+            "equalizer=f=1450:t=q:w=1.15:g=4.8,"
+            "equalizer=f=2200:t=q:w=1.25:g=3.5,"
+            "acompressor=threshold=-22dB:ratio=4.2:attack=2:release=45:makeup=4.5dB,"
+            "volume=6.0dB,asoftclip=type=tanh:threshold=0.44:output=1.0,"
+            "highpass=f=320:poles=2,lowpass=f=2900:poles=2,"
+            "alimiter=limit=-1.8dB:attack=2:release=35:level=false[v];"
+            f"anoisesrc=color=white:sample_rate=16000:seed={seed},"
+            "highpass=f=330:poles=2,lowpass=f=2850:poles=2,volume=0.014[n];"
+            "[v][n]amix=inputs=2:duration=first:normalize=0,"
+            "afade=t=in:st=0:d=0.008,volume=-1.5dB,"
+            "alimiter=limit=-1.6dB:attack=2:release=35:level=false[out]"
+        )
         subprocess.run([
             "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-            "-i", str(mp3_path), "-af", ",".join(parts),
+            "-i", str(mp3_path), "-filter_complex", fc, "-map", "[out]",
             "-c:a", "libvorbis", "-q:a", "4", "-ar", "16000", "-ac", "1", str(tmp),
         ], check=True)
         return probe_mean_db_and_dur(tmp)[1]
@@ -381,11 +392,14 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--force-dsp", action="store_true")
+    ap.add_argument("--radio-only", action="store_true")
     ap.add_argument("--zip-out", type=Path, default=DEFAULT_ZIP_PATH)
     ap.add_argument("--no-zip", action="store_true")
     args = ap.parse_args()
 
     jobs, existing_map, jimmy_phrases = build_jobs()
+    if args.radio_only:
+        jobs = [j for j in jobs if j["kind"] == "jimmy_radio"]
     n_jimmy = sum(1 for j in jobs if j["kind"] == "jimmy_radio")
     n_shouts = sum(1 for j in jobs if j["kind"] == "shout")
     ch_jimmy = sum(len(j["text"]) for j in jobs if j["kind"] == "jimmy_radio")

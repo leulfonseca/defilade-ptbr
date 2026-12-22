@@ -257,39 +257,64 @@ def probe_mean_db_and_dur(path: Path) -> tuple[float, float]:
     return mean_db, dur
 
 
-def process_to_ogg(mp3_path: Path, ogg_path: Path, force: bool = False) -> float:
-    """Clean, trim silence, normalize to -16.5 dB mean RMS, encode 16 kHz mono Ogg Vorbis."""
+def process_to_ogg(mp3_path: Path, ogg_path: Path, side: str = "west", force: bool = False) -> float:
+    """Apply authentic tactical military comms DSP (calibrated to pair with RadioRig's live buses) and encode 16 kHz mono Ogg Vorbis."""
     if not force and ogg_path.exists() and ogg_path.stat().st_size > 500:
         return 1.0
 
     mean_db, _ = probe_mean_db_and_dur(mp3_path)
     gain_db = max(-8.0, min(12.0, TARGET_MEAN_DB - mean_db))
+    seed = int(hashlib.md5(ogg_path.name.encode("utf-8")).hexdigest()[:8], 16) % 99991
 
     ogg_path.parent.mkdir(parents=True, exist_ok=True)
     tmp_ogg = ogg_path.with_suffix(".tmp.ogg")
 
     def run_encode(trim: bool) -> float:
-        parts = [
-            "aformat=sample_rates=16000:channel_layouts=mono",
-            "highpass=f=80:poles=2",
-        ]
-        if trim:
-            parts.extend(
-                [
-                    "silenceremove=start_periods=1:start_threshold=-42dB:start_duration=0.01",
-                    "areverse",
-                    "silenceremove=start_periods=1:start_threshold=-42dB:start_duration=0.02",
-                    "areverse",
-                ]
-            )
-        parts.extend(
-            [
-                f"volume={gain_db:+.2f}dB",
-                "alimiter=limit=-1.5dB:attack=2:release=40:level=false",
-                "afade=t=in:st=0:d=0.008",
-            ]
+        trim_chain = (
+            "silenceremove=start_periods=1:start_threshold=-42dB:start_duration=0.01,"
+            "areverse,silenceremove=start_periods=1:start_threshold=-42dB:start_duration=0.02,areverse,"
+            if trim else ""
         )
-        af = ",".join(parts)
+        if side == "east":
+            # Tight gritty VHF military handset (R-168 / R-187 character)
+            fc = (
+                f"[0:a]aformat=sample_rates=16000:channel_layouts=mono,{trim_chain}"
+                f"volume={gain_db:+.2f}dB,"
+                "highpass=f=360:poles=2,highpass=f=360:poles=2,"
+                "lowpass=f=2550:poles=2,lowpass=f=2550:poles=2,"
+                "equalizer=f=220:t=q:w=1.1:g=-12.0,"
+                "equalizer=f=640:t=q:w=1.2:g=4.5,"
+                "equalizer=f=1750:t=q:w=1.1:g=5.5,"
+                "acompressor=threshold=-22dB:ratio=4.8:attack=2:release=45:makeup=5dB,"
+                "volume=7.5dB,asoftclip=type=tanh:threshold=0.36:output=1.0,"
+                "highpass=f=340:poles=2,lowpass=f=2600:poles=2,"
+                "alimiter=limit=-1.8dB:attack=2:release=35:level=false[v];"
+                f"anoisesrc=color=white:sample_rate=16000:seed={seed},"
+                "highpass=f=350:poles=2,lowpass=f=2550:poles=2,volume=0.022[n];"
+                "[v][n]amix=inputs=2:duration=first:normalize=0,"
+                "afade=t=in:st=0:d=0.008,volume=-1.5dB,"
+                "alimiter=limit=-1.6dB:attack=2:release=35:level=false[out]"
+            )
+        else:
+            # Crisp NATO tactical headset/PRR comms (PRC-148 character)
+            fc = (
+                f"[0:a]aformat=sample_rates=16000:channel_layouts=mono,{trim_chain}"
+                f"volume={gain_db:+.2f}dB,"
+                "highpass=f=330:poles=2,highpass=f=330:poles=2,"
+                "lowpass=f=2850:poles=2,lowpass=f=2850:poles=2,"
+                "equalizer=f=210:t=q:w=1.1:g=-11.0,"
+                "equalizer=f=1450:t=q:w=1.15:g=4.8,"
+                "equalizer=f=2200:t=q:w=1.25:g=3.5,"
+                "acompressor=threshold=-22dB:ratio=4.2:attack=2:release=45:makeup=4.5dB,"
+                "volume=6.0dB,asoftclip=type=tanh:threshold=0.44:output=1.0,"
+                "highpass=f=320:poles=2,lowpass=f=2900:poles=2,"
+                "alimiter=limit=-1.8dB:attack=2:release=35:level=false[v];"
+                f"anoisesrc=color=white:sample_rate=16000:seed={seed},"
+                "highpass=f=330:poles=2,lowpass=f=2850:poles=2,volume=0.014[n];"
+                "[v][n]amix=inputs=2:duration=first:normalize=0,"
+                "afade=t=in:st=0:d=0.008,volume=-1.5dB,"
+                "alimiter=limit=-1.6dB:attack=2:release=35:level=false[out]"
+            )
         subprocess.run(
             [
                 "ffmpeg",
@@ -299,8 +324,10 @@ def process_to_ogg(mp3_path: Path, ogg_path: Path, force: bool = False) -> float
                 "error",
                 "-i",
                 str(mp3_path),
-                "-af",
-                af,
+                "-filter_complex",
+                fc,
+                "-map",
+                "[out]",
                 "-c:a",
                 "libvorbis",
                 "-q:a",
@@ -405,7 +432,8 @@ def main() -> int:
         try:
             mp3_path, was_hit = synthesize_cached(job, api_key)
             ogg_path = OUT_CLIPS_DIR / job["clip_name"]
-            process_to_ogg(mp3_path, ogg_path, force=args.force_dsp)
+            side = "east" if job["voice_label"].endswith(("_e1", "_e2", "_ehq")) else "west"
+            process_to_ogg(mp3_path, ogg_path, side=side, force=args.force_dsp)
             with lock:
                 done += 1
                 if was_hit:
