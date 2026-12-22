@@ -339,6 +339,11 @@ func voice_radio_take(x: Variant) -> Dictionary:
 	return {}
 
 
+func voice_shout_arm(bs: Variant, slot: int, gen: int, dry: Variant, wet: Variant, from: float) -> void:
+	if _voice != null and bs is Object:
+		_voice.call("shout_arm", bs, slot, gen, dry as AudioStream, wet as AudioStream, from, _voice_lang())
+
+
 func _run_probe() -> void:
 	await get_tree().process_frame
 	var path := OS.get_environment("DEFILADE_PTBR_PROBE")

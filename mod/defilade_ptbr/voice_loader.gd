@@ -78,6 +78,103 @@ func radio_take(x: Variant, active_lang: String) -> Dictionary:
 	return {}
 
 
+func shout_arm(bs: Object, slot: int, gen: int, dry: AudioStream, wet: AudioStream, from: float, active_lang: String) -> void:
+	if bs == null or not is_instance_valid(bs):
+		return
+	var gen_arr: Variant = bs.get("_gen")
+	if not (gen_arr is PackedInt32Array or gen_arr is Array) or slot < 0 or slot >= gen_arr.size():
+		return
+	if int(gen_arr[slot]) != gen:
+		return
+
+	var tw_arr: Variant = bs.get("_tw")
+	if tw_arr is Array and slot < (tw_arr as Array).size():
+		(tw_arr as Array)[slot] = null
+	var fresh_arr: Variant = bs.get("_fresh")
+	if fresh_arr is PackedByteArray:
+		var fb: PackedByteArray = fresh_arr
+		fb[slot] = 1
+		bs.set("_fresh", fb)
+	elif fresh_arr is PackedInt32Array:
+		var fa: PackedInt32Array = fresh_arr
+		fa[slot] = 1
+		bs.set("_fresh", fa)
+	elif fresh_arr is Array:
+		(fresh_arr as Array)[slot] = 1
+	bs.call("_place", slot, 0.0)
+
+	var use_dry := dry
+	var use_wet := wet
+	var use_from := from
+
+	if active_lang == "pt_BR" and _has_pack:
+		var line_arr: Variant = bs.get("_line")
+		var who_arr: Variant = bs.get("_who")
+		var line_id := ""
+		if (line_arr is PackedStringArray or line_arr is Array) and slot < line_arr.size():
+			line_id = String(line_arr[slot])
+		if line_id != "" and line_id.begins_with("BS"):
+			var side := "west"
+			if who_arr is Array and slot < (who_arr as Array).size() and (who_arr as Array)[slot] != null:
+				var vname := String(bs.call("_voice_of", (who_arr as Array)[slot]))
+				if vname.begins_with("east"):
+					side = "east"
+			var pt_dry := load_ogg("shouts/%s/%s_dry.ogg" % [side, line_id])
+			if pt_dry != null:
+				var pt_wet := load_ogg("shouts/%s/%s_wet.ogg" % [side, line_id])
+				use_dry = pt_dry
+				use_wet = pt_wet
+				use_from = 0.0
+				var now_t := float(bs.get("_t"))
+				var said_len := pt_dry.get_length()
+				var ring_len := pt_wet.get_length() if pt_wet != null else said_len + 0.22
+				var wet_on := bool(bs.get("wet_on"))
+				var is_flat := bool(bs.get("flat"))
+				var said_end_v: Variant = bs.get("_said_end")
+				if said_end_v is PackedFloat64Array:
+					var se: PackedFloat64Array = said_end_v
+					se[slot] = now_t + said_len
+					bs.set("_said_end", se)
+				elif said_end_v is Array:
+					(said_end_v as Array)[slot] = now_t + said_len
+				var stop_dry_v: Variant = bs.get("_stop_dry")
+				if stop_dry_v is PackedFloat64Array:
+					var sd: PackedFloat64Array = stop_dry_v
+					sd[slot] = now_t + said_len + 0.22
+					bs.set("_stop_dry", sd)
+				elif stop_dry_v is Array:
+					(stop_dry_v as Array)[slot] = now_t + said_len + 0.22
+				var ends_v: Variant = bs.get("_ends")
+				var end_t := now_t + (ring_len if wet_on and not is_flat and pt_wet != null else said_len + 0.22)
+				if ends_v is PackedFloat64Array:
+					var ea: PackedFloat64Array = ends_v
+					ea[slot] = end_t
+					bs.set("_ends", ea)
+				elif ends_v is Array:
+					(ends_v as Array)[slot] = end_t
+
+	var eq_rest: Variant = bs.get("_eq_rest")
+	var said_end_now: Variant = bs.get("_said_end")
+	if eq_rest != null and (said_end_now is PackedFloat64Array or said_end_now is Array):
+		eq_rest.call("wake", slot, float(said_end_now[slot]) - float(bs.get("_t")))
+
+	var dry_arr: Variant = bs.get("_dry")
+	if dry_arr is Array and slot < (dry_arr as Array).size():
+		var d := (dry_arr as Array)[slot] as AudioStreamPlayer3D
+		if d != null:
+			d.stream = use_dry
+			d.play(use_from)
+	var wet_arr: Variant = bs.get("_wet")
+	if wet_arr is Array and slot < (wet_arr as Array).size():
+		var w := (wet_arr as Array)[slot] as AudioStreamPlayer
+		if w != null:
+			if bool(bs.get("wet_on")) and not bool(bs.get("flat")) and use_wet != null:
+				w.stream = use_wet
+				w.play(use_from)
+			else:
+				w.stop()
+
+
 func load_ogg(rel_subpath: String) -> AudioStream:
 	if not _has_pack or rel_subpath == "":
 		return null

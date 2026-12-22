@@ -186,6 +186,7 @@
   "files": [
     "scripts/core/demo_front.gdc",
     "scripts/core/showcase.gdc",
+    "scripts/fx/battle_shouts.gdc",
     "scripts/fx/hq_voice.gdc",
     "scripts/fx/radio_rig.gdc",
     "scripts/logistics/campaign_reinforcements.gdc",
@@ -426,6 +427,21 @@
         "voice_radio_take",
         [
           "x"
+        ],
+        true
+      ]
+    ],
+    "scripts/fx/battle_shouts.gdc": [
+      [
+        "_arm",
+        "voice_shout_arm",
+        [
+          "self",
+          "slot",
+          "gen",
+          "dry",
+          "wet",
+          "from"
         ],
         true
       ]
