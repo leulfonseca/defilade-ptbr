@@ -444,6 +444,14 @@
           "from"
         ],
         true
+      ],
+      [
+        "preview",
+        "voice_shout_preview",
+        [
+          "self"
+        ],
+        true
       ]
     ]
   }

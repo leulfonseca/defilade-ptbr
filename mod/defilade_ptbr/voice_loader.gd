@@ -175,6 +175,94 @@ func shout_arm(bs: Object, slot: int, gen: int, dry: AudioStream, wet: AudioStre
 				w.stop()
 
 
+func shout_preview(bs: Object, active_lang: String) -> void:
+	if bs == null or not is_instance_valid(bs):
+		return
+	var bs_script := bs.get_script() as Script
+	if bs_script == null:
+		return
+	if not bool(bs_script.get("enabled")):
+		return
+	var pv_dry := bs.get("_pv_dry") as AudioStreamPlayer
+	var pv_wet := bs.get("_pv_wet") as AudioStreamPlayer
+	var voices_of: Variant = bs.get("_voices_of")
+	if pv_dry == null or not (voices_of is Dictionary):
+		return
+	var blue_v: Variant = (voices_of as Dictionary).get("BLUE", [])
+	if not (blue_v is Array) or (blue_v as Array).is_empty():
+		return
+
+	var consts: Dictionary = bs_script.get_script_constant_map()
+	var preview_every := float(consts.get("PREVIEW_EVERY", 0.9))
+	var now_ms := float(Time.get_ticks_msec())
+	var pv_at := float(bs.get("_pv_at"))
+	if now_ms - pv_at < preview_every * 1000.0:
+		return
+	bs.set("_pv_at", now_ms)
+
+	var pv_lines: Array = consts.get("PREVIEW_LINES", ["BS001", "BS012", "BS048", "BS018"])
+	if pv_lines.is_empty():
+		pv_lines = ["BS001"]
+	var pv_n := int(bs.get("_pv_n"))
+	var line_id := String(pv_lines[pv_n % pv_lines.size()])
+	bs.set("_pv_n", pv_n + 1)
+
+	var dry: AudioStream = null
+	var wet: AudioStream = null
+	var from := 0.0
+	var ring := 1.8
+
+	if active_lang == "pt_BR" and _has_pack and line_id.begins_with("BS"):
+		var pt_dry := load_ogg("shouts/west/%s_dry.ogg" % line_id)
+		if pt_dry != null:
+			dry = pt_dry
+			wet = load_ogg("shouts/west/%s_wet.ogg" % line_id)
+			from = 0.0
+			ring = wet.get_length() if wet != null else pt_dry.get_length() + 0.22
+
+	if dry == null:
+		var voice := String((blue_v as Array)[0])
+		var by_line: Variant = bs.get("_by_line")
+		if not (by_line is Dictionary):
+			return
+		var takes: Variant = ((by_line as Dictionary).get(voice, {}) as Dictionary).get(line_id, [])
+		if not (takes is Array) or (takes as Array).is_empty():
+			return
+		var take_idx := int((takes as Array)[(pv_n / pv_lines.size()) % (takes as Array).size()])
+		var variant := "grass"
+		var dry_v: Variant = bs.call("_stream_now", voice, "dry_" + variant)
+		var wet_v: Variant = bs.call("_stream_now", voice, "wet_farm_" + variant)
+		if not (dry_v is AudioStream):
+			return
+		dry = dry_v as AudioStream
+		wet = wet_v as AudioStream if wet_v is AudioStream else null
+		var bank: Dictionary = bs.get("_bank") as Dictionary
+		var tk: Dictionary = ((bank["voices"][voice] as Dictionary)["takes"] as Array)[take_idx] as Dictionary
+		from = float(tk.get("at", 0.0))
+		ring = float(tk.get("ring", 1.8))
+
+	var pv_gen := int(bs.get("_pv_gen")) + 1
+	bs.set("_pv_gen", pv_gen)
+	var voice_db := float(consts.get("VOICE_DB", 0.0))
+	pv_dry.stream = dry
+	pv_dry.volume_db = voice_db
+	pv_dry.play(from)
+	bs.set("previews", int(bs.get("previews")) + 1)
+
+	if pv_wet != null and wet != null and bool(bs.get("wet_on")):
+		var wet_dbs: Variant = consts.get("PLACE_WET_DB", [0.0, 0.0, 0.0, -6.0])
+		var wdb := float(wet_dbs[3]) if (wet_dbs is Array or wet_dbs is PackedFloat32Array) and wet_dbs.size() > 3 else -6.0
+		pv_wet.stream = wet
+		pv_wet.volume_db = voice_db + wdb
+		pv_wet.play(from)
+	elif pv_wet != null:
+		pv_wet.stop()
+
+	var tree := (bs as Node).get_tree() if bs is Node else null
+	if tree != null:
+		tree.create_timer(maxf(ring, 0.2), true).timeout.connect(Callable(bs, "_preview_end").bind(pv_gen))
+
+
 func load_ogg(rel_subpath: String) -> AudioStream:
 	if not _has_pack or rel_subpath == "":
 		return null

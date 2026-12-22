@@ -344,6 +344,11 @@ func voice_shout_arm(bs: Variant, slot: int, gen: int, dry: Variant, wet: Varian
 		_voice.call("shout_arm", bs, slot, gen, dry as AudioStream, wet as AudioStream, from, _voice_lang())
 
 
+func voice_shout_preview(bs: Variant) -> void:
+	if _voice != null and bs is Object:
+		_voice.call("shout_preview", bs, _voice_lang())
+
+
 func _run_probe() -> void:
 	await get_tree().process_frame
 	var path := OS.get_environment("DEFILADE_PTBR_PROBE")
