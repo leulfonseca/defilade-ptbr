@@ -187,6 +187,7 @@
     "scripts/core/demo_front.gdc",
     "scripts/core/showcase.gdc",
     "scripts/fx/hq_voice.gdc",
+    "scripts/fx/radio_rig.gdc",
     "scripts/logistics/campaign_reinforcements.gdc",
     "scripts/mission/editor/mission_card_edit.gdc",
     "scripts/mission/editor/mission_editor.gdc",
@@ -415,6 +416,16 @@
         "voice_hq_preview",
         [
           "host"
+        ],
+        true
+      ]
+    ],
+    "scripts/fx/radio_rig.gdc": [
+      [
+        "_take",
+        "voice_radio_take",
+        [
+          "x"
         ],
         true
       ]

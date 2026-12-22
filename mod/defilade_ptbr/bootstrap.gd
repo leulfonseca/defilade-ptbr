@@ -14,6 +14,7 @@ const _VOICE_SCRIPT := preload("voice_loader.gd")
 
 var _base_dir: String = ""
 var _lang: String = "pt_BR"
+var _dub_enabled: bool = true
 var _log_missing: bool = false
 var _translator: Translation = null
 var _tr_active: bool = false
@@ -36,15 +37,24 @@ func _load_config() -> void:
 	var cfg := ConfigFile.new()
 	var cfg_path := _base_dir.path_join("config.cfg")
 	var raw_lang := "pt_BR"
+	var raw_dub := true
 	if cfg.load(cfg_path) == OK:
 		raw_lang = String(cfg.get_value("defilade_ptbr", "lang", "pt_BR")).strip_edges()
+		raw_dub = bool(cfg.get_value("defilade_ptbr", "dub", true))
 		_log_missing = bool(cfg.get_value("defilade_ptbr", "log_missing", false))
 
 	var env_lang := OS.get_environment("DEFILADE_PTBR_LANG").strip_edges()
 	if env_lang != "":
 		raw_lang = env_lang
 
+	var env_dub := OS.get_environment("DEFILADE_PTBR_DUB").strip_edges().to_lower()
+	if env_dub in ["0", "false", "off", "no"]:
+		raw_dub = false
+	elif env_dub in ["1", "true", "on", "yes"]:
+		raw_dub = true
+
 	_lang = _normalize_lang(raw_lang)
+	_dub_enabled = raw_dub
 
 
 static func _normalize_lang(raw: String) -> String:
@@ -62,6 +72,39 @@ func _save_lang(new_lang: String) -> void:
 	cfg.load(cfg_path)
 	cfg.set_value("defilade_ptbr", "lang", new_lang)
 	cfg.save(cfg_path)
+
+
+func _save_dub(enabled: bool) -> void:
+	var cfg := ConfigFile.new()
+	var cfg_path := _base_dir.path_join("config.cfg")
+	cfg.load(cfg_path)
+	cfg.set_value("defilade_ptbr", "dub", enabled)
+	cfg.save(cfg_path)
+
+
+func has_voice_pack() -> bool:
+	return _voice != null and bool(_voice.call("has_pack"))
+
+
+func is_dub_enabled() -> bool:
+	return _dub_enabled
+
+
+func _voice_lang() -> String:
+	return "pt_BR" if (_lang == "pt_BR" and _dub_enabled) else "en"
+
+
+func set_dub_enabled(enabled: bool) -> void:
+	_dub_enabled = enabled
+	_save_dub(enabled)
+	if _voice != null:
+		_voice.call("clear_cache")
+	if _picker != null:
+		_picker.call("refresh_dub", self)
+
+
+func toggle_dubbing() -> void:
+	set_dub_enabled(not _dub_enabled)
 
 
 func _init() -> void:
@@ -141,6 +184,7 @@ func switch_language(new_lang: String) -> void:
 		_voice.call("clear_cache")
 
 	_picker.call("refresh_all", _lang)
+	_picker.call("refresh_dub", self)
 	if get_tree() != null and get_tree().root != null:
 		_layout.call("refresh_all", get_tree().root)
 
@@ -264,12 +308,12 @@ func ui_on_option_value(row: Variant) -> void:
 
 func voice_tutorial_prepare(tut: Variant, i: int) -> void:
 	if _voice != null and tut is Object:
-		_voice.call("tutorial_prepare", tut, i, _lang)
+		_voice.call("tutorial_prepare", tut, i, _voice_lang())
 
 
 func voice_hq_stream(hq: Variant, path: String) -> AudioStream:
 	if _voice != null:
-		var s: Variant = _voice.call("hq_stream", hq, path, _lang)
+		var s: Variant = _voice.call("hq_stream", hq, path, _voice_lang())
 		return s as AudioStream if s is AudioStream else null
 	if ResourceLoader.exists(path):
 		var loaded: Variant = load(path)
@@ -279,7 +323,20 @@ func voice_hq_stream(hq: Variant, path: String) -> AudioStream:
 
 func voice_hq_preview(host: Variant) -> void:
 	if _voice != null and host is Node:
-		_voice.call("hq_preview", host, _lang)
+		_voice.call("hq_preview", host, _voice_lang())
+
+
+func voice_radio_take(x: Variant) -> Dictionary:
+	if _voice != null:
+		var r: Variant = _voice.call("radio_take", x, _voice_lang())
+		if r is Dictionary:
+			return r as Dictionary
+	if x is Dictionary:
+		var d: Dictionary = x
+		return d if d.has("stream") and d["stream"] != null else {}
+	if x is AudioStream:
+		return {"stream": x, "from": 0.0, "dur": (x as AudioStream).get_length()}
+	return {}
 
 
 func _run_probe() -> void:

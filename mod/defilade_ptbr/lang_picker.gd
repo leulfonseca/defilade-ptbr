@@ -6,14 +6,20 @@ const _ACCENT := Color(0.87, 0.73, 0.44)
 const _DIM := Color(0.74, 0.77, 0.80)
 const _INK := Color(0.94, 0.95, 0.96)
 const _ATTACHED := &"_ptbr_lang_row_attached"
+const _DUB_ATTACHED := &"_ptbr_dub_row_attached"
 
 var _flag_tex: ImageTexture = null
 var _rows: Array = []  # Array of {row, lang_lbl, btns: Dictionary}
+var _dub_rows: Array = []  # Array of Button (MenuStyle.option_row)
+var _menu_style_ref: Script = null
 
 
 func watch(n: Node, boot: Node) -> void:
-	if n is Button and n.has_meta("lang") and String(n.get_meta("lang")) == "zh_CN":
-		_attach.call_deferred(n as Button, boot)
+	if n is Button:
+		if n.has_meta("lang") and String(n.get_meta("lang")) == "zh_CN":
+			_attach.call_deferred(n as Button, boot)
+		elif n.has_meta("slider") and (n as Button).text == "High command":
+			_attach_dub_row.call_deferred(n as Button, boot)
 
 
 func _attach(zh_btn: Button, boot: Node) -> void:
@@ -123,6 +129,90 @@ func refresh_all(active_lang: String) -> void:
 			btn.add_theme_color_override(&"font_pressed_color", _ACCENT)
 			btn.add_theme_color_override(&"font_hover_pressed_color", _ACCENT)
 	_rows = alive
+
+
+func _menu_style() -> Script:
+	if _menu_style_ref == null and ResourceLoader.exists("res://scripts/ui/menu_style.gd"):
+		var s: Variant = load("res://scripts/ui/menu_style.gd")
+		if s is Script:
+			_menu_style_ref = s as Script
+	return _menu_style_ref
+
+
+func _attach_dub_row(anchor: Button, boot: Node) -> void:
+	if not is_instance_valid(anchor):
+		return
+	var col := anchor.get_parent()
+	if not (col is VBoxContainer) or col.has_meta(_DUB_ATTACHED):
+		return
+	var ms := _menu_style()
+	if ms == null:
+		return
+	col.set_meta(_DUB_ATTACHED, true)
+
+	var width := anchor.custom_minimum_size.x if anchor.custom_minimum_size.x > 0.0 else 380.0
+	var row_v: Variant = ms.call("option_row", "Dublagem PT-BR", "", width)
+	if not (row_v is Button):
+		return
+	var row := row_v as Button
+	row.name = "PtBrDubToggle"
+	row.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	if row.has_meta("value"):
+		var vlbl: Variant = row.get_meta("value")
+		if vlbl is Node:
+			(vlbl as Node).auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	col.add_child(row)
+	col.move_child(row, anchor.get_index() + 1)
+	_dub_rows.append(row)
+
+	row.pressed.connect(func() -> void:
+		if bool(boot.call("has_voice_pack")):
+			boot.call("toggle_dubbing")
+	)
+	refresh_dub(boot)
+
+
+func refresh_dub(boot: Node) -> void:
+	var ms := _menu_style()
+	var lang := String(boot.get("_lang"))
+	var has_pack := bool(boot.call("has_voice_pack"))
+	var enabled := bool(boot.call("is_dub_enabled"))
+	var active := has_pack and enabled and lang == "pt_BR"
+
+	var lbl_text := "Dublagem PT-BR"
+	var val_text := ""
+	var col := _DIM
+	if lang == "en":
+		lbl_text = "PT-BR Dubbing"
+		if not has_pack:
+			val_text = "NOT INSTALLED"
+		elif not enabled:
+			val_text = "OFF"
+		else:
+			val_text = "PT-BR ONLY"
+	elif lang == "zh_CN":
+		lbl_text = "葡语配音"
+		val_text = "未安装" if not has_pack else ("关闭" if not enabled else "仅葡语")
+	else:
+		if not has_pack:
+			val_text = "NÃO INSTALADA"
+		elif enabled:
+			val_text = "LIGADO"
+			col = _ACCENT
+		else:
+			val_text = "DESLIGADO"
+
+	var alive: Array = []
+	for r_v in _dub_rows:
+		if not is_instance_valid(r_v) or not (r_v is Button):
+			continue
+		var r := r_v as Button
+		alive.append(r)
+		r.text = lbl_text
+		r.disabled = not has_pack
+		if ms != null:
+			ms.call("set_value", r, val_text, col if not active else _ACCENT)
+	_dub_rows = alive
 
 
 ## Procedurally generates a crisp 22x15 Brazilian flag icon (4x supersampled -> Lanczos).

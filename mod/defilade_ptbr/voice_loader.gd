@@ -14,6 +14,8 @@ const _FX_DIR := "res://Assets/Audio/hq/fx/"
 var _audio_dir: String = ""
 var _has_pack: bool = false
 var _cache: Dictionary = {}  # rel_subpath -> AudioStream or null
+var _radio_index: Dictionary = {}  # phrase_key -> "clips/r_XXXX.ogg"
+var _radio_index_loaded: bool = false
 var _hq_script_ref: Script = null
 var _sound_levels_ref: Script = null
 
@@ -34,8 +36,46 @@ func has_pack() -> bool:
 
 func clear_cache() -> void:
 	_cache.clear()
+	_radio_index.clear()
+	_radio_index_loaded = false
 	if _audio_dir != "":
 		_has_pack = DirAccess.dir_exists_absolute(_audio_dir)
+
+
+func _ensure_radio_index() -> void:
+	if _radio_index_loaded:
+		return
+	_radio_index_loaded = true
+	if not _has_pack:
+		return
+	var idx_path := _audio_dir.path_join("radio/index.json")
+	if not FileAccess.file_exists(idx_path):
+		return
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(idx_path))
+	if parsed is Dictionary and (parsed as Dictionary).get("map") is Dictionary:
+		_radio_index = (parsed as Dictionary)["map"]
+
+
+func radio_take(x: Variant, active_lang: String) -> Dictionary:
+	if x is Dictionary:
+		var d: Dictionary = x
+		if not d.has("stream") or d["stream"] == null:
+			return {}
+		if active_lang == "pt_BR" and _has_pack:
+			_ensure_radio_index()
+			var ph := String(d.get("phrase", ""))
+			if ph != "" and _radio_index.has(ph):
+				var pt_stream := load_ogg("radio/" + String(_radio_index[ph]))
+				if pt_stream != null:
+					var out := d.duplicate()
+					out["stream"] = pt_stream
+					out["from"] = 0.0
+					out["dur"] = pt_stream.get_length()
+					return out
+		return d
+	if x is AudioStream:
+		return {"stream": x, "from": 0.0, "dur": (x as AudioStream).get_length()}
+	return {}
 
 
 func load_ogg(rel_subpath: String) -> AudioStream:
