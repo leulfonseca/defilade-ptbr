@@ -56,12 +56,15 @@ if (Test-Path $dstHid) {
 }
 
 $dstMod = Join-Path $GameDir 'defilade_ptbr'
-if (Test-Path $dstMod) {
-    Remove-Item -Recurse -Force $dstMod
-}
+New-Item -ItemType Directory -Force -Path $dstMod | Out-Null
 
 Copy-Item -Force (Join-Path $Stage 'hid.dll') $dstHid
-Copy-Item -Recurse -Force (Join-Path $Stage 'defilade_ptbr') $dstMod
+# Preserve optional voice pack (audio_pt_BR) and user config.cfg on upgrades
+Get-ChildItem -LiteralPath (Join-Path $Stage 'defilade_ptbr') | ForEach-Object {
+    $target = Join-Path $dstMod $_.Name
+    if ($_.Name -eq 'config.cfg' -and (Test-Path -LiteralPath $target)) { return }
+    Copy-Item -Recurse -Force $_.FullName $target
+}
 
 Write-Host "[OK] Tradução PT-BR instalada em: $GameDir" -ForegroundColor Green
 Write-Host "     Nenhum arquivo original do jogo foi modificado."

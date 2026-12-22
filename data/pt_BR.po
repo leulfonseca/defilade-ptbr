@@ -66932,7 +66932,7 @@ msgstr "MENU PRINCIPAL"
 #: scripts/ui/pause_menu.gd:462
 msgctxt "ui"
 msgid "SAVE MATCH REPORT"
-msgstr "SALVAR RELATÓRIO DA PARTIDA"
+msgstr "SALVAR RELATÓRIO"
 
 #: scripts/ui/match_end.gd:169 scripts/ui/match_end.gd:206
 #: scripts/ui/match_end.gd:793 scripts/ui/pause_menu.gd:307
@@ -66948,7 +66948,7 @@ msgstr "COMPARTILHAR CLIPE"
 #: scripts/ui/pause_menu.gd:471
 msgctxt "ui"
 msgid "REPORT A PROBLEM"
-msgstr "RELATAR UM PROBLEMA"
+msgstr "RELATAR PROBLEMA"
 
 #: scripts/ui/match_end.gd:174 scripts/ui/match_end.gd:211
 #: scripts/ui/match_end.gd:802 scripts/ui/pause_menu.gd:312

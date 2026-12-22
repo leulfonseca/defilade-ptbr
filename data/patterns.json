@@ -850,6 +850,25 @@
     }
   },
   {
+    "id": "waiting_host_end",
+    "key": "waiting",
+    "prefix": "waiting for ",
+    "regex": "^waiting for (.+) to restart or go back to the menu$",
+    "replace_pt_BR": "aguardando $1 reiniciar ou voltar ao menu",
+    "tests": {
+      "match": [
+        {
+          "in": "waiting for Leandro to restart or go back to the menu",
+          "pt_BR": "aguardando Leandro reiniciar ou voltar ao menu"
+        }
+      ],
+      "no_match": [
+        "waiting for players",
+        "restart or go back to the menu"
+      ]
+    }
+  },
+  {
     "id": "conquest_site_label",
     "key": "THE",
     "regex": "^([A-Z])  (THE (?:TRENCHES|FARM|VILLAGE))$",

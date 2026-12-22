@@ -6,6 +6,7 @@ extends RefCounted
 ##          CommandRows, SquadPips, CommandStrip, DirectStrip) so buttons and toggles never overlap.
 
 const _ORIG_FS := &"_ptbr_orig_fs"
+const _FS_SET := &"_ptbr_fs_set"
 const _WIRED := &"_ptbr_layout_wired"
 const _CLIP_SET := &"_ptbr_clip_set"
 const _DECK_SIG := &"_ptbr_deck_sig"
@@ -99,13 +100,50 @@ func _fit_control(ctrl: Control) -> void:
 
 
 func _get_orig_font_size(ctrl: Control) -> int:
-	if ctrl.has_meta(_ORIG_FS):
+	if ctrl.has_meta(_FS_SET) and ctrl.has_meta(_ORIG_FS):
 		return int(ctrl.get_meta(_ORIG_FS))
 	var fs := ctrl.get_theme_font_size(&"font_size")
 	if fs <= 0:
 		fs = 14
 	ctrl.set_meta(_ORIG_FS, fs)
 	return fs
+
+
+func _is_auto_sized(ctrl: Control, right_occupied: float) -> bool:
+	# Controls without a fixed custom_minimum_size.x or right-side children inside a
+	# Container (e.g. EndFace.left / EndFace.right victory buttons) auto-size natively
+	# to their text. Setting clip_text=true on them collapses get_combined_minimum_size().x
+	# to 0px in Godot 4, making the buttons vanish.
+	if right_occupied > 0.0 or ctrl.custom_minimum_size.x > 0.0:
+		return false
+	if (ctrl.size_flags_horizontal & Control.SIZE_EXPAND) != 0:
+		return false
+	return ctrl.get_parent() is Container
+
+
+func _apply_font_size(ctrl: Control, chosen: int) -> void:
+	if not ctrl.has_meta(_FS_SET):
+		var prev := ctrl.get_theme_font_size(&"font_size") if ctrl.has_theme_font_size_override(&"font_size") else -1
+		ctrl.set_meta(_FS_SET, prev)
+	ctrl.add_theme_font_size_override(&"font_size", chosen)
+
+
+func _restore_control(ctrl: Control) -> void:
+	if ctrl.has_meta(_FS_SET):
+		var prev := int(ctrl.get_meta(_FS_SET))
+		ctrl.remove_meta(_FS_SET)
+		if prev > 0:
+			ctrl.add_theme_font_size_override(&"font_size", prev)
+		else:
+			ctrl.remove_theme_font_size_override(&"font_size")
+	if ctrl.has_meta(_CLIP_SET):
+		if ctrl is Button:
+			(ctrl as Button).clip_text = false
+			(ctrl as Button).text_overrun_behavior = int(ctrl.get_meta(_CLIP_SET))
+		elif ctrl is Label:
+			(ctrl as Label).clip_text = false
+			(ctrl as Label).text_overrun_behavior = int(ctrl.get_meta(_CLIP_SET))
+		ctrl.remove_meta(_CLIP_SET)
 
 
 func _fit_button(b: Button) -> void:
@@ -121,13 +159,12 @@ func _fit_button(b: Button) -> void:
 	var font := b.get_theme_font(&"font")
 	if font == null:
 		return
-	var orig_fs := _get_orig_font_size(b)
 
 	# Compute horizontal padding from normal StyleBox + icon + right-side child controls (e.g. MenuStyle.option_row)
-	var pad := 8.0
+	var pad := 0.0
 	var sb := b.get_theme_stylebox(&"normal")
 	if sb != null:
-		pad = sb.get_margin(SIDE_LEFT) + sb.get_margin(SIDE_RIGHT) + 4.0
+		pad = sb.get_margin(SIDE_LEFT) + sb.get_margin(SIDE_RIGHT)
 	if b.icon != null:
 		pad += b.icon.get_width() + float(b.get_theme_constant(&"h_separation"))
 
@@ -154,19 +191,24 @@ func _fit_button(b: Button) -> void:
 			elif cc.position.x > b.size.x * 0.25:
 				right_occupied = maxf(right_occupied, b.size.x - cc.position.x + 8.0)
 
-	var avail := b.size.x - pad - right_occupied
+	if _is_auto_sized(b, right_occupied):
+		_restore_control(b)
+		return
+
+	var avail := b.size.x - pad - right_occupied + 1.0
 	if avail < 24.0:
 		return
 
+	var orig_fs := _get_orig_font_size(b)
 	var min_fs := maxi(_MIN_PX, int(floor(float(orig_fs) * _MIN_RATIO)))
 	var chosen := orig_fs
 	while chosen > min_fs and font.get_string_size(shown, HORIZONTAL_ALIGNMENT_LEFT, -1, chosen).x > avail:
 		chosen -= 1
 
 	if chosen != orig_fs:
-		b.add_theme_font_size_override(&"font_size", chosen)
-	elif b.has_theme_font_size_override(&"font_size") and b.get_theme_font_size(&"font_size") != orig_fs:
-		b.add_theme_font_size_override(&"font_size", orig_fs)
+		_apply_font_size(b, chosen)
+	elif b.has_meta(_FS_SET):
+		_restore_control(b)
 
 	if font.get_string_size(shown, HORIZONTAL_ALIGNMENT_LEFT, -1, chosen).x > avail:
 		if not b.clip_text:
@@ -192,27 +234,25 @@ func _fit_label(l: Label) -> void:
 	var font := l.get_theme_font(&"font")
 	if font == null:
 		return
-	var orig_fs := _get_orig_font_size(l)
-	var avail := l.size.x - 2.0
+	if _is_auto_sized(l, 0.0):
+		_restore_control(l)
+		return
+	var avail := l.size.x + 1.0
 	if avail < 20.0:
 		return
 
+	var orig_fs := _get_orig_font_size(l)
 	# Only shrink labels whose width is actually constrained (smaller than needed text width)
 	var needed := font.get_string_size(shown, HORIZONTAL_ALIGNMENT_LEFT, -1, orig_fs).x
 	if needed <= avail:
-		if l.has_theme_font_size_override(&"font_size") and l.get_theme_font_size(&"font_size") != orig_fs:
-			l.add_theme_font_size_override(&"font_size", orig_fs)
-		if l.has_meta(_CLIP_SET):
-			l.clip_text = false
-			l.text_overrun_behavior = int(l.get_meta(_CLIP_SET))
-			l.remove_meta(_CLIP_SET)
+		_restore_control(l)
 		return
 
 	var min_fs := maxi(_MIN_PX, int(floor(float(orig_fs) * _MIN_RATIO)))
 	var chosen := orig_fs
 	while chosen > min_fs and font.get_string_size(shown, HORIZONTAL_ALIGNMENT_LEFT, -1, chosen).x > avail:
 		chosen -= 1
-	l.add_theme_font_size_override(&"font_size", chosen)
+	_apply_font_size(l, chosen)
 	if font.get_string_size(shown, HORIZONTAL_ALIGNMENT_LEFT, -1, chosen).x > avail:
 		if not l.clip_text:
 			l.set_meta(_CLIP_SET, l.text_overrun_behavior)
