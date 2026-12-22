@@ -170,6 +170,12 @@ func _resolve(src: String, ctx: String) -> StringName:
 			return StringName(hint + ((back_tr if back_tr != "" else BACK) if audience != src else ""))
 	var file_ctx := ctx.trim_suffix(WRAP_SUFFIX) if ctx.ends_with(WRAP_SUFFIX) else ctx
 	var out := _translate_text(src, file_ctx, 0)
+	if out == "" and (file_ctx == "scripts/ui/speech_bubbles.gdc" or file_ctx == "scripts/ui/bubble_glass.gdc"):
+		var up := src.to_upper()
+		if up != src:
+			var up_tr := _translate_text(up, file_ctx, 0)
+			if up_tr != "":
+				out = _sentence_case(up_tr)
 	if out == "" and ctx == "scripts/ui/after_action.gdc" and (
 		src.begins_with("The attack on ") or src.begins_with("Take point ") or src.begins_with("Push ")
 	):
@@ -177,6 +183,28 @@ func _resolve(src: String, ctx: String) -> StringName:
 	if out == "" and log_missing:
 		_record_miss(src, file_ctx)
 	return StringName(out)
+
+
+static func _sentence_case(s: String) -> String:
+	var low := s.to_lower()
+	var chars := PackedStringArray()
+	var cap_next := true
+	for i in low.length():
+		var ch := low.substr(i, 1)
+		if cap_next and ch != " " and ch != "(" and ch != "\"" and ch != "'":
+			chars.append(ch.to_upper())
+			cap_next = false
+		else:
+			chars.append(ch)
+			if ch == "." or ch == "!" or ch == "?":
+				cap_next = true
+	var res := "".join(chars)
+	for acr: String in ["Rpg", "rpg", "Cqb", "cqb", "Qg", "qg", "Bmp", "bmp", "Btr", "btr"]:
+		var up_a := acr.to_upper()
+		res = res.replace(" " + acr + " ", " " + up_a + " ")
+		if res.begins_with(acr + " ") or res.begins_with(acr + "!") or res.begins_with(acr + "?"):
+			res = up_a + res.substr(acr.length())
+	return res
 
 
 func _exact(src: String, ctx: String) -> String:
