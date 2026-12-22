@@ -76985,3 +76985,13 @@ msgstr "CIDADE SOVIÉTICA"
 msgctxt "ui"
 msgid "CITY AND WORKS"
 msgstr "CIDADE E FÁBRICAS"
+
+#: Assets/Campaign/book/units.json
+msgctxt "script"
+msgid "IFV + rifles"
+msgstr "IFV + fuzileiros"
+
+#: Assets/Campaign/book/units.json
+msgctxt "script"
+msgid "APC + rifles"
+msgstr "APC + fuzileiros"

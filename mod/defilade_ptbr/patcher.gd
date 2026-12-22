@@ -585,37 +585,33 @@ static func _remap(tbl: PackedInt32Array, newidx: PackedInt32Array) -> PackedInt
 	return tbl
 
 
-const CLAUSE_END := "，。、？！；：…—"
-const CLAUSE_TAIL := "」』）》】”’"
-const SENT_END := "。？！…"
-const CLAUSE_MAX := 24   # 沒有標點的長句每幾個字斷一次
-const CHUNK_CHARS := 28  # 一段字幕（同時顯示）的字數上限，約一行
+const CLAUSE_END := ",.!?;:…—，。、？！；："
+const CLAUSE_TAIL := "\"'”’)]}」』）》】"
+const SENT_END := ".!?…—。？！"
+const CLAUSE_MAX := 42   # max chars per clause before splitting at a word boundary
+const CHUNK_CHARS := 64  # max chars per caption chunk (~1 comfortable PT-BR subtitle line)
 const COACH_REL := "Assets/Audio/tutorial_mission/lines.json"
 const COACH_SCRIPT := "res://scripts/modes/first_battle_lines.gd"
 const COACH_CTX := "scripts/modes/first_battle_lines.gdc"
 
 
-## 中文字幕切成子句。遊戲的字幕排版在「字」之間加一個空白，所以只在標點後斷，避免句中出現空隙。
+## Splits PT-BR captions into clauses on punctuation or word boundaries (never mid-word).
 static func _clauses(text: String) -> Array[String]:
 	var out: Array[String] = []
 	var buf := ""
-	var n := text.length()
-	var i := 0
-	while i < n:
-		var ch := text[i]
-		buf += ch
-		i += 1
-		var end := CLAUSE_END.contains(ch)
-		if end:
-			while i < n and (CLAUSE_END.contains(text[i]) or CLAUSE_TAIL.contains(text[i])):
-				buf += text[i]
-				i += 1
-		if end or buf.length() >= CLAUSE_MAX:
-			if buf.strip_edges() != "":
-				out.append(buf.strip_edges())
+	for raw_tok in text.strip_edges().split(" ", false):
+		var tok := String(raw_tok)
+		if buf != "" and buf.length() + 1 + tok.length() > CLAUSE_MAX:
+			out.append(buf)
+			buf = tok
+		else:
+			buf = tok if buf == "" else (buf + " " + tok)
+		var last := tok.rstrip(CLAUSE_TAIL).right(1)
+		if last != "" and CLAUSE_END.contains(last):
+			out.append(buf)
 			buf = ""
-	if buf.strip_edges() != "":
-		out.append(buf.strip_edges())
+	if buf != "":
+		out.append(buf)
 	return out
 
 
