@@ -156,6 +156,7 @@ func _attach_dub_row(anchor: Button, boot: Node) -> void:
 		return
 	var row := row_v as Button
 	row.name = "PtBrDubToggle"
+	row.mouse_default_cursor_shape = anchor.mouse_default_cursor_shape
 	row.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	if row.has_meta("value"):
 		var vlbl: Variant = row.get_meta("value")
@@ -165,6 +166,10 @@ func _attach_dub_row(anchor: Button, boot: Node) -> void:
 	col.move_child(row, anchor.get_index() + 1)
 	_dub_rows.append(row)
 
+	row.mouse_entered.connect(func() -> void:
+		if not row.disabled and row.focus_mode != Control.FOCUS_NONE:
+			row.grab_focus()
+	)
 	row.pressed.connect(func() -> void:
 		if bool(boot.call("has_voice_pack")):
 			boot.call("toggle_dubbing")
