@@ -1,6 +1,6 @@
 # Tutorial Completo de Instalação — Defilade em Português (PT-BR)
 
-Este guia explica passo a passo como instalar a **Tradução PT-BR (`v0.5.6`)** e o **Pacote Opcional de Dublagem 100% PT-BR (`v0.5.0`)** no **Defilade** (Steam), de forma simples e segura — mesmo que você nunca tenha instalado um mod antes.
+Este guia explica passo a passo como instalar a **Tradução PT-BR (`v0.5.7`)** e o **Pacote Opcional de Dublagem 100% PT-BR (`v0.5.0`)** no **Defilade** (Steam), de forma simples e segura — mesmo que você nunca tenha instalado um mod antes.
 
 > **Segurança garantida:** o mod **não modifica nenhum arquivo original do jogo** (`Defilade.exe` e `Defilade.pck` permanecem 100% intactos). Você pode jogar online, assistir replays, conquistar troféus e atualizar o jogo na Steam normalmente.
 
@@ -31,7 +31,7 @@ Antes de começar, verifique estes pontos rápidos:
 **Onde baixar os arquivos oficiais:**
 - Página oficial de lançamentos: **[github.com/leulfonseca/defilade-ptbr/releases](https://github.com/leulfonseca/defilade-ptbr/releases)**
   - **Mais Fácil — Instalador Gráfico (1 Clique):** `Instalar_Defilade_PTBR.bat` *(baixa e instala textos e vozes automaticamente — também vem incluído dentro do `.zip`)*
-  - **Obrigatório (instalação manual — Tradução + Interface):** `Defilade_ptBR-win64-v0.5.6.zip` (~1 MB)
+  - **Obrigatório (instalação manual — Tradução + Interface):** `Defilade_ptBR-win64-v0.5.7.zip` (~1 MB)
   - **Opcional (instalação manual — Dublagem 100% PT-BR):** `Defilade_ptBR_Vozes-v0.5.0.zip` (~38,1 MB)
 
 ---
@@ -67,7 +67,7 @@ Escolha o método que fizer mais sentido para você:
 ### Método 1 (Mais Fácil) — Instalador Gráfico com 1 Clique (`Instalar_Defilade_PTBR.bat`)
 
 1. Feche o Defilade e acesse **[github.com/leulfonseca/defilade-ptbr/releases](https://github.com/leulfonseca/defilade-ptbr/releases)**.
-2. Baixe o arquivo **`Instalar_Defilade_PTBR.bat`** *(ele também já vem dentro do `Defilade_ptBR-win64-v0.5.6.zip`)*.
+2. Baixe o arquivo **`Instalar_Defilade_PTBR.bat`** *(ele também já vem dentro do `Defilade_ptBR-win64-v0.5.7.zip`)*.
 3. Dê **dois cliques** em **`Instalar_Defilade_PTBR.bat`**.
    - Se o Windows SmartScreen mostrar uma tela azul de proteção (comum em instaladores independentes), clique em **Mais informações** → **Executar assim mesmo**.
 4. A janela **Instalador — Defilade Tradução PT-BR** vai abrir automaticamente:
@@ -80,18 +80,18 @@ Escolha o método que fizer mais sentido para você:
 
 ### Método 2 — Instalação manual pelo arquivo ZIP
 
-1. Acesse **[github.com/leulfonseca/defilade-ptbr/releases](https://github.com/leulfonseca/defilade-ptbr/releases)** e baixe **`Defilade_ptBR-win64-v0.5.6.zip`**.
+1. Acesse **[github.com/leulfonseca/defilade-ptbr/releases](https://github.com/leulfonseca/defilade-ptbr/releases)** e baixe **`Defilade_ptBR-win64-v0.5.7.zip`**.
 2. Abra o arquivo `.zip` baixado. Dentro dele existem na raiz:
    - o instalador gráfico **`Instalar_Defilade_PTBR.bat`** *(se quiser, basta extrair e dar dois cliques nele)*
    - o arquivo **`hid.dll`**
    - a pasta **`defilade_ptbr`**
 3. **Para instalar manualmente, arraste ou extraia `hid.dll` e a pasta `defilade_ptbr` diretamente para a pasta do Defilade** (a mesma pasta onde fica `Defilade.exe`).
    - Se o Windows perguntar se deseja substituir arquivos de uma versão anterior do mod, clique em **Substituir os arquivos no destino**.
-4. **Atenção ao erro mais comum:** não deixe os arquivos presos dentro de uma pasta extra (por exemplo, `Defilade\Defilade_ptBR-win64-v0.5.6\hid.dll` está **errado**). O arquivo `hid.dll` precisa ficar **lado a lado** com `Defilade.exe`.
+4. **Atenção ao erro mais comum:** não deixe os arquivos presos dentro de uma pasta extra (por exemplo, `Defilade\Defilade_ptBR-win64-v0.5.7\hid.dll` está **errado**). O arquivo `hid.dll` precisa ficar **lado a lado** com `Defilade.exe`.
 
 ### Método 3 — Instalação automática via `install.ps1` (Repositório local)
 
-Se você clonou o repositório do GitHub e já executou o build (`loader\win\build_win.bat` e `python scripts\build.py --version v0.5.6`), abra o PowerShell na pasta do projeto e rode:
+Se você clonou o repositório do GitHub e já executou o build (`loader\win\build_win.bat` e `python scripts\build.py --version v0.5.7`), abra o PowerShell na pasta do projeto e rode:
 
 ```powershell
 .\install.ps1
@@ -148,7 +148,7 @@ O **Pacote de Vozes 100% PT-BR (`Defilade_ptBR_Vozes-v0.5.0.zip`, ~38,1 MB)** é
 
 Para instalar manualmente via `.zip`:
 
-1. Certifique-se de que o **Mod de Tradução (`v0.5.6`)** do passo 3 já está instalado e que o jogo está **fechado**.
+1. Certifique-se de que o **Mod de Tradução (`v0.5.7`)** do passo 3 já está instalado e que o jogo está **fechado**.
 2. Baixe **`Defilade_ptBR_Vozes-v0.5.0.zip`** em **[github.com/leulfonseca/defilade-ptbr/releases](https://github.com/leulfonseca/defilade-ptbr/releases)**.
 3. Extraia o conteúdo do `.zip` **diretamente na pasta raiz do Defilade** (a mesma pasta do `Defilade.exe`).
    - Dentro do `.zip` já existe a estrutura `defilade_ptbr\audio_pt_BR\`, portanto o Windows vai mesclar automaticamente com a pasta `defilade_ptbr\` que você já criou.
@@ -205,7 +205,7 @@ No Linux e no Steam Deck, o Defilade roda por meio do **Proton**, que por padrã
 
 1. No Steam Deck, mude para o **Modo Desktop** (ou use sua Steam normal no Linux).
 2. Abra a pasta local do jogo pela Steam: **Biblioteca** → clique com o botão direito (ou ícone de engrenagem) em **Defilade** → **Gerenciar** → **Explorar arquivos locais**.
-3. Extraia `Defilade_ptBR-win64-v0.5.6.zip` (e, se desejar, `Defilade_ptBR_Vozes-v0.5.0.zip`) diretamente nessa pasta, exatamente como nos diagramas dos passos 3 e 4.
+3. Extraia `Defilade_ptBR-win64-v0.5.7.zip` (e, se desejar, `Defilade_ptBR_Vozes-v0.5.0.zip`) diretamente nessa pasta, exatamente como nos diagramas dos passos 3 e 4.
 4. Volte à Steam, clique com o botão direito (ou engrenagem) em **Defilade** → **Propriedades** → aba **Geral**.
 5. No campo **Opções de inicialização** (*Launch Options*), cole exatamente o comando abaixo (respeitando maiúsculas e minúsculas):
 
@@ -279,7 +279,7 @@ O Defilade ainda está aberto (ou ficou rodando em segundo plano).
 
 ### O jogo continuou totalmente em inglês após instalar
 Confira estes quatro pontos em ordem:
-1. **`hid.dll` está ao lado de `Defilade.exe`?** Um erro muito comum é extrair tudo dentro de uma pasta extra como `Defilade\Defilade_ptBR-win64-v0.5.6\`. Mova `hid.dll` e `defilade_ptbr\` para a raiz da pasta `Defilade\`.
+1. **`hid.dll` está ao lado de `Defilade.exe`?** Um erro muito comum é extrair tudo dentro de uma pasta extra como `Defilade\Defilade_ptBR-win64-v0.5.7\`. Mova `hid.dll` e `defilade_ptbr\` para a raiz da pasta `Defilade\`.
 2. **O antivírus removeu `hid.dll`?** Veja o item abaixo sobre falso positivo.
 3. **Verifique `defilade_ptbr\config.cfg`:** abra no Bloco de Notas e confirme que está com `enabled = true` e `lang = "pt_BR"`.
 4. **Está no Linux / Steam Deck?** Confirme se adicionou `WINEDLLOVERRIDES="hid=n,b" %command%` (com `%command%` em letras minúsculas) nas Opções de inicialização da Steam.
