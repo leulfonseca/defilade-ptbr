@@ -76995,3 +76995,1458 @@ msgstr "IFV + fuzileiros"
 msgctxt "script"
 msgid "APC + rifles"
 msgstr "APC + fuzileiros"
+
+#: scripts/ai/order_why.gd
+msgctxt "script"
+msgid "MORALE BROKEN, FALLING BACK"
+msgstr "MORAL QUEBRADO, RECUANDO"
+
+#: scripts/ai/order_why.gd
+msgctxt "script"
+msgid "TRANSPORT ONLY"
+msgstr "APENAS TRANSPORTE"
+
+#: scripts/core/hotkey_book.gd
+msgctxt "script"
+msgid "ZOOM IN"
+msgstr "APROXIMAR"
+
+#: scripts/core/hotkey_book.gd
+msgctxt "script"
+msgid "Brings the camera closer while it is held."
+msgstr "Aproxima a câmera enquanto pressionada."
+
+#: scripts/core/hotkey_book.gd
+msgctxt "script"
+msgid "ZOOM OUT"
+msgstr "AFASTAR"
+
+#: scripts/core/hotkey_book.gd
+msgctxt "script"
+msgid "Takes the camera farther away while it is held."
+msgstr "Afasta a câmera enquanto pressionada."
+
+#: scripts/core/hotkey_book.gd
+msgctxt "script"
+msgid "ENHANCED LIGHTING"
+msgstr "ILUMINAÇÃO APRIMORADA"
+
+#: scripts/core/hotkey_book.gd
+msgctxt "script"
+msgid "LIGHTING"
+msgstr "ILUMINAÇÃO"
+
+#: scripts/core/hotkey_book.gd
+msgctxt "script"
+msgid "Switch between the original lighting and your chosen look."
+msgstr "Alterna entre a iluminação original e o visual que você escolheu."
+
+#: scripts/core/hotkey_book.gd
+msgctxt "script"
+msgid "GOLD STANDARD LIGHTING"
+msgstr "ILUMINAÇÃO PADRÃO OURO"
+
+#: scripts/core/hotkey_book.gd
+msgctxt "script"
+msgid "GOLD STANDARD"
+msgstr "PADRÃO OURO"
+
+#: scripts/core/hotkey_book.gd
+msgctxt "script"
+msgid ""
+"Add stronger sunlight and cooler shadows. Press again for the standard "
+"enhanced look."
+msgstr ""
+"Adiciona luz solar mais forte e sombras mais frias. Pressione de novo para "
+"voltar ao visual aprimorado padrão."
+
+#: scripts/core/hotkey_book.gd
+msgctxt "script"
+msgid "REAL LOOK"
+msgstr "VISUAL REALISTA"
+
+#: scripts/core/hotkey_book.gd
+msgctxt "script"
+msgid ""
+"Switch the light of a real day and weathered surfaces on or off. Works on "
+"top of your chosen lighting."
+msgstr ""
+"Liga ou desliga a luz de um dia real e as superfícies desgastadas. Funciona "
+"sobre a iluminação que você escolheu."
+
+#: scripts/core/load_slices.gd
+msgctxt "script"
+msgid ""
+"First match after the update: getting the graphics ready for your %s. This "
+"can take a few minutes."
+msgstr ""
+"Primeira partida após a atualização: preparando os gráficos para seu %s. "
+"Isso pode levar alguns minutos."
+
+#: scripts/core/load_slices.gd
+msgctxt "script"
+msgid ""
+"Getting the graphics ready for your %s again. This can take a few minutes."
+msgstr ""
+"Preparando os gráficos para seu %s de novo. Isso pode levar alguns minutos."
+
+#: scripts/core/lobby_games.gd
+msgctxt "script"
+msgid "Mountains"
+msgstr "Montanhas"
+
+#: scripts/core/lobby_games.gd
+msgctxt "script"
+msgid "Lakes"
+msgstr "Lagos"
+
+#: scripts/core/lobby_games.gd
+msgctxt "script"
+msgid "Light"
+msgstr "Luz"
+
+#: scripts/core/lobby_games.gd
+msgctxt "script"
+msgid "SUNSET"
+msgstr "PÔR DO SOL"
+
+#: scripts/core/lobby_games.gd
+msgctxt "script"
+msgid "NIGHT"
+msgstr "NOITE"
+
+#: scripts/core/lobby_games.gd
+msgctxt "script"
+msgid "AUTUMN V2"
+msgstr "OUTONO V2"
+
+#: scripts/core/lobby_games.gd
+msgctxt "script"
+msgid "ITALIAN VALLEYS"
+msgstr "VALES ITALIANOS"
+
+#: scripts/core/lobby_games.gd
+msgctxt "script"
+msgid "Region"
+msgstr "Região"
+
+#: scripts/core/lobby_games.gd
+msgctxt "script"
+msgid "BREAKTHROUGH"
+msgstr "RUPTURA"
+
+#: scripts/core/lobby_games.gd
+msgctxt "script"
+msgid "ATTACKER"
+msgstr "ATACAR"
+
+#: scripts/core/lobby_games.gd
+msgctxt "script"
+msgid "DEFENDER"
+msgstr "DEFENDER"
+
+#: scripts/core/lobby_games.gd
+msgctxt "script"
+msgid "Role"
+msgstr "Função"
+
+#: scripts/core/lobby_games.gd
+msgctxt "script"
+msgid "REALISTIC AUTUMN V2"
+msgstr "OUTONO REALISTA V2"
+
+#: scripts/core/lobby_games.gd
+msgctxt "script"
+msgid "Generator"
+msgstr "Gerador"
+
+#: scripts/core/net_game.gd
+msgctxt "script"
+msgid "This match cannot be joined: %s."
+msgstr "Não é possível entrar nesta partida: %s."
+
+#: scripts/core/new_content.gd
+msgctxt "script"
+msgid "its map is not in this version of the game"
+msgstr "o mapa dela não existe nesta versão do jogo"
+
+#: scripts/core/save_watch.gd
+msgctxt "script"
+msgid "reading the battle took too long"
+msgstr "a leitura da batalha demorou demais"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "its battle could not save it"
+msgstr "a batalha não conseguiu salvar"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "its battle did not answer"
+msgstr "a batalha não respondeu"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "an error in the battle stopped it"
+msgstr "um erro na batalha impediu"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "it could not be written"
+msgstr "não foi possível gravar"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "NOT SAVED: %s"
+msgstr "NÃO SALVO: %s"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "STILL SAVING · %d S"
+msgstr "AINDA SALVANDO · %d S"
+
+#: scripts/fx/enhanced_lighting.gd
+msgctxt "script"
+msgid "SOFT GOLD"
+msgstr "OURO SUAVE"
+
+#: scripts/fx/enhanced_lighting.gd
+msgctxt "script"
+msgid "NEUTRAL"
+msgstr "NEUTRO"
+
+#: scripts/fx/enhanced_lighting.gd
+msgctxt "script"
+msgid "EMBER"
+msgstr "BRASA"
+
+#: scripts/fx/enhanced_lighting.gd
+msgctxt "script"
+msgid "SILVER"
+msgstr "PRATA"
+
+#: scripts/fx/enhanced_lighting.gd
+msgctxt "script"
+msgid "DRAMATIC"
+msgstr "DRAMÁTICO"
+
+#: scripts/logistics/outpost_link.gd
+msgctxt "script"
+msgid "NO WAY FOR ITS TRENCH"
+msgstr "SEM CAMINHO PARA A TRINCHEIRA"
+
+#: scripts/logistics/outpost_link.gd
+msgctxt "script"
+msgid "ITS NEW TRENCH IS COMING"
+msgstr "NOVA TRINCHEIRA A CAMINHO"
+
+#: scripts/logistics/outpost_link.gd
+msgctxt "script"
+msgid "BUILD A FOB WITHIN 120 M"
+msgstr "CONSTRUA UMA FOB A ATÉ 120 M"
+
+#: scripts/logistics/outpost_link.gd
+msgctxt "script"
+msgid "FORWARD BASE FIRST"
+msgstr "BASE AVANÇADA ANTES"
+
+#: scripts/logistics/outpost_link.gd
+msgctxt "script"
+msgid "FINISH YOUR BASE"
+msgstr "TERMINE SUA BASE"
+
+#: scripts/logistics/outpost_link.gd
+msgctxt "script"
+msgid "FINISH YOUR FORWARD BASE FIRST"
+msgstr "TERMINE PRIMEIRO SUA BASE AVANÇADA"
+
+#: scripts/logistics/outpost_link.gd
+msgctxt "script"
+msgid "BUILD A FORWARD BASE FIRST"
+msgstr "CONSTRUA PRIMEIRO UMA BASE AVANÇADA"
+
+#: scripts/logistics/squad_cards.gd
+msgctxt "script"
+msgid "Breach squad"
+msgstr "Esquadrão de invasão"
+
+#: scripts/logistics/supply_net.gd
+msgctxt "script"
+msgid "ON A MOUNTAIN"
+msgstr "EM UMA MONTANHA"
+
+#: scripts/logistics/supply_net.gd
+msgctxt "script"
+msgid "BASE BLOWN UP"
+msgstr "BASE EXPLODIDA"
+
+#: scripts/modes/base_gone.gd
+msgctxt "script"
+msgid "PULL DOWN"
+msgstr "DEMOLIR"
+
+#: scripts/modes/breakthrough.gd
+msgctxt "script"
+msgid "LINE SECURED   +%d MIN   +%d RESERVES"
+msgstr "LINHA TOMADA   +%d MIN   +%d RESERVAS"
+
+#: scripts/modes/breakthrough.gd
+msgctxt "script"
+msgid "LINE SECURED   +6 MIN   +%d RESERVES"
+msgstr "LINHA TOMADA   +6 MIN   +%d RESERVAS"
+
+#: scripts/modes/breakthrough.gd
+msgctxt "script"
+msgid "The attackers broke through all three lines."
+msgstr "Os atacantes romperam as três linhas."
+
+#: scripts/modes/breakthrough.gd
+msgctxt "script"
+msgid "The defenders held until time ran out."
+msgstr "Os defensores resistiram até o tempo acabar."
+
+#: scripts/modes/breakthrough.gd
+msgctxt "script"
+msgid "The attackers ran out of reserves."
+msgstr "Os atacantes ficaram sem reservas."
+
+#: scripts/modes/campaign_end.gd
+msgctxt "script"
+msgid "YOUR HQ HAS FALLEN"
+msgstr "SEU QG CAIU"
+
+#: scripts/modes/first_battle_lines.gd
+msgctxt "script"
+msgid ""
+"That selects only him. Your squads are listed up here in the corner, click "
+"one to select the whole squad."
+msgstr ""
+"Isso seleciona só ele. Seus esquadrões ficam listados aqui no canto; clique "
+"em um para selecionar o esquadrão inteiro."
+
+#: scripts/modes/first_battle_lines.gd
+msgctxt "script"
+msgid ""
+"The card at the bottom left shows every man in the squad, his wounds and his"
+" ammo."
+msgstr ""
+"O cartão no canto inferior esquerdo mostra cada homem do esquadrão, seus "
+"ferimentos e sua munição."
+
+#: scripts/modes/first_battle_lines.gd
+msgctxt "script"
+msgid ""
+"Enemy infantry is coming this way from past that house. Select your squad "
+"and right click the trench to get them into it."
+msgstr ""
+"Infantaria inimiga está vindo para cá por trás daquela casa. Selecione seu "
+"esquadrão e clique com o botão direito na trincheira para colocá-lo nela."
+
+#: scripts/modes/first_battle_lines.gd
+msgctxt "script"
+msgid ""
+"The enemy will try to take it back. Select your squad, right click the house"
+" and pick GARRISON, they take the windows and doors and hold it."
+msgstr ""
+"O inimigo vai tentar retomá-la. Selecione seu esquadrão, clique com o botão "
+"direito na casa e escolha GUARNIÇÃO; eles ocupam as janelas e portas e a "
+"mantêm."
+
+#: scripts/modes/first_battle_lines.gd
+msgctxt "script"
+msgid ""
+"An enemy tank is coming and it will bring that house down. Get your men out,"
+" select the squad and right click the trench."
+msgstr ""
+"Um tanque inimigo está vindo e vai derrubar aquela casa. Tire seus homens de"
+" lá: selecione o esquadrão e clique com o botão direito na trincheira."
+
+#: scripts/modes/first_battle_lines.gd
+msgctxt "script"
+msgid "Select your squad and right-click the forward base to build it."
+msgstr ""
+"Selecione seu esquadrão e clique com o botão direito na base avançada para "
+"construí-la."
+
+#: scripts/modes/first_battle_steps.gd
+msgctxt "script"
+msgid "Select your squad"
+msgstr "Selecione seu esquadrão"
+
+#: scripts/modes/first_battle_steps.gd
+msgctxt "script"
+msgid "Click your squad in the list at the top left"
+msgstr "Clique no seu esquadrão na lista no canto superior esquerdo"
+
+#: scripts/modes/first_battle_steps.gd
+msgctxt "script"
+msgid "Select your squad, then right-click the trench"
+msgstr "Selecione seu esquadrão e clique com o botão direito na trincheira"
+
+#: scripts/modes/first_battle_steps.gd
+msgctxt "script"
+msgid "Select your squad, right-click the house, then GARRISON"
+msgstr ""
+"Selecione seu esquadrão, clique com o botão direito na casa e depois em "
+"GUARNIÇÃO"
+
+#: scripts/modes/first_battle_steps.gd
+msgctxt "script"
+msgid "Select your squad, then right-click the house"
+msgstr "Selecione seu esquadrão e clique com o botão direito na casa"
+
+#: scripts/modes/first_battle_steps.gd
+msgctxt "script"
+msgid "Pick the AT team at the top left, ROCKET, then the tank"
+msgstr ""
+"Escolha a equipe AT no canto superior esquerdo, FOGUETE e depois o tanque"
+
+#: scripts/modes/first_battle_steps.gd
+msgctxt "script"
+msgid "Select your squad, then right-click the forward base"
+msgstr "Selecione seu esquadrão e clique com o botão direito na base avançada"
+
+#: scripts/modes/front_defend_setup.gd
+msgctxt "script"
+msgid ""
+"Where your forward base stands. NEAR and MID are close to the enemy's edge "
+"of the map. FAR is in front of your HQ."
+msgstr ""
+"Onde fica sua base avançada. PERTO e MÉDIO ficam próximos da borda inimiga "
+"do mapa. LONGE fica na frente do seu QG."
+
+#: scripts/modes/infantry_mode.gd
+msgctxt "script"
+msgid "ITALIAN VILLAGE"
+msgstr "POVOADO ITALIANO"
+
+#: scripts/modes/infantry_mode.gd
+msgctxt "script"
+msgid "VENICE CANALS"
+msgstr "CANAIS DE VENEZA"
+
+#: scripts/modes/infantry_mode.gd
+msgctxt "script"
+msgid "AMMO TRUCKS, TECHNICALS AND APCS AT 3× SKIRMISH PRICES"
+msgstr "CAMINHÕES DE MUNIÇÃO, PICAPES E APCS: 3× O PREÇO DA ESCARAMUÇA"
+
+#: scripts/modes/infantry_mode.gd
+msgctxt "script"
+msgid "HALF AMMO LOADS • RESUPPLY AT BASES AND AMMO TRUCKS"
+msgstr "METADE DA MUNIÇÃO • REABASTEÇA EM BASES E CAMINHÕES DE MUNIÇÃO"
+
+#: scripts/modes/infantry_mode.gd
+msgctxt "script"
+msgid "NO TANKS, IFVS, AIRCRAFT OR PARATROOPERS"
+msgstr "SEM TANQUES, IFVS, AERONAVES OU PARAQUEDISTAS"
+
+#: scripts/modes/infantry_mode.gd
+msgctxt "script"
+msgid "NO ATGMS, MORTARS OR ARTILLERY"
+msgstr "SEM ATGMS, MORTEIROS OU ARTILHARIA"
+
+#: scripts/modes/infantry_mode.gd
+msgctxt "script"
+msgid "LA GRANDE PIANURA"
+msgstr "LA GRANDE PIANURA"
+
+#: scripts/modes/infantry_mode.gd
+msgctxt "script"
+msgid "DUE FIUMI"
+msgstr "DUE FIUMI"
+
+#: scripts/modes/infantry_mode.gd
+msgctxt "script"
+msgid "POPLAR LANE"
+msgstr "ALAMEDA DOS CHOUPOS"
+
+#: scripts/modes/infantry_mode.gd
+msgctxt "script"
+msgid ""
+"840 m · Secure both towns, the piazza, then the far pair. Each line won adds"
+" 6 minutes and up to 40 reserves."
+msgstr ""
+"840 m · Tome os dois povoados, a piazza e depois os dois povoados do fundo. "
+"Cada linha vencida dá mais 6 minutos e até 40 reservas."
+
+#: scripts/modes/infantry_mode.gd
+msgctxt "script"
+msgid ""
+"Realistic Autumn · 560 m. Eight footbridges, fishing boats and a market on "
+"the quays."
+msgstr ""
+"Outono Realista · 560 m. Oito passarelas, barcos de pesca e um mercado no "
+"cais."
+
+#: scripts/modes/infantry_mode.gd
+msgctxt "script"
+msgid ""
+"Realistic Autumn · 1.40 km. Two rivers, six bridges and a market city. "
+"Reroll for new villages and fields."
+msgstr ""
+"Outono Realista · 1,40 km. Dois rios, seis pontes e uma cidade-mercado. Gere"
+" de novo para ter outros povoados e campos."
+
+#: scripts/modes/infantry_mode.gd
+msgctxt "script"
+msgid ""
+"Realistic Autumn · 1.12 km. A clock-tower city, riverside villages and six "
+"bridges across open fields."
+msgstr ""
+"Outono Realista · 1,12 km. Uma cidade com torre do relógio, povoados "
+"ribeirinhos e seis pontes em campo aberto."
+
+#: scripts/modes/infantry_mode.gd
+msgctxt "script"
+msgid ""
+"Realistic Autumn · 560 m. Two villages linked by a poplar road through "
+"fields and open pasture."
+msgstr ""
+"Outono Realista · 560 m. Dois povoados ligados por uma estrada de choupos "
+"entre plantações e pasto aberto."
+
+#: scripts/modes/infantry_mode.gd
+msgctxt "script"
+msgid ""
+"Realistic Autumn · 560 m. A hillside orchard, rooftop crossings and a "
+"riverside market."
+msgstr ""
+"Outono Realista · 560 m. Um pomar na encosta, travessias pelos telhados e um"
+" mercado à beira do rio."
+
+#: scripts/modes/rts_lobby.gd
+msgctxt "script"
+msgid "BREAKTHROUGH   ·   %s ATTACKS"
+msgstr "RUPTURA   ·   %s ATACA"
+
+#: scripts/ui/command.gd
+msgctxt "script"
+msgid "BREACH SQUAD"
+msgstr "ESQ. DE INVASÃO"
+
+#: scripts/ui/command.gd
+msgctxt "script"
+msgid ""
+"Three riflemen follow a tracked shield. They duck on impact and fire over "
+"the top and around both sides."
+msgstr ""
+"Três fuzileiros seguem um escudo sobre esteiras. Eles se abaixam ao serem "
+"atingidos e atiram por cima e pelos dois lados."
+
+#: scripts/ui/conquest_hud.gd
+msgctxt "script"
+msgid "TO PREPARE"
+msgstr "PREPARAÇÃO"
+
+#: scripts/ui/conquest_hud.gd
+msgctxt "script"
+msgid "TIME LEFT"
+msgstr "RESTANTE"
+
+#: scripts/ui/conquest_hud.gd
+msgctxt "script"
+msgid "ATTACK RESERVES"
+msgstr "RES. DE ATAQUE"
+
+#: scripts/ui/conquest_hud.gd
+msgctxt "script"
+msgid "%s   ·   LINE %d / 3"
+msgstr "%s   ·   LINHA %d / 3"
+
+#: scripts/ui/conquest_hud.gd
+msgctxt "script"
+msgid "PIAZZA DELLA FONTE"
+msgstr "PIAZZA DELLA FONTE"
+
+#: scripts/ui/conquest_hud.gd
+msgctxt "script"
+msgid "LA PIAZZA"
+msgstr "LA PIAZZA"
+
+#: scripts/ui/digger_word.gd
+msgctxt "script"
+msgid "SOLDIERS LAY MINES"
+msgstr "SOLDADOS COLOCAM MINAS"
+
+#: scripts/ui/digger_word.gd
+msgctxt "script"
+msgid "SOLDIERS DIG TUNNELS"
+msgstr "SOLDADOS CAVAM TÚNEIS"
+
+#: scripts/ui/digger_word.gd
+msgctxt "script"
+msgid "SOLDIERS REPAIR THIS"
+msgstr "SOLDADOS REPARAM ISTO"
+
+#: scripts/ui/help_panel.gd
+msgctxt "script"
+msgid ""
+"Select some men and press CREATE SQUAD in the bottom left, or Shift+S. A "
+"squad moves in formation, picking its shape for the ground unless you choose"
+" one in its panel, and works better the longer its men stay together. Click "
+"a man to select just him, double-click him for his whole squad. "
+msgstr ""
+"Selecione alguns homens e pressione CRIAR ESQUADRÃO no canto inferior "
+"esquerdo, ou Shift+S. Um esquadrão se move em formação, escolhendo o formato"
+" conforme o terreno a menos que você escolha um no painel dele, e funciona "
+"melhor quanto mais tempo seus homens permanecem juntos. Clique em um homem "
+"para selecionar só ele; dê um clique duplo para selecionar todo o esquadrão."
+" "
+
+#: scripts/ui/hover_plate.gd
+msgctxt "script"
+msgid "ORDERS GO TO THE ONE WITH A RALLY POINT"
+msgstr "ORDENS VÃO AO QUE TEM PONTO DE REUNIÃO"
+
+#: scripts/ui/lighting_rows.gd
+msgctxt "script"
+msgid "Enhanced lighting"
+msgstr "Iluminação aprimorada"
+
+#: scripts/ui/lighting_switch.gd
+msgctxt "script"
+msgid ""
+"Right-click to cycle Soft Gold, Neutral, Ember, Silver, Storm, Dramatic and "
+"Gold Standard."
+msgstr ""
+"Clique com o botão direito para alternar entre Ouro Suave, Neutro, Brasa, "
+"Prata, Tempestade, Dramático e Padrão Ouro."
+
+#: scripts/ui/lighting_switch.gd
+msgctxt "script"
+msgid "Drag to compare the original lighting at 0% with full Neutral at 100%."
+msgstr ""
+"Arraste para comparar a iluminação original em 0% com a Neutra completa em "
+"100%."
+
+#: scripts/ui/lighting_switch.gd
+msgctxt "script"
+msgid "Right-click for Neutral lighting and its live strength slider."
+msgstr ""
+"Clique com o botão direito para a iluminação Neutra e seu controle de "
+"intensidade em tempo real."
+
+#: scripts/ui/loading_tips.gd
+msgctxt "script"
+msgid ""
+"Click one of your guys and you only get him, whatever you tell him next only"
+" he does and the rest of the squad carries on, double click him or click his"
+" squad at the top left and you get all of them."
+msgstr ""
+"Clique em um dos seus soldados e você seleciona só ele: o que você ordenar "
+"em seguida só ele fará, enquanto o resto do esquadrão continua normalmente. "
+"Dê um clique duplo nele ou clique no esquadrão dele no canto superior "
+"esquerdo para selecionar todos."
+
+#: scripts/ui/loading_tips.gd
+msgctxt "script"
+msgid ""
+"Hold the right mouse button on the ground and drag to park a vehicle exactly"
+" where you want it, facing the way you dragged, a ghost shows you where it "
+"will stop."
+msgstr ""
+"Segure o botão direito do mouse no chão e arraste para estacionar um veículo"
+" exatamente onde quiser, virado na direção em que você arrastou; um fantasma"
+" mostra onde ele vai parar."
+
+#: scripts/ui/loading_tips.gd
+msgctxt "script"
+msgid ""
+"Right click drag straight from your tank and it backs up along the line you "
+"draw, the rest of your selected vehicles with it. Hold R and right click "
+"drag a line and they back up along it too."
+msgstr ""
+"Clique com o botão direito e arraste a partir do seu tanque para que ele dê "
+"ré pela linha que você desenhar, junto com os outros veículos selecionados. "
+"Segurar R, clicar com o botão direito e arrastar uma linha também faz todos "
+"darem ré por ela."
+
+#: scripts/ui/loadout_menu.gd
+msgctxt "script"
+msgid ""
+"BLUE's M113 or RED's MT-LB, unarmed. It takes your wounded back and "
+"ammunition up to the line."
+msgstr ""
+"o M113 do AZUL ou o MT-LB do VERMELHO, desarmado. Ele leva seus feridos para"
+" trás e munição para a linha de frente."
+
+#: scripts/ui/map_pick.gd
+msgctxt "script"
+msgid ""
+"In Infantry Conquest only soldiers on foot take flags. Ammo trucks, "
+"technicals and APCs cost three times their Skirmish price. Units carry half "
+"the usual ammunition. Keep ammo trucks close. No tanks, IFVs, aircraft, "
+"artillery, ATGMs, mortars or paratroopers."
+msgstr ""
+"Na Conquista de Infantaria, apenas soldados a pé capturam bandeiras. "
+"Caminhões de munição, picapes armadas e APCs custam três vezes o preço da "
+"Escaramuça. As unidades levam metade da munição normal. Mantenha caminhões "
+"de munição por perto. Sem tanques, IFVs, aeronaves, artilharia, ATGMs, "
+"morteiros ou paraquedistas."
+
+#: scripts/ui/mark_words.gd
+msgctxt "script"
+msgid "OFF (UNIT UI)"
+msgstr "DESL. (INTERFACE)"
+
+#: scripts/ui/mark_words.gd
+msgctxt "script"
+msgid "UNIT UI IS OFF.  %s BRINGS IT BACK"
+msgstr "INTERFACE DAS UNIDADES DESLIGADA.  %s REATIVA"
+
+#: scripts/ui/match_end.gd
+msgctxt "script"
+msgid ""
+"\n"
+"leave the game and your lobby opens again"
+msgstr ""
+"\n"
+"saia da partida e sua sala abre de novo"
+
+#: scripts/ui/outpost_place.gd
+msgctxt "script"
+msgid "NOT TAKEN: TRY ANOTHER SPOT"
+msgstr "NÃO ACEITO: TENTE OUTRO LUGAR"
+
+#: scripts/ui/pause_menu.gd
+msgctxt "script"
+msgid "ESC resume      ←→ change      ↑↓ choose      ENTER select"
+msgstr "ESC continuar      ←→ alterar      ↑↓ escolher      ENTER selecionar"
+
+#: scripts/ui/pause_menu.gd
+msgctxt "script"
+msgid "CONFIRM QUIT"
+msgstr "CONFIRMAR SAÍDA"
+
+#: scripts/ui/pull_down.gd
+msgctxt "script"
+msgid ""
+"Your soldiers take it down for half of what it cost. Press it twice, then "
+"select some and right click it"
+msgstr ""
+"Seus soldados demolem por metade do que custou. Pressione duas vezes, depois"
+" selecione alguns e clique na construção com o botão direito"
+
+#: scripts/ui/pull_down.gd
+msgctxt "script"
+msgid "LAST BASE"
+msgstr "ÚLTIMA BASE"
+
+#: scripts/ui/pull_down.gd
+msgctxt "script"
+msgid "SEND SOLDIERS TO TAKE IT DOWN"
+msgstr "MANDE SOLDADOS DEMOLIR"
+
+#: scripts/ui/pull_down.gd
+msgctxt "script"
+msgid "KEEP IT"
+msgstr "MANTER"
+
+#: scripts/ui/pull_down.gd
+msgctxt "script"
+msgid "PRESS AGAIN"
+msgstr "PRESSIONE DE NOVO"
+
+#: scripts/ui/pull_down.gd
+msgctxt "script"
+msgid "SELECT SOME AND RIGHT CLICK IT"
+msgstr "MANDE ALGUNS: BOTÃO DIREITO"
+
+#: scripts/ui/rally_words.gd
+msgctxt "script"
+msgid "MADE AT THE BARRACKS WITH THE RALLY POINT"
+msgstr "FEITO NO QUARTEL COM O PONTO DE REUNIÃO"
+
+#: scripts/ui/rally_words.gd
+msgctxt "script"
+msgid "MADE AT THE FACTORY WITH THE RALLY POINT"
+msgstr "FEITO NA FÁBRICA COM O PONTO DE REUNIÃO"
+
+#: scripts/ui/rally_words.gd
+msgctxt "script"
+msgid "MADE AT THE ONE WITH THE RALLY POINT"
+msgstr "FEITO NO QUE TEM O PONTO DE REUNIÃO"
+
+#: scripts/ui/real_look_switch.gd
+msgctxt "script"
+msgid ""
+"Lays the light of a real day and weathered surfaces over the picture; nights"
+" stay as they are. Drag for how much."
+msgstr ""
+"Aplica a luz de um dia real e superfícies desgastadas sobre a imagem; as "
+"noites ficam como estão. Arraste para definir a intensidade."
+
+#: scripts/ui/replays_page.gd
+msgctxt "script"
+msgid ""
+"No replays yet. Every single-player match you start is kept here. Online "
+"matches and loaded saves are not."
+msgstr ""
+"Nenhum replay ainda. Toda partida solo que você inicia fica guardada aqui. "
+"Partidas online e jogos carregados não ficam."
+
+#: scripts/ui/replays_page.gd
+msgctxt "script"
+msgid ""
+"Every single-player match you start is kept here, the newest %d. Online "
+"matches and loaded saves are not. Press one to watch it."
+msgstr ""
+"Toda partida solo que você inicia fica guardada aqui, as %d mais recentes. "
+"Partidas online e jogos carregados não ficam. Pressione uma para assistir."
+
+#: scripts/ui/soon_page.gd
+msgctxt "script"
+msgid "The playtesters have it now. It opens here once it is ready."
+msgstr "Os testadores já têm acesso. Abre aqui quando estiver pronto."
+
+#: scripts/ui/take_down.gd
+msgctxt "script"
+msgid "TAKEN DOWN"
+msgstr "DEMOLIDO"
+
+#: scripts/ui/take_down_sign.gd
+msgctxt "script"
+msgid "SOLDIERS ON THE WAY"
+msgstr "SOLDADOS A CAMINHO"
+
+#: scripts/ui/tent_menu.gd
+msgctxt "script"
+msgid "TOO FAR, %d M AT MOST"
+msgstr "LONGE DEMAIS, %d M NO MÁXIMO"
+
+#: scripts/ui/tester_menu.gd
+msgctxt "script"
+msgid "Autumn towns, Italian fields, lakes and ridges."
+msgstr "Cidades de outono, campos italianos, lagos e serras."
+
+#: scripts/ui/tester_menu.gd
+msgctxt "script"
+msgid "Capture all three lines before time or reserves run out."
+msgstr "Capture as três linhas antes que o tempo ou as reservas acabem."
+
+#: scripts/ui/tester_menu.gd
+msgctxt "script"
+msgid "Hold one objective until time or enemy reserves run out."
+msgstr "Defenda um objetivo até acabar o tempo ou as reservas do inimigo."
+
+#: scripts/ui/tester_menu.gd
+msgctxt "script"
+msgid ""
+"↑↓ choose      ←→ change      ENTER select      ESC back      F11 fullscreen"
+msgstr ""
+"↑↓ escolher      ←→ alterar      ENTER selecionar      ESC voltar      F11 "
+"tela cheia"
+
+#: scripts/ui/trench_markers.gd
+msgctxt "script"
+msgid "THE OUTPOST'S TRENCH  CANCEL THE OUTPOST INSTEAD"
+msgstr "TRINCHEIRA DO POSTO AVANÇADO  CANCELE O POSTO"
+
+#: scripts/ui/tunnel_clicks.gd
+msgctxt "script"
+msgid "BACK TO THE SURFACE (ESC)"
+msgstr "VOLTAR À SUPERFÍCIE (ESC)"
+
+#: scripts/ui/tunnel_clicks.gd
+msgctxt "script"
+msgid "YOU ARE LOOKING AT THE TUNNELS UNDER THE MAP"
+msgstr "VOCÊ ESTÁ VENDO OS TÚNEIS SOB O MAPA"
+
+#: scripts/ui/ui_guide_words.gd
+msgctxt "script"
+msgid ""
+"An unarmed carrier that takes your wounded to the medic tent and ammunition "
+"to the front. It carries a squad too."
+msgstr ""
+"Um transporte desarmado que leva seus feridos à tenda médica e munição para "
+"a frente. Também transporta um esquadrão."
+
+#: scripts/ui/ui_guide_words.gd
+msgctxt "script"
+msgid ""
+"Repairs your buildings and vehicles, by himself when he is left near them. "
+"To send him, right-click a damaged building, or hold right-click on a "
+"damaged vehicle."
+msgstr ""
+"Repara seus edifícios e veículos sozinho quando deixado perto deles. Para "
+"enviá-lo, clique com o botão direito em um edifício danificado, ou segure o "
+"botão direito em um veículo danificado."
+
+#: scripts/ui/ui_guide_words.gd
+msgctxt "script"
+msgid ""
+"Three riflemen follow a tracked shield. They duck on impact and fire over "
+"the top and around the sides."
+msgstr ""
+"Três fuzileiros seguem um escudo sobre esteiras. Eles se abaixam ao serem "
+"atingidos e atiram por cima e pelos lados."
+
+#: scripts/ui/ui_guide_words.gd
+msgctxt "script"
+msgid "zoom in and out while held"
+msgstr "aproxima e afasta o zoom enquanto pressionada"
+
+#: scripts/ui/whose_base.gd
+msgctxt "script"
+msgid "YOUR PARTNER'S BASE"
+msgstr "BASE DO SEU PARCEIRO"
+
+#: scripts/ui/whose_base.gd
+msgctxt "script"
+msgid "YOUR PARTNER'S BUILDING"
+msgstr "EDIFÍCIO DO SEU PARCEIRO"
+
+#: scripts/ui/whose_base.gd
+msgctxt "script"
+msgid "YOUR PARTNER'S OUTPOST"
+msgstr "POSTO AVANÇADO DO SEU PARCEIRO"
+
+#: scripts/world/map_gen.gd
+msgctxt "script"
+msgid "High Sun"
+msgstr "Sol alto"
+
+#: scripts/world/map_gen.gd
+msgctxt "script"
+msgid "Sunset"
+msgstr "Pôr do sol"
+
+#: scripts/world/map_gen.gd
+msgctxt "script"
+msgid "Night"
+msgstr "Noite"
+
+#: scripts/world/map_gen.gd
+msgctxt "script"
+msgid "Realistic Autumn · 560 m · Venice canals"
+msgstr "Outono Realista · 560 m · Canais de Veneza"
+
+#: scripts/world/map_gen.gd
+msgctxt "script"
+msgid "Realistic Autumn · 1.40 km · La Grande Pianura"
+msgstr "Outono Realista · 1,40 km · La Grande Pianura"
+
+#: scripts/world/map_gen.gd
+msgctxt "script"
+msgid "Realistic Autumn · 1.12 km · Due Fiumi"
+msgstr "Outono Realista · 1,12 km · Due Fiumi"
+
+#: scripts/world/map_gen.gd
+msgctxt "script"
+msgid "Realistic Autumn · 560 m · Poplar Lane"
+msgstr "Outono Realista · 560 m · Alameda dos Choupos"
+
+#: scripts/world/map_gen.gd
+msgctxt "script"
+msgid "Realistic Autumn · 560 m · Italian village"
+msgstr "Outono Realista · 560 m · Povoado italiano"
+
+#: scripts/world/map_gen.gd
+msgctxt "script"
+msgid "Realistic Autumn V2"
+msgstr "Outono Realista V2"
+
+#: Assets/lang/zh_CN.json
+msgctxt "script"
+msgid "%s SURRENDERED: NOTHING LEFT TO FIGHT WITH"
+msgstr "%s SE RENDEU: NADA RESTOU PARA LUTAR"
+
+#: Assets/lang/zh_CN.json
+msgctxt "script"
+msgid "BREAKTHROUGH  ·  ATTACK"
+msgstr "RUPTURA  ·  ATACAR"
+
+#: Assets/lang/zh_CN.json
+msgctxt "script"
+msgid "BREAKTHROUGH  ·  DEFEND"
+msgstr "RUPTURA  ·  DEFENDER"
+
+#: Assets/lang/zh_CN.json
+msgctxt "script"
+msgid "Breakthrough · 840 m · Italian village · %s"
+msgstr "Ruptura · 840 m · Povoado italiano · %s"
+
+#: Assets/lang/zh_CN.json
+msgctxt "script"
+msgid "GENERATOR"
+msgstr "GERADOR"
+
+#: Assets/lang/zh_CN.json
+msgctxt "script"
+msgid "HIGH SUN"
+msgstr "SOL ALTO"
+
+#: Assets/lang/zh_CN.json
+msgctxt "script"
+msgid "Italian Valleys · 1.40 km · %s"
+msgstr "Vales Italianos · 1,40 km · %s"
+
+#: Assets/lang/zh_CN.json
+msgctxt "script"
+msgid "LAKES"
+msgstr "LAGOS"
+
+#: Assets/lang/zh_CN.json
+msgctxt "script"
+msgid "MOUNTAINS"
+msgstr "MONTANHAS"
+
+#: Assets/lang/zh_CN.json
+msgctxt "script"
+msgid "Realistic Autumn · 1.12 km · Due Fiumi · %s"
+msgstr "Outono Realista · 1,12 km · Due Fiumi · %s"
+
+#: Assets/lang/zh_CN.json
+msgctxt "script"
+msgid "Realistic Autumn · 1.40 km · La Grande Pianura · %s"
+msgstr "Outono Realista · 1,40 km · La Grande Pianura · %s"
+
+#: Assets/lang/zh_CN.json
+msgctxt "script"
+msgid "Realistic Autumn · 560 m · Italian village · %s"
+msgstr "Outono Realista · 560 m · Povoado italiano · %s"
+
+#: Assets/lang/zh_CN.json
+msgctxt "script"
+msgid "Realistic Autumn · 560 m · Poplar Lane · %s"
+msgstr "Outono Realista · 560 m · Alameda dos Choupos · %s"
+
+#: Assets/lang/zh_CN.json
+msgctxt "script"
+msgid "THE ATTACKERS BROKE THROUGH ALL THREE LINES"
+msgstr "OS ATACANTES ROMPERAM AS TRÊS LINHAS"
+
+#: Assets/lang/zh_CN.json
+msgctxt "script"
+msgid "THE ATTACKERS RAN OUT OF RESERVES"
+msgstr "OS ATACANTES FICARAM SEM RESERVAS"
+
+#: Assets/lang/zh_CN.json
+msgctxt "script"
+msgid "THE DEFENDERS HELD UNTIL TIME RAN OUT"
+msgstr "OS DEFENSORES RESISTIRAM ATÉ O TEMPO ACABAR"
+
+#: Assets/lang/zh_CN.json
+msgctxt "script"
+msgid "Takes it down for half of what it cost. Press it twice"
+msgstr "Demole por metade do que custou. Pressione duas vezes"
+
+#: Assets/lang/zh_CN.json
+msgctxt "script"
+msgid "not saved: %s"
+msgstr "não salvo: %s"
+
+#: Assets/lang/zh_CN.json
+msgctxt "script"
+msgid "still saving · %d s"
+msgstr "ainda salvando · %d s"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"in INFANTRY only soldiers on foot can take flags. vehicles cost three times "
+"as much as in SKIRMISH"
+msgstr ""
+"em INFANTARIA apenas soldados a pé capturam bandeiras. veículos custam três "
+"vezes mais que em ESCARAMUÇA"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"ARMY CAP, on the seats page, is the largest army each player can have. it is"
+" OFF unless you set one, and a cap reads like 150 EACH · 300 TOTAL"
+msgstr ""
+"LIMITE DE EXÉRCITO, na página de assentos, é o maior exército que cada "
+"jogador pode ter. fica DESLIGADO a menos que você defina um, e o limite "
+"aparece como 150 CADA · 300 TOTAL"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"you can order ammo trucks at your bases, technicals and APCs at the factory "
+"and ambulances at medic tents"
+msgstr ""
+"você pode pedir caminhões de munição nas suas bases, picapes armadas e APCs "
+"na fábrica e ambulâncias nas tendas médicas"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"choose CONQUEST or BREAKTHROUGH on the map card. only soldiers on foot take "
+"a flag"
+msgstr ""
+"escolha CONQUISTA ou RUPTURA no cartão do mapa. apenas soldados a pé "
+"capturam uma bandeira"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"units carry half their usual ammunition. a rifleman has 135 rounds, a "
+"machine gunner has 650 and an RPG man has two rockets"
+msgstr ""
+"as unidades levam metade da munição normal. um fuzileiro tem 135 tiros, um "
+"metralhador tem 650 e um atirador de RPG tem dois foguetes"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"bring ammunition up to your squads. bases, crates and ammo trucks still hold"
+" the same amount"
+msgstr ""
+"leve munição até seus esquadrões. bases, caixas e caminhões de munição ainda"
+" guardam a mesma quantidade"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"every vehicle costs three times its price in SKIRMISH, including any factory"
+" discount"
+msgstr ""
+"todo veículo custa três vezes o preço da ESCARAMUÇA, incluindo qualquer "
+"desconto de fábrica"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"the West has the Stryker and MAXXPRO, the East has the BTR-80 and Kozak-5, "
+"and the REBELS have the pickup and jeep"
+msgstr ""
+"o Ocidente tem o Stryker e o MAXXPRO, o Oriente tem o BTR-80 e o Kozak-5, e "
+"os REBELDES têm a picape e o jipe"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid "there are no tanks, IFVs, artillery, mortars, drones or paratroopers"
+msgstr "não há tanques, IFVs, artilharia, morteiros, drones nem paraquedistas"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid "you can train RPG teams but no ATGM teams"
+msgstr "você pode treinar equipes de RPG, mas não equipes de ATGM"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid "breakthrough"
+msgstr "ruptura"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"choose ATTACKER or DEFENDER. in a lobby the host sets which side attacks"
+msgstr ""
+"escolha ATACAR ou DEFENDER. em uma sala, o anfitrião define qual lado ataca"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"take both towns together, then the piazza, then both far towns. defenders "
+"can retake a town until the line falls"
+msgstr ""
+"tome os dois povoados juntos, depois a piazza e depois os dois povoados do "
+"fundo. os defensores podem retomar um povoado até a linha cair"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"attackers start with 12 minutes and 120 reserves. each soldier lost costs "
+"one reserve. each of the first two lines adds 6 minutes and restores up to "
+"40 reserves"
+msgstr ""
+"os atacantes começam com 12 minutos e 120 reservas. cada soldado perdido "
+"custa uma reserva. cada uma das duas primeiras linhas dá mais 6 minutos e "
+"recupera até 40 reservas"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid "hold until the attack runs out of time or reserves to win on defence"
+msgstr ""
+"para vencer na defesa, resista até o ataque ficar sem tempo ou sem reservas"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid "the city generator has its own rows on the map page"
+msgstr "o gerador de cidades tem suas próprias linhas na página de mapa"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"ARMY CAP on the seats page sets how big an army can get. it is OFF unless "
+"you set one"
+msgstr ""
+"LIMITE DE EXÉRCITO na página de assentos define o tamanho máximo de um "
+"exército. fica DESLIGADO a menos que você defina um"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"right drag over your own work to take it back. you get the full price back "
+"while it is only staked out"
+msgstr ""
+"arraste com o botão direito sobre sua própria obra para desfazê-la. você "
+"recebe o valor total de volta enquanto estiver apenas demarcada"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"a building that stands is taken down by your soldiers. press PULL DOWN on it"
+" twice or right drag over it, then select some and right click the building."
+" up to half its price comes back when it is gone"
+msgstr ""
+"um edifício pronto é demolido pelos seus soldados. pressione DEMOLIR nele "
+"duas vezes ou arraste com o botão direito sobre ele, depois selecione alguns"
+" e clique com o botão direito no edifício. até metade do preço volta quando "
+"ele some"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"the work stops while the enemy is in the base, and slips back when nobody is"
+" at it"
+msgstr ""
+"o trabalho para enquanto o inimigo está na base, e regride quando não há "
+"ninguém trabalhando"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"right drag over your own work to take it back. a tower, a bunker or a tank "
+"trench that stands needs your soldiers for it, as a building does"
+msgstr ""
+"arraste com o botão direito sobre sua própria obra para desfazê-la. uma "
+"torre, um bunker ou uma trincheira de tanque já prontos precisam dos seus "
+"soldados para isso, como um edifício"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"in INFANTRY you can train RPG teams. there are no ATGM teams, mortar "
+"sections, MANPADS teams or paratroopers"
+msgstr ""
+"em INFANTARIA você pode treinar equipes de RPG. não há equipes de ATGM, "
+"seções de morteiro, equipes de MANPADS nem paraquedistas"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"in a skirmish every side pays the same 700 supply for it, and no discount "
+"applies. in DEFEND it costs 1000"
+msgstr ""
+"em uma escaramuça cada lado paga os mesmos 700 de suprimentos por ela, e "
+"nenhum desconto se aplica. em DEFENDER ela custa 1000"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"their reach is 42 to 250 m in every mode but FRONTLINES, where it is 80 to "
+"1400 m"
+msgstr ""
+"seu alcance é de 42 a 250 m em todos os modos, menos em LINHAS DE FRENTE, "
+"onde é de 80 a 1400 m"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"these pages give the SKIRMISH prices. in INFANTRY every vehicle you can "
+"order costs three times as much"
+msgstr ""
+"estas páginas mostram os preços da ESCARAMUÇA. em INFANTARIA todo veículo "
+"que você pode pedir custa três vezes mais"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"it carries 4 missiles that reach 18 to 216 m. it fires them only when it has"
+" stopped, and it stands still while it guides one"
+msgstr ""
+"ele carrega 4 mísseis que alcançam de 18 a 216 m. só dispara quando está "
+"parado, e fica imóvel enquanto guia um"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid "the BMP-3 also has a 100 mm gun that reaches 150 m"
+msgstr "o BMP-3 também tem um canhão de 100 mm que alcança 150 m"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid "in a skirmish the missile reaches 194 m and one in four goes wide"
+msgstr ""
+"em uma escaramuça o míssil alcança 194 m e um em cada quatro erra o alvo"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"a tank shell that hits a BMP-3 destroys it. a Bradley takes two, or one from"
+" behind"
+msgstr ""
+"um projétil de tanque que acerta um BMP-3 o destrói. um Bradley aguenta "
+"dois, ou um por trás"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"in FRONTLINES the MECH SQUAD is a fighting vehicle with its soldiers. it "
+"costs 1700 supply and 17 MEN, and there the cannon reaches 184 m and the "
+"missile 345 m"
+msgstr ""
+"em LINHAS DE FRENTE, o ESQUADRÃO MECANIZADO é um veículo de combate com seus"
+" soldados. custa 1700 de suprimentos e 17 HOMENS, e lá o canhão alcança 184 "
+"m e o míssil 345 m"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"three shells into the front destroy a tank, two on the side or one from "
+"behind"
+msgstr ""
+"três projéteis na frente destroem um tanque, dois na lateral ou um por trás"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"four rockets on the front destroy a tank, three on the side or two from "
+"behind. a hit on the front can glance off"
+msgstr ""
+"quatro foguetes na frente destroem um tanque, três na lateral ou dois por "
+"trás. um acerto na frente pode ricochetear"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"in FRONTLINES a tank costs 1600 supply and 3 MEN. there its gun reaches 184 "
+"m at soldiers and 422 m at vehicles"
+msgstr ""
+"em LINHAS DE FRENTE, um tanque custa 1600 de suprimentos e 3 HOMENS. lá seu "
+"canhão alcança 184 m contra soldados e 422 m contra veículos"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"in a skirmish artillery and rockets reach twice as far as in the other modes"
+msgstr ""
+"em uma escaramuça, artilharia e foguetes alcançam o dobro da distância dos "
+"outros modos"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"in INFANTRY there are no aircraft, air strikes, drones, artillery or mortars"
+msgstr ""
+"em INFANTARIA não há aeronaves, ataques aéreos, drones, artilharia nem "
+"morteiros"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"it needs no building and no research. it costs 1700 supply for the East and "
+"1900 for the REBELS, paid when you aim, and at most three are in the air at "
+"once"
+msgstr ""
+"não precisa de construção nem pesquisa. custa 1700 de suprimentos para o "
+"Oriente e 1900 para os REBELDES, pagos ao mirar, e no máximo três ficam no "
+"ar por vez"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid "neither INFANTRY nor FRONTLINES has the one-way drone"
+msgstr "nem INFANTARIA nem LINHAS DE FRENTE têm o drone suicida"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"click a soldier or a vehicle to select only that one. your orders go to him "
+"alone and the rest of his squad carries on"
+msgstr ""
+"clique em um soldado ou veículo para selecionar só ele. suas ordens vão "
+"apenas para ele, e o resto do esquadrão continua normalmente"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid "drag a box to select the soldiers and vehicles inside it"
+msgstr "arraste uma caixa para selecionar os soldados e veículos dentro dela"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid "SHIFT or CTRL and a click adds one or takes him out"
+msgstr "SHIFT ou CTRL e um clique adiciona um ou o remove"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"double click a mark on the battlefield to select every unit of the same kind"
+" on the screen"
+msgstr ""
+"dê um clique duplo em uma marca no campo de batalha para selecionar todas as"
+" unidades do mesmo tipo na tela"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"the two soldiers of an ATGM or a mortar are one unit. a click on either "
+"selects both"
+msgstr ""
+"os dois soldados de um ATGM ou de um morteiro são uma unidade. um clique em "
+"qualquer um seleciona os dois"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"zoomed far out, where you see only the marks, a click and a box take whole "
+"squads"
+msgstr ""
+"com o zoom bem afastado, onde você vê apenas as marcas, um clique ou uma "
+"caixa seleciona esquadrões inteiros"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "ui"
+msgid ""
+"he is killed outright by a direct hit from a mortar bomb, a rocket, a "
+"missile, a tank or artillery shell or a bomb"
+msgstr ""
+"ele morre na hora com um impacto direto de granada de morteiro, foguete, "
+"míssil, projétil de tanque ou de artilharia, ou bomba"
+
+#: scripts/ui/lighting_switch.gd
+msgctxt "ui"
+msgid "LIGHTING"
+msgstr "LUZ"
+
+#: scripts/ui/real_look_switch.gd
+msgctxt "ui"
+msgid "REAL LOOK"
+msgstr "REALISTA"
+
+#: scripts/ui/lighting_switch.gd
+msgctxt "script:scripts/ui/lighting_switch.gd"
+msgid "ON"
+msgstr "SIM"
+
+#: scripts/ui/lighting_switch.gd
+msgctxt "script:scripts/ui/lighting_switch.gd"
+msgid "OFF"
+msgstr "NÃO"
+
+#: scripts/ui/loading_tips.gd
+msgctxt "script"
+msgid ""
+"Play co-op against the AI with your friends or go head to head, the match "
+"runs on the PC of whoever makes the lobby so let the one with the fastest PC"
+" make it."
+msgstr ""
+"Jogue no cooperativo contra a IA com seus amigos ou em confronto direto; a "
+"partida roda no PC de quem cria a sala, então deixe quem tem o PC mais "
+"rápido criar."
+
+#: scripts/ui/hover_plate.gd
+msgctxt "script"
+msgid "SELECT THIS ONE TO TRAIN HERE"
+msgstr "SELECIONE ESTE PARA TREINAR AQUI"
+
+#: scripts/ui/pause_menu.gd
+msgctxt "script"
+msgid "still saving: leave now and this save is lost"
+msgstr "ainda salvando: se sair agora, este jogo salvo será perdido"
+
+#: Assets/lang/zh_CN.json
+msgctxt "script"
+msgid "NEEDS A SOLDIER"
+msgstr "PRECISA DE UM SOLDADO"

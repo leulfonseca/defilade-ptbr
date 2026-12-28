@@ -245,6 +245,7 @@
     "scripts/ui/jet_aim.gdc",
     "scripts/ui/key_tips.gdc",
     "scripts/ui/language.gdc",
+    "scripts/ui/lighting_switch.gdc",
     "scripts/ui/lobby_parts.gdc",
     "scripts/ui/map_pencil.gdc",
     "scripts/ui/map_ping.gdc",
