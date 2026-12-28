@@ -1,13 +1,14 @@
-# Defilade — Tradução e Dublagem 100% PT-BR (v0.5.5)
+# Defilade — Tradução e Dublagem 100% PT-BR (v0.5.6)
 
-Mod de tradução **100% em português brasileiro (PT-BR)** para **Defilade** (Steam, Windows x64 — compatível com `v0.1.261` / buildid `27568766`), com **pacote opcional de dublagem 100% PT-BR**, sem alterar nenhum arquivo original do jogo (`Defilade.exe` e `Defilade.pck` permanecem intactos).
+Mod de tradução **100% em português brasileiro (PT-BR)** para **Defilade** (Steam, Windows x64 — compatível com `v0.1.277` / buildid `27690032`), com **pacote opcional de dublagem 100% PT-BR**, sem alterar nenhum arquivo original do jogo (`Defilade.exe` e `Defilade.pck` permanecem intactos).
 
 > **Novo por aqui?** Leia o **[Tutorial Completo de Instalação (Passo a Passo)](docs/TUTORIAL_INSTALACAO.md)** — com instruções para iniciantes, diagramas de pastas, pacote de vozes, Steam Deck/Linux e solução de problemas.
 > *(Versão pronta para copiar e colar nos Guias/Discussões da Steam em [`docs/STEAM_GUIDE.bbcode`](docs/STEAM_GUIDE.bbcode).)*
 
-## Destaques da v0.5.5
+## Destaques da v0.5.6
 
-- **Tradução 100% PT-BR**: 12.583 strings de interface/scripts + 3.118 padrões dinâmicos em tempo de execução + legendas do tutorial e do instrutor.
+- **Tradução 100% PT-BR**: 12.814 strings de interface/scripts + 3.151 padrões dinâmicos em tempo de execução + legendas do tutorial e do instrutor.
+- **Textos do jogo `v0.1.277`**: modo Ruptura (*Breakthrough*), mapas novos, estilos de iluminação, demolição de construções, tutorial interativo e páginas novas da wiki. As notas de atualização do jogo e alguns textos muito recentes ainda podem aparecer em inglês.
 - **Pacote Opcional de Dublagem 100% PT-BR (`Defilade_ptBR_Vozes-v0.5.0.zip`, ~38,1 MB — 2.835 arquivos)**: cobre **todas as falas do jogo** em português brasileiro com elenco brasileiro dedicado (**Nassif**, **Daniel**, **Eliel**, **Dantas**, **Talis**, **Davi**, **Felipe** e **Cambero**):
   - **Tutorial completo** (`10` clipes em microfone de briefing + legendas/cues sincronizados)
   - **Alto Comando / QG Oeste e Leste** (`792` clipes com processamento DSP autêntico de rádio militar VHF)
@@ -41,10 +42,10 @@ Não precisa mexer em código, terminal nem procurar pastas manualmente:
    - Clique em **Instalar / Atualizar** e aguarde concluir.
 4. Abra o jogo normalmente pela Steam! *(O mesmo instalador também possui botão **Desinstalar** com 1 clique.)*
 
-### Método 2 — Instalação manual pelo arquivo `.zip` (`v0.5.5`)
+### Método 2 — Instalação manual pelo arquivo `.zip` (`v0.5.6`)
 
 1. Feche o Defilade e acesse **[GitHub Releases](https://github.com/leulfonseca/defilade-ptbr/releases)**.
-2. Baixe **`Defilade_ptBR-win64-v0.5.5.zip`** (~1 MB) e extraia `hid.dll` e a pasta `defilade_ptbr\` diretamente na pasta do jogo (onde está `Defilade.exe`, ex.: `...\steamapps\common\Defilade\`). *(O `.zip` também traz `Instalar_Defilade_PTBR.bat`, que instala offline ao receber dois cliques.)*
+2. Baixe **`Defilade_ptBR-win64-v0.5.6.zip`** (~1 MB) e extraia `hid.dll` e a pasta `defilade_ptbr\` diretamente na pasta do jogo (onde está `Defilade.exe`, ex.: `...\steamapps\common\Defilade\`). *(O `.zip` também traz `Instalar_Defilade_PTBR.bat`, que instala offline ao receber dois cliques.)*
 3. *(Opcional — Dublagem 100% PT-BR)* Baixe **`Defilade_ptBR_Vozes-v0.5.0.zip`** (~38,1 MB) e extraia na mesma pasta do jogo (cria `defilade_ptbr\audio_pt_BR\`).
 4. Abra o jogo normalmente pelo Steam.
 
@@ -79,7 +80,7 @@ Requisitos: Visual Studio 2022 Build Tools (`cl`/`ml64`) e Python 3 com `polib`.
 ```powershell
 loader\win\build_win.bat
 python scripts\verify.py
-python scripts\build.py --version v0.5.5
+python scripts\build.py --version v0.5.6
 ```
 
 Para instruções de publicação no GitHub Releases, Nexus Mods e Guias da Comunidade Steam, consulte [`docs/PUBLISH_GUIDE.md`](docs/PUBLISH_GUIDE.md) (com textos prontos em [`docs/STEAM_GUIDE.bbcode`](docs/STEAM_GUIDE.bbcode) e [`docs/NEXUS_DESCRIPTION.bbcode`](docs/NEXUS_DESCRIPTION.bbcode)).
