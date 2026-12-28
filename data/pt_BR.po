@@ -78450,3 +78450,1543 @@ msgstr "ainda salvando: se sair agora, este jogo salvo será perdido"
 msgctxt "script"
 msgid "NEEDS A SOLDIER"
 msgstr "PRECISA DE UM SOLDADO"
+
+#: scripts/ai/order_why.gd
+msgctxt "script"
+msgid "NO GUN"
+msgstr "SEM ARMA"
+
+#: scripts/ai/order_why.gd
+msgctxt "script"
+msgid "CAN'T HURT ARMOR"
+msgstr "NÃO FERE BLINDADOS"
+
+#: scripts/ai/order_why.gd
+msgctxt "script"
+msgid "AIRCRAFT ONLY"
+msgstr "SÓ AERONAVES"
+
+#: scripts/ai/order_why.gd
+msgctxt "script"
+msgid "UNDERGROUND"
+msgstr "NO SUBSOLO"
+
+#: scripts/ai/order_why.gd
+msgctxt "script"
+msgid "IN A VEHICLE"
+msgstr "EM UM VEÍCULO"
+
+#: scripts/ai/order_why.gd
+msgctxt "script"
+msgid "MOVING UP"
+msgstr "AVANÇANDO"
+
+#: scripts/ai/order_why.gd
+msgctxt "script"
+msgid "CAN'T FIRE ON IT"
+msgstr "NÃO PODE ATIRAR NELE"
+
+#: scripts/ai/order_why.gd
+msgctxt "script"
+msgid "FRIENDLY FIRE"
+msgstr "FOGO AMIGO"
+
+#: scripts/ai/order_why.gd
+msgctxt "script"
+msgid "PLANNING"
+msgstr "PLANEJANDO"
+
+#: scripts/ai/order_why.gd
+msgctxt "script"
+msgid "NEXT ATTACK"
+msgstr "PRÓXIMO ATAQUE"
+
+#: scripts/ai/order_why.gd
+msgctxt "script"
+msgid "REGROUPING"
+msgstr "REAGRUPANDO"
+
+#: scripts/core/hotkey_book.gd
+msgctxt "script"
+msgid ""
+"No key needed to reverse one: right-drag from the vehicle itself and it "
+"backs up along the line you draw. Or hold it and right-click behind your "
+"vehicles: they reverse to that spot. Hold it and right-drag to draw the way "
+"back. Tap it twice and they reverse out along their own tracks."
+msgstr ""
+"Não precisa de tecla para dar ré em um só: arraste com o botão direito a "
+"partir do próprio veículo e ele recua pela linha que você traçar. Ou segure "
+"a tecla e clique com o botão direito atrás dos seus veículos: eles dão ré "
+"até esse ponto. Segure e arraste com o botão direito para traçar a volta. "
+"Toque duas vezes e eles dão ré sobre os próprios rastros."
+
+#: scripts/core/hotkey_book.gd
+msgctxt "script"
+msgid "VEHICLES: DIRECT FIRE"
+msgstr "VEÍCULOS: TIRO DIRETO"
+
+#: scripts/core/hotkey_book.gd
+msgctxt "script"
+msgid "DIRECT FIRE"
+msgstr "TIRO DIRETO"
+
+#: scripts/core/hotkey_book.gd
+msgctxt "script"
+msgid "tanks selected"
+msgstr "tanques selecionados"
+
+#: scripts/core/hotkey_book.gd
+msgctxt "script"
+msgid ""
+"Your hand on the gun: the turret follows the pointer and a left-click fires "
+"one round there. The right button still drives. Press it again or ESC to "
+"give the gun back to the crew."
+msgstr ""
+"O canhão nas suas mãos: a torre segue o cursor e um clique esquerdo dispara "
+"um tiro ali. O botão direito continua dirigindo. Pressione de novo ou ESC "
+"para devolver o canhão à tripulação."
+
+#: scripts/core/hotkey_book.gd
+msgctxt "script"
+msgid "RIGHT-DRAG A TANK"
+msgstr "ARRASTAR DIREITO EM UM TANQUE"
+
+#: scripts/core/hotkey_book.gd
+msgctxt "script"
+msgid "or any vehicle: it reverses along the line you draw"
+msgstr "ou em qualquer veículo: ele dá ré pela linha que você traçar"
+
+#: scripts/core/hotkeys.gd
+msgctxt "script"
+msgid "KEYPAD ENTER"
+msgstr "TECLADO NUM. ENTER"
+
+#: scripts/core/hotkeys.gd
+msgctxt "script"
+msgid "INSERT"
+msgstr "INSERT"
+
+#: scripts/core/hotkeys.gd
+msgctxt "script"
+msgid "PAGE UP"
+msgstr "PAGE UP"
+
+#: scripts/core/hotkeys.gd
+msgctxt "script"
+msgid "PAGE DOWN"
+msgstr "PAGE DOWN"
+
+#: scripts/core/hotkeys.gd
+msgctxt "script"
+msgid "KEYPAD *"
+msgstr "TECLADO NUM. *"
+
+#: scripts/core/hotkeys.gd
+msgctxt "script"
+msgid "KEYPAD /"
+msgstr "TECLADO NUM. /"
+
+#: scripts/core/hotkeys.gd
+msgctxt "script"
+msgid "KEYPAD -"
+msgstr "TECLADO NUM. -"
+
+#: scripts/core/hotkeys.gd
+msgctxt "script"
+msgid "KEYPAD +"
+msgstr "TECLADO NUM. +"
+
+#: scripts/core/hotkeys.gd
+msgctxt "script"
+msgid "KEYPAD ."
+msgstr "TECLADO NUM. ."
+
+#: scripts/core/net.gd
+msgctxt "script"
+msgid "Your map came out different"
+msgstr "Seu mapa saiu diferente"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "the battle was going"
+msgstr "a batalha ainda estava em andamento"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "this match cannot be saved"
+msgstr "esta partida não pode ser salva"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "SAVED"
+msgstr "SALVO"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "THE BATTLE IS NOT RESPONDING · %d S"
+msgstr "A BATALHA NÃO ESTÁ RESPONDENDO · %d S"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "THE BATTLE IS NOT RESPONDING · %d S · ESC FOR THE MENU"
+msgstr "A BATALHA NÃO ESTÁ RESPONDENDO · %d S · ESC PARA O MENU"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "The host left the match."
+msgstr "O anfitrião saiu da partida."
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "the file could not be written"
+msgstr "não foi possível gravar o arquivo"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "not enough space"
+msgstr "não há espaço suficiente"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "its battle is not there"
+msgstr "a batalha não foi encontrada"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "its battle is still going"
+msgstr "a batalha ainda está em andamento"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "its battle could not be asked"
+msgstr "não foi possível consultar a batalha"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "its battle is gone"
+msgstr "a batalha não existe mais"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "its battle's save came short"
+msgstr "o save da batalha veio incompleto"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "its battle's save is not this match's"
+msgstr "o save da batalha não é desta partida"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "the battle is not responding"
+msgstr "a batalha não está respondendo"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "the window's wounds could not be written"
+msgstr "não foi possível gravar os ferimentos da batalha"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "its map came out different from its battle's"
+msgstr "o mapa dela saiu diferente do mapa da batalha"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "its window's process is gone"
+msgstr "o processo da janela dela não existe mais"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "no window joined in %d s"
+msgstr "nenhuma janela entrou em %d s"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "the window's link to its battle closed before the match came"
+msgstr "a conexão da janela com a batalha caiu antes de a partida chegar"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "the window could not join its battle on port %d"
+msgstr "a janela não conseguiu entrar na batalha pela porta %d"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "the match could not be written (%s)"
+msgstr "não foi possível gravar a partida (%s)"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "the battle's process did not start"
+msgstr "o processo da batalha não iniciou"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "the battle's process ended before it was ready"
+msgstr "o processo da batalha terminou antes de ficar pronto"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "the battle's process was not ready in %d s"
+msgstr "o processo da batalha não ficou pronto em %d s"
+
+#: scripts/core/solo_split.gd
+msgctxt "script"
+msgid "the battle's process gave no port"
+msgstr "o processo da batalha não informou a porta"
+
+#: scripts/core/save_codec.gd
+msgctxt "script"
+msgid ""
+"there is not enough memory left to save it, close other programs and try "
+"again"
+msgstr ""
+"não há memória suficiente para salvar, feche outros programas e tente de "
+"novo"
+
+#: scripts/core/save_codec.gd
+msgctxt "script"
+msgid "this match has grown too big to save"
+msgstr "esta partida ficou grande demais para salvar"
+
+#: scripts/core/save_codec.gd
+msgctxt "script"
+msgid "not a saved game"
+msgstr "não é um jogo salvo"
+
+#: scripts/core/save_codec.gd
+msgctxt "script"
+msgid "header damaged"
+msgstr "cabeçalho danificado"
+
+#: scripts/core/save_codec.gd
+msgctxt "script"
+msgid "header length"
+msgstr "tamanho do cabeçalho inválido"
+
+#: scripts/core/save_codec.gd
+msgctxt "script"
+msgid "header shape"
+msgstr "formato do cabeçalho inválido"
+
+#: scripts/core/save_codec.gd
+msgctxt "script"
+msgid "directory length"
+msgstr "tamanho do índice inválido"
+
+#: scripts/core/save_codec.gd
+msgctxt "script"
+msgid "directory shape"
+msgstr "formato do índice inválido"
+
+#: scripts/core/save_codec.gd
+msgctxt "script"
+msgid "directory entry"
+msgstr "entrada do índice inválida"
+
+#: scripts/core/save_codec.gd
+msgctxt "script"
+msgid "directory entry types"
+msgstr "tipos de entrada do índice inválidos"
+
+#: scripts/core/save_codec.gd
+msgctxt "script"
+msgid "section damaged: %s"
+msgstr "seção danificada: %s"
+
+#: scripts/core/save_codec.gd
+msgctxt "script"
+msgid "section twice: %s"
+msgstr "seção repetida: %s"
+
+#: scripts/core/save_codec.gd
+msgctxt "script"
+msgid "section bounds: %s"
+msgstr "limites da seção inválidos: %s"
+
+#: scripts/core/save_codec.gd
+msgctxt "script"
+msgid "sections overlap: %s"
+msgstr "seções sobrepostas: %s"
+
+#: scripts/core/save_codec.gd
+msgctxt "script"
+msgid "section size: %s"
+msgstr "tamanho da seção inválido: %s"
+
+#: scripts/core/save_codec.gd
+msgctxt "script"
+msgid "compression: %s"
+msgstr "compressão inválida: %s"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "the save's setup has no %s"
+msgstr "falta %s na configuração do save"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "the save's setup is not in shape"
+msgstr "a configuração do save está inválida"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "the save holds no beginning of its war"
+msgstr "o save não contém o início da guerra"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "a side's point is not a point"
+msgstr "um ponto de um dos lados é inválido"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "a side's poses are not a list"
+msgstr "as posições de um dos lados são inválidas"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "a unit's pose is not one"
+msgstr "a posição de uma unidade é inválida"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "a side's goal is not one"
+msgstr "o objetivo de um dos lados é inválido"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "a waypoint is not a place"
+msgstr "um ponto de rota é inválido"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "a side's army is not one"
+msgstr "o exército de um dos lados é inválido"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "this match is saved through its battle"
+msgstr "esta partida é salva pela batalha dela"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "no such save"
+msgstr "esse save não existe"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "made by a newer game"
+msgstr "feito por uma versão mais nova do jogo"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "not a mode this game saves"
+msgstr "este modo não pode ser salvo"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "a part of the save is missing"
+msgstr "falta uma parte do save"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "the save's parts are not in shape"
+msgstr "as partes do save estão inválidas"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "its setup is not in shape"
+msgstr "a configuração dele está inválida"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "its setup has no %s"
+msgstr "falta %s na configuração dele"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "its mode is not in shape"
+msgstr "o modo dele está inválido"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "its mode is not the one it names"
+msgstr "o modo dele não é o que ele indica"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "it holds no beginning of its war"
+msgstr "ele não contém o início da guerra"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "this mode is not in the demo"
+msgstr "este modo não está na demo"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "this map is not in the demo"
+msgstr "este mapa não está na demo"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "this map size is not in the demo"
+msgstr "este tamanho de mapa não está na demo"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "this match is not in the demo"
+msgstr "esta partida não está na demo"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "this general is not in the demo"
+msgstr "este general não está na demo"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "a load is already on its way"
+msgstr "um carregamento já está em andamento"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "saved games are not on"
+msgstr "os jogos salvos estão desativados"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "not in an online game"
+msgstr "indisponível em partida online"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "an earlier build saved this skirmish without its bases"
+msgstr "uma versão anterior salvou esta escaramuça sem as bases"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "unreadable"
+msgstr "ilegível"
+
+#: scripts/core/save_game.gd
+msgctxt "script"
+msgid "loading the saved battle ..."
+msgstr "carregando a batalha salva ..."
+
+#: scripts/core/save_store.gd
+msgctxt "script"
+msgid "cannot open (%d)"
+msgstr "não foi possível abrir (%d)"
+
+#: scripts/core/save_store.gd
+msgctxt "script"
+msgid "too big"
+msgstr "grande demais"
+
+#: scripts/core/save_store.gd
+msgctxt "script"
+msgid "short read"
+msgstr "leitura incompleta"
+
+#: scripts/core/save_store.gd
+msgctxt "script"
+msgid "nothing to write"
+msgstr "nada para gravar"
+
+#: scripts/core/save_store.gd
+msgctxt "script"
+msgid "cannot make the folder"
+msgstr "não foi possível criar a pasta"
+
+#: scripts/core/save_store.gd
+msgctxt "script"
+msgid "another game is writing this save"
+msgstr "outro jogo está gravando este save"
+
+#: scripts/core/save_store.gd
+msgctxt "script"
+msgid "cannot write (%d)"
+msgstr "não foi possível gravar (%d)"
+
+#: scripts/core/save_store.gd
+msgctxt "script"
+msgid "write failed (%d)"
+msgstr "a gravação falhou (%d)"
+
+#: scripts/core/save_store.gd
+msgctxt "script"
+msgid "read back differs"
+msgstr "a releitura não confere"
+
+#: scripts/core/save_store.gd
+msgctxt "script"
+msgid "could not publish"
+msgstr "não foi possível concluir o save"
+
+#: scripts/core/save_store.gd
+msgctxt "script"
+msgid "the written save did not read back"
+msgstr "não foi possível reler o save gravado"
+
+#: scripts/core/save_store.gd
+msgctxt "script"
+msgid "the written save did not read back, try once more"
+msgstr "não foi possível reler o save gravado, tente de novo"
+
+#: scripts/core/save_store.gd
+msgctxt "script"
+msgid "the damaged copy could not be set aside"
+msgstr "não foi possível separar a cópia danificada"
+
+#: scripts/core/save_store.gd
+msgctxt "script"
+msgid "no readable generation"
+msgstr "nenhuma cópia legível"
+
+#: scripts/core/save_store.gd
+msgctxt "script"
+msgid "generation taken"
+msgstr "essa cópia já existe"
+
+#: scripts/core/save_store.gd
+msgctxt "script"
+msgid "cannot delete"
+msgstr "não foi possível excluir"
+
+#: scripts/core/save_session.gd
+msgctxt "script"
+msgid "Skirmish RTS"
+msgstr "Escaramuça RTS"
+
+#: scripts/core/save_session.gd
+msgctxt "script"
+msgid "Sandbox"
+msgstr "Sandbox"
+
+#: scripts/core/save_session.gd
+msgctxt "script"
+msgid "Frontlines"
+msgstr "Linhas de Frente"
+
+#: scripts/core/clip_recorder.gd
+msgctxt "script"
+msgid "RECORDING CALLED OFF"
+msgstr "GRAVAÇÃO CANCELADA"
+
+#: scripts/core/lobby_friend.gd
+msgctxt "script"
+msgid "ADD FRIEND"
+msgstr "ADICIONAR AMIGO"
+
+#: scripts/core/lobby_friend.gd
+msgctxt "script"
+msgid "ACCEPT REQUEST"
+msgstr "ACEITAR PEDIDO"
+
+#: scripts/core/lobby_friend.gd
+msgctxt "script"
+msgid "REQUEST SENT"
+msgstr "PEDIDO ENVIADO"
+
+#: scripts/core/lobby_friend.gd
+msgctxt "script"
+msgid "The Steam Overlay is off. Turn it on in Steam to add friends."
+msgstr ""
+"O painel da Steam (overlay) está desativado. Ative-o na Steam para adicionar"
+" amigos."
+
+#: scripts/core/lobby_host.gd
+msgctxt "script"
+msgid "%s left the lobby."
+msgstr "%s saiu da sala."
+
+#: scripts/core/lobby_host.gd
+msgctxt "script"
+msgid "%s left the lobby. %s"
+msgstr "%s saiu da sala. %s"
+
+#: scripts/logistics/campaign_war.gd
+msgctxt "script"
+msgid "The bots on your side fight on."
+msgstr "Os bots do seu lado continuam lutando."
+
+#: scripts/logistics/front_morale.gd
+msgctxt "script"
+msgid ""
+"Their railhead cannot be blown up. Drive everyone out and hold it for %s."
+msgstr ""
+"O terminal ferroviário deles não pode ser explodido. Expulse todos e "
+"mantenha-o por %s."
+
+#: scripts/logistics/front_drive_in.gd
+msgctxt "script"
+msgid "%d VEHICLES"
+msgstr "%d VEÍCULOS"
+
+#: scripts/logistics/general_roster.gd
+msgctxt "script"
+msgid ""
+"Plans every match anew: gathers before he attacks, comes round the side, "
+"raids your bases and guards his flags."
+msgstr ""
+"Planeja cada partida do zero: reúne forças antes de atacar, vem pelo flanco,"
+" ataca suas bases e protege as bandeiras dele."
+
+#: scripts/logistics/outpost.gd
+msgctxt "script"
+msgid "%d/%d CRATES"
+msgstr "%d/%d CAIXAS"
+
+#: scripts/logistics/outpost_link.gd
+msgctxt "script"
+msgid "LINKED"
+msgstr "CONECTADO"
+
+#: scripts/logistics/outpost_link.gd
+msgctxt "script"
+msgid "TRENCH %d%%"
+msgstr "TRINCHEIRA %d%%"
+
+#: scripts/logistics/outpost_link.gd
+msgctxt "script"
+msgid "NO ROOM FOR ITS TRENCH"
+msgstr "SEM ESPAÇO PARA A TRINCHEIRA"
+
+#: scripts/logistics/outpost_link.gd
+msgctxt "script"
+msgid "NO WAY OUT OF THE FOB"
+msgstr "SEM SAÍDA DA FOB"
+
+#: scripts/logistics/outpost_block.gd
+msgctxt "script"
+msgid "BLOCK UP"
+msgstr "BLOQUEIO PRONTO"
+
+#: scripts/logistics/outpost_block.gd
+msgctxt "script"
+msgid "BLOCK BEING LAID"
+msgstr "BLOQUEIO EM MONTAGEM"
+
+#: scripts/logistics/outpost_block.gd
+msgctxt "script"
+msgid "BLOCK BLOWN OPEN"
+msgstr "BLOQUEIO ROMPIDO"
+
+#: scripts/logistics/outpost_medics.gd
+msgctxt "script"
+msgid "%d MEDEVACS"
+msgstr "%d SOCORRISTAS"
+
+#: scripts/logistics/outpost_medics.gd
+msgctxt "script"
+msgid "MEDEVACS COMING"
+msgstr "SOCORRISTAS A CAMINHO"
+
+#: scripts/logistics/outpost_medics.gd
+msgctxt "script"
+msgid "NO MEDEVACS"
+msgstr "SEM SOCORRISTAS"
+
+#: scripts/logistics/outpost_runners.gd
+msgctxt "script"
+msgid "%d/%d RUNNERS"
+msgstr "%d/%d MENSAGEIROS"
+
+#: scripts/logistics/outpost_runners.gd
+msgctxt "script"
+msgid "NO RUNNERS"
+msgstr "SEM MENSAGEIROS"
+
+#: scripts/logistics/outpost_runners.gd
+msgctxt "script"
+msgid "RUNNER COMING"
+msgstr "MENSAGEIRO A CAMINHO"
+
+#: scripts/logistics/outpost_shelter.gd
+msgctxt "script"
+msgid "NO DUGOUT"
+msgstr "SEM ABRIGO"
+
+#: scripts/logistics/outpost_shelter.gd
+msgctxt "script"
+msgid "DUGOUT %d IN"
+msgstr "ABRIGO: %d DENTRO"
+
+#: scripts/logistics/outpost_shelter.gd
+msgctxt "script"
+msgid "DUGOUT BEING DUG"
+msgstr "ABRIGO EM ESCAVAÇÃO"
+
+#: scripts/logistics/quarters_room.gd
+msgctxt "script"
+msgid "NO WALL THERE"
+msgstr "NÃO HÁ PAREDE AÍ"
+
+#: scripts/logistics/quarters_room.gd
+msgctxt "script"
+msgid "ANOTHER ROOM IS THERE"
+msgstr "JÁ HÁ OUTRA SALA AÍ"
+
+#: scripts/logistics/quarters_room.gd
+msgctxt "script"
+msgid "NO EARTH FOR A ROOM"
+msgstr "SEM TERRA PARA UMA SALA"
+
+#: scripts/logistics/quarters_room.gd
+msgctxt "script"
+msgid "NO ROOM FOR IT HERE"
+msgstr "SEM ESPAÇO AQUI"
+
+#: scripts/logistics/tunnel_quarters.gd
+msgctxt "script"
+msgid "NO WAY OUT"
+msgstr "SEM SAÍDA"
+
+#: scripts/logistics/tunnel_quarters.gd
+msgctxt "script"
+msgid "TUNNEL FULL"
+msgstr "TÚNEL LOTADO"
+
+#: scripts/logistics/squad_cards.gd
+msgctxt "script"
+msgid "3 MEN · TRACKED SHIELD · RIFLES"
+msgstr "3 HOMENS · ESCUDO SOBRE ESTEIRAS · FUZIS"
+
+#: scripts/logistics/supply_net.gd
+msgctxt "script"
+msgid "ENTRANCE BLOCKED"
+msgstr "ENTRADA BLOQUEADA"
+
+#: scripts/logistics/supply_net.gd
+msgctxt "script"
+msgid "ON A FACILITY"
+msgstr "SOBRE UMA INSTALAÇÃO"
+
+#: scripts/logistics/supply_net.gd
+msgctxt "script"
+msgid "BLOCKS THE DEPOT"
+msgstr "BLOQUEIA O DEPÓSITO"
+
+#: scripts/logistics/supply_net.gd
+msgctxt "script"
+msgid "NOT ON HIGH GROUND"
+msgstr "TERRENO ELEVADO DEMAIS"
+
+#: scripts/logistics/supply_net.gd
+msgctxt "script"
+msgid "ON A BUNKER"
+msgstr "SOBRE UM BUNKER"
+
+#: scripts/logistics/supply_net.gd
+msgctxt "script"
+msgid "ON AN OUTPOST"
+msgstr "SOBRE UM POSTO AVANÇADO"
+
+#: scripts/logistics/supply_net.gd
+msgctxt "script"
+msgid "ONE LORRY A BASE"
+msgstr "UM CAMINHÃO POR BASE"
+
+#: scripts/logistics/supply_net.gd
+msgctxt "script"
+msgid "NOT IN FRONTLINES"
+msgstr "NÃO EM LINHAS DE FRENTE"
+
+#: scripts/logistics/supply_net.gd
+msgctxt "script"
+msgid "NO ROAD TO THIS BASE"
+msgstr "SEM ESTRADA ATÉ ESTA BASE"
+
+#: scripts/logistics/supply_net.gd
+msgctxt "script"
+msgid "BASE HAS ITS LORRY"
+msgstr "BASE JÁ TEM CAMINHÃO"
+
+#: scripts/logistics/supply_net.gd
+msgctxt "script"
+msgid "BASE HAS ITS AMMO TRUCK"
+msgstr "BASE JÁ TEM CAM. DE MUNIÇÃO"
+
+#: scripts/logistics/supply_net.gd
+msgctxt "script"
+msgid "NOT CALLED IN"
+msgstr "SUA FACÇÃO NÃO TEM"
+
+#: scripts/logistics/supply_net.gd
+msgctxt "script"
+msgid "RADAR ON THE MOVE"
+msgstr "RADAR EM MOVIMENTO"
+
+#: scripts/logistics/supply_net.gd
+msgctxt "script"
+msgid "RADAR SETTING UP  %d%%"
+msgstr "RADAR EM MONTAGEM  %d%%"
+
+#: scripts/logistics/supply_net.gd
+msgctxt "script"
+msgid "%d ON THE WAY ALREADY"
+msgstr "%d JÁ A CAMINHO"
+
+#: scripts/logistics/supply_net.gd
+msgctxt "script"
+msgid "NO MEN  %d:%02d"
+msgstr "SEM HOMENS  %d:%02d"
+
+#: scripts/logistics/supply_net.gd
+msgctxt "script"
+msgid "AGAINST THE CLIFF"
+msgstr "JUNTO AO PENHASCO"
+
+#: scripts/logistics/supply_net.gd
+msgctxt "script"
+msgid "BASE LIMIT %d OF %d"
+msgstr "LIMITE DE BASES: %d DE %d"
+
+#: scripts/logistics/supply_net.gd
+msgctxt "script"
+msgid "BLOCKS THE WAY UP"
+msgstr "BLOQUEIA A SUBIDA"
+
+#: scripts/logistics/supply_net.gd
+msgctxt "script"
+msgid "NO MEN NEAR"
+msgstr "NINGUÉM POR PERTO"
+
+#: scripts/logistics/supply_net.gd
+msgctxt "script"
+msgid "NO ROAD UP HERE"
+msgstr "SEM ESTRADA ATÉ AQUI"
+
+#: scripts/logistics/supply_net.gd
+msgctxt "script"
+msgid "NO ROAD UP THIS HILL"
+msgstr "SEM ESTRADA NESTA COLINA"
+
+#: scripts/logistics/supply_net.gd
+msgctxt "script"
+msgid "NOT YOUR BASE"
+msgstr "NÃO É SUA BASE"
+
+#: scripts/logistics/supply_net.gd
+msgctxt "script"
+msgid "ON THE RUINS"
+msgstr "SOBRE AS RUÍNAS"
+
+#: scripts/logistics/supply_net.gd
+msgctxt "script"
+msgid "TOO NEAR THE CLIFF EDGE"
+msgstr "PERTO DEMAIS DO PENHASCO"
+
+#: scripts/logistics/supply_net.gd
+msgctxt "script"
+msgid "UNITS -%d%%"
+msgstr "UNIDADES -%d%%"
+
+#: scripts/mission/editor/mission_card_edit.gd
+msgctxt "script"
+msgid "(GO IN; UNARMED PULL BACK)"
+msgstr "(ENTRAR; DESARMADOS RECUAM)"
+
+#: scripts/mission/editor/mission_card_edit.gd
+msgctxt "script"
+msgid "(THEIR OWN CHOICE)"
+msgstr "(ELES ESCOLHEM)"
+
+#: scripts/mission/editor/mission_card_edit.gd
+msgctxt "script"
+msgid "TIED TO IT"
+msgstr "LIGADO A ISTO"
+
+#: scripts/mission/editor/mission_card_edit.gd
+msgctxt "script"
+msgid "WHO RIDES"
+msgstr "QUEM EMBARCA"
+
+#: scripts/mission/tasks/mission_library.gd
+msgctxt "script"
+msgid "AT THE PLACE"
+msgstr "NO LOCAL"
+
+#: scripts/mission/tasks/mission_library.gd
+msgctxt "script"
+msgid "SHORT OF IT"
+msgstr "ANTES DO LOCAL"
+
+#: scripts/mission/tasks/mission_library.gd
+msgctxt "script"
+msgid "WHEN FIRED ON"
+msgstr "AO SER ATACADO"
+
+#: scripts/mission/tasks/mission_library.gd
+msgctxt "script"
+msgid "GO IN WITH THEM"
+msgstr "ENTRAR COM ELES"
+
+#: scripts/mission/tasks/mission_library.gd
+msgctxt "script"
+msgid "COVER THEM"
+msgstr "DAR COBERTURA"
+
+#: scripts/mission/tasks/mission_library.gd
+msgctxt "script"
+msgid "PULL BACK"
+msgstr "RECUAR"
+
+#: scripts/mission/tasks/mission_library.gd
+msgctxt "script"
+msgid "get out"
+msgstr "desembarcar"
+
+#: scripts/mission/tasks/mission_library.gd
+msgctxt "script"
+msgid "the carriers then"
+msgstr "depois, os transportes"
+
+#: scripts/ui/front_line_bar.gd
+msgctxt "script"
+msgid "THEIR RAILHEAD CANNOT FALL IN THE FIRST %d MINUTES"
+msgstr "O TERMINAL DELES NÃO PODE CAIR NOS PRIMEIROS %d MINUTOS"
+
+#: scripts/ui/front_line_bar.gd
+msgctxt "script"
+msgid "DRIVE EVERYONE OUT OF THEIR RAILHEAD"
+msgstr "EXPULSE TODOS DO TERMINAL DELES"
+
+#: scripts/ui/front_line_bar.gd
+msgctxt "script"
+msgid "HOLD THEIR RAILHEAD WITH %d SOLDIERS ON FOOT"
+msgstr "MANTENHA %d SOLDADOS A PÉ NO TERMINAL DELES"
+
+#: scripts/ui/front_line_bar.gd
+msgctxt "script"
+msgid "THEIR RAILHEAD FALLS ONCE EVERYONE IS OUT OF IT"
+msgstr "O TERMINAL DELES CAI QUANDO TODOS SAÍREM"
+
+#: scripts/ui/front_line_bar.gd
+msgctxt "script"
+msgid "THEIR RAILHEAD FALLS WITH %d SOLDIERS IN IT"
+msgstr "O TERMINAL DELES CAI COM %d SOLDADOS NELE"
+
+#: scripts/ui/hover_plate.gd
+msgctxt "script"
+msgid ", NEEDS A SOLDIER"
+msgstr ", PRECISA DE UM SOLDADO"
+
+#: scripts/ui/hover_plate.gd
+msgctxt "script"
+msgid "%s, NEEDS A SOLDIER"
+msgstr "%s, PRECISA DE UM SOLDADO"
+
+#: scripts/ui/lobby_page.gd
+msgctxt "script"
+msgid "host away"
+msgstr "anfitrião ausente"
+
+#: scripts/ui/pause_menu.gd
+msgctxt "script"
+msgid "SAVE GAME"
+msgstr "SALVAR JOGO"
+
+#: scripts/ui/pause_menu.gd
+msgctxt "script"
+msgid "LOAD GAME"
+msgstr "CARREGAR JOGO"
+
+#: scripts/ui/pause_menu.gd
+msgctxt "script"
+msgid "this battle is over: it cannot be saved now"
+msgstr "esta batalha acabou: não pode mais ser salva"
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "Save game"
+msgstr "Salvar jogo"
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "Saved games"
+msgstr "Jogos salvos"
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "SAVED GAME"
+msgstr "JOGO SALVO"
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "Or save over"
+msgstr "Ou salvar por cima de"
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "SAVE OVER"
+msgstr "SOBRESCREVER"
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "SAVE AS A NEW SAVE"
+msgstr "SALVAR COMO NOVO SAVE"
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "RECOVER PREVIOUS SAVE"
+msgstr "RECUPERAR SAVE ANTERIOR"
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "SAVE AND LOAD"
+msgstr "SALVAR E CARREGAR"
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "LOAD WITHOUT SAVING"
+msgstr "CARREGAR SEM SALVAR"
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "a name for this save (or leave it, and the mode names it)"
+msgstr "um nome para este save (ou deixe em branco para usar o nome do modo)"
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid ""
+"Nothing saved yet. Give this battle a name, or leave it blank, and save it."
+msgstr ""
+"Nada salvo ainda. Dê um nome a esta batalha, ou deixe em branco, e salve."
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid ""
+"Nothing saved yet. Press ESC in a Skirmish, Sandbox, Frontlines or Defend "
+"battle and choose SAVE GAME."
+msgstr ""
+"Nada salvo ainda. Pressione ESC em uma batalha de Escaramuça, Sandbox, "
+"Linhas de Frente ou Defender e escolha SALVAR JOGO."
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "Save this battle as a new save, or choose one below to save over it."
+msgstr ""
+"Salve esta batalha como um novo save, ou escolha um abaixo para "
+"sobrescrever."
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid ""
+"Choose a save, then LOAD. The battle opens paused, exactly where it was "
+"saved."
+msgstr ""
+"Escolha um save e depois CARREGAR. A batalha abre pausada, exatamente onde "
+"foi salva."
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "The newest %d of %d are shown."
+msgstr "Mostrando os %d mais recentes de %d."
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "DAMAGED · CANNOT BE OPENED"
+msgstr "DANIFICADO · NÃO PODE SER ABERTO"
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "MADE BY A NEWER VERSION"
+msgstr "FEITO POR UMA VERSÃO MAIS NOVA"
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "NEWEST DAMAGED"
+msgstr "ÚLTIMO DANIFICADO"
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "TODAY %s"
+msgstr "HOJE %s"
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "YESTERDAY %s"
+msgstr "ONTEM %s"
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "played %s"
+msgstr "tempo jogado: %s"
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "its newest copy is damaged; the one before it can be brought back"
+msgstr "a cópia mais recente está danificada; a anterior pode ser recuperada"
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "damaged: no copy of it can be read"
+msgstr "danificado: nenhuma cópia pode ser lida"
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "made by a newer version of the game"
+msgstr "feito por uma versão mais nova do jogo"
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "PRESS AGAIN TO SAVE OVER"
+msgstr "CONFIRMAR SOBRESCRITA"
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "Save over %s (%s)? What it holds now is replaced by this battle."
+msgstr ""
+"Sobrescrever %s (%s)? O conteúdo atual será substituído por esta batalha."
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "PRESS AGAIN TO DELETE"
+msgstr "CONFIRMAR EXCLUSÃO"
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "PRESS AGAIN TO RECOVER"
+msgstr "CONFIRMAR RECUPERAÇÃO"
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "SAVING ..."
+msgstr "SALVANDO ..."
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "NOT SAVED: %s."
+msgstr "NÃO SALVO: %s."
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "SAVED · %s"
+msgstr "SALVO · %s"
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "SAVING ... %d S · %s"
+msgstr "SALVANDO ... %d S · %s"
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "IT IS STILL SAVING · YOU CAN GO BACK"
+msgstr "AINDA SALVANDO · VOCÊ PODE VOLTAR"
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "A LONG BATTLE TAKES LONGER, IT IS STILL SAVING"
+msgstr "BATALHAS LONGAS DEMORAM MAIS, AINDA SALVANDO"
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid ""
+"Leave this battle for the save? What has happened since it was last saved is"
+" lost unless it is saved now."
+msgstr ""
+"Sair desta batalha para abrir o save? O que aconteceu desde o último save "
+"será perdido se você não salvar agora."
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "SAVING THIS BATTLE FIRST ..."
+msgstr "SALVANDO ESTA BATALHA PRIMEIRO ..."
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "Before loading"
+msgstr "Antes de carregar"
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "THIS BATTLE COULD NOT BE SAVED, SO NOTHING WAS LOADED: %s."
+msgstr "NÃO FOI POSSÍVEL SALVAR ESTA BATALHA, ENTÃO NADA FOI CARREGADO: %s."
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "THIS SAVE CANNOT BE LOADED: %s."
+msgstr "NÃO É POSSÍVEL CARREGAR ESTE SAVE: %s."
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "Delete %s (%s)? It cannot be brought back."
+msgstr "Excluir %s (%s)? Não será possível recuperar."
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "NOT DELETED: %s."
+msgstr "NÃO EXCLUÍDO: %s."
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "DELETED."
+msgstr "EXCLUÍDO."
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid ""
+"Bring back the copy of %s saved before the damaged one? The damaged copy is "
+"set aside."
+msgstr ""
+"Recuperar a cópia de %s salva antes da danificada? A cópia danificada será "
+"separada."
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "NOT RECOVERED: %s."
+msgstr "NÃO RECUPERADO: %s."
+
+#: scripts/ui/saved_games_page.gd
+msgctxt "script"
+msgid "RECOVERED."
+msgstr "RECUPERADO."
+
+#: scripts/ui/seats_page.gd
+msgctxt "script"
+msgid "Bots play every seat. Its big speed update comes later."
+msgstr ""
+"Bots jogam em todas as vagas. A grande atualização de velocidade vem depois."
+
+#: scripts/ui/ui_guide_words.gd
+msgctxt "script"
+msgid "from it: it reverses along the line you draw"
+msgstr "a partir dele: ele dá ré pela linha que você traçar"
+
+#: scripts/ui/ui_guide_words.gd
+msgctxt "script"
+msgid ""
+"A barracks dug into the tunnel wall. Squads train here four times slower and"
+" come out underground."
+msgstr ""
+"Um quartel escavado na parede do túnel. Os esquadrões treinam aqui quatro "
+"vezes mais devagar e saem no subsolo."
+
+#: scripts/ui/ui_guide_words.gd
+msgctxt "script"
+msgid "from a vehicle of yours: it reverses along the line you draw"
+msgstr "a partir de um veículo seu: ele dá ré pela linha que você traçar"
+
+#: scripts/ui/wiki/wiki_page.gd
+msgctxt "script"
+msgid "In the works"
+msgstr "Em produção"
+
+#: scripts/vehicles/hull_aim.gd
+msgctxt "script"
+msgid "NO GUNNER"
+msgstr "SEM ARTILHEIRO"
+
+#: scripts/vehicles/hull_aim.gd
+msgctxt "script"
+msgid "TOO HIGH"
+msgstr "ALTO DEMAIS"
+
+#: scripts/vehicles/hull_aim.gd
+msgctxt "script"
+msgid "TOO LOW"
+msgstr "BAIXO DEMAIS"
+
+#: scripts/vehicles/hull_aim.gd
+msgctxt "script"
+msgid "NOT ON TARGET"
+msgstr "AINDA FORA DO ALVO"
+
+#: scripts/vehicles/way_pace.gd
+msgctxt "script"
+msgid "NO WAY THROUGH"
+msgstr "SEM PASSAGEM"
+
+#: scripts/vehicles/way_pace.gd
+msgctxt "script"
+msgid "WATER IN THE WAY"
+msgstr "ÁGUA NO CAMINHO"
+
+#: scripts/vehicles/way_pace.gd
+msgctxt "script"
+msgid "VEHICLE IN THE WAY"
+msgstr "VEÍCULO NO CAMINHO"
+
+#: scripts/weapons/scout_drone.gd
+msgctxt "script"
+msgid "DRONE READY"
+msgstr "DRONE PRONTO"
+
+#: scripts/weapons/scout_drone.gd
+msgctxt "script"
+msgid "DRONE COMING HOME"
+msgstr "DRONE VOLTANDO"
+
+#: scripts/weapons/scout_drone.gd
+msgctxt "script"
+msgid "DRONE UP %d:%02d"
+msgstr "DRONE NO AR %d:%02d"
+
+#: scripts/world/infantry_city.gd
+msgctxt "script"
+msgid "by the sea"
+msgstr "à beira-mar"
+
+#: scripts/world/infantry_city.gd
+msgctxt "script"
+msgid "walled by cliffs"
+msgstr "cercado por penhascos"
+
+#: scripts/world/infantry_city.gd
+msgctxt "script"
+msgid " · by the sea"
+msgstr " · à beira-mar"
+
+#: scripts/world/infantry_city.gd
+msgctxt "script"
+msgid " · walled by cliffs"
+msgstr " · cercado por penhascos"
+
+#: scripts/world/infantry_city.gd
+msgctxt "script"
+msgid ", the sea all round it"
+msgstr ", cercado pelo mar"
+
+#: scripts/world/infantry_city.gd
+msgctxt "script"
+msgid ", cliffs all round it"
+msgstr ", cercado por penhascos"
+
+#: scripts/world/infantry_city.gd
+msgctxt "script"
+msgid "CENTRAL MALL"
+msgstr "SHOPPING CENTRAL"
+
+#: scripts/world/infantry_city.gd
+msgctxt "script"
+msgid "NORTH MALL"
+msgstr "SHOPPING NORTE"
+
+#: scripts/world/infantry_city.gd
+msgctxt "script"
+msgid "SOUTH MALL"
+msgstr "SHOPPING SUL"
+
+#: scripts/world/infantry_city.gd
+msgctxt "script"
+msgid "EAST WORKS"
+msgstr "FÁBRICA LESTE"
+
+#: scripts/world/infantry_city.gd
+msgctxt "script"
+msgid "WEST WORKS"
+msgstr "FÁBRICA OESTE"
+
+#: scripts/world/infantry_city.gd
+msgctxt "script"
+msgid "NORTH TOWN"
+msgstr "CIDADE NORTE"
+
+#: scripts/world/infantry_city.gd
+msgctxt "script"
+msgid "SOUTH TOWN"
+msgstr "CIDADE SUL"
+
+#: scripts/ui/tester_menu.gd
+msgctxt "script"
+msgid ""
+"click a unit to add one      right-click takes one away      shift for five"
+"      ctrl for 25      ENTER play      ESC back      its big speed update "
+"comes later"
+msgstr ""
+"clique em uma unidade para adicionar      botão direito remove uma      "
+"shift para cinco      ctrl para 25      ENTER jogar      ESC voltar      a "
+"grande atualização de velocidade dele vem depois"
+
+#: scripts/world/infantry_city.gd
+msgctxt "script"
+msgid "infantry city"
+msgstr "cidade de infantaria"
+
+#: scripts/ui/stats_sheet.gd
+msgctxt "script"
+msgid "Crouched %d%% at %d, %d%% at %d, %d%% at %d m"
+msgstr "Agachado %d%% a %d, %d%% a %d, %d%% a %d m"
+
+#: scripts/mission/editor/mission_editor.gd
+msgctxt "script"
+msgid "TRAPS"
+msgstr "ARMADILHAS"
+
+#: scripts/mission/editor/mission_editor.gd
+msgctxt "script"
+msgid "NEST"
+msgstr "NINHO DE METRALHADORA"
+
+#: scripts/modes/three_sides.gd
+msgctxt "script"
+msgid "LOST YOUR LAST BASE"
+msgstr "PERDEU SUA ÚLTIMA BASE"
+
+#: scripts/modes/three_sides.gd
+msgctxt "script"
+msgid "LOST ITS LAST BASE"
+msgstr "PERDEU A ÚLTIMA BASE"
+
+#: scripts/modes/three_sides.gd
+msgctxt "script"
+msgid "LOST THEIR LAST BASE"
+msgstr "PERDERAM A ÚLTIMA BASE"
+
+#: scripts/modes/three_sides.gd
+msgctxt "script"
+msgid "NO INFANTRY LEFT AND NO BASE"
+msgstr "SEM INFANTARIA E SEM BASE"
+
+#: scripts/world/city_gen.gd
+msgctxt "script"
+msgid "a river"
+msgstr "um rio"
+
+#: scripts/world/city_gen.gd
+msgctxt "script"
+msgid "two rivers"
+msgstr "dois rios"
+
+#: scripts/world/city_gen.gd
+msgctxt "script"
+msgid "a few parks"
+msgstr "alguns parques"
+
+#: scripts/world/city_gen.gd
+msgctxt "script"
+msgid "parks"
+msgstr "parques"
+
+#: scripts/world/city_gen.gd
+msgctxt "script"
+msgid "parks everywhere"
+msgstr "parques por toda parte"
+
+#: scripts/world/city_gen.gd
+msgctxt "script"
+msgid "works on its flanks"
+msgstr "indústrias nos flancos"
+
+#: scripts/world/city_gen.gd
+msgctxt "script"
+msgid "big works on its flanks"
+msgstr "grandes indústrias nos flancos"
+
+#: scripts/world/city_gen.gd
+msgctxt "script"
+msgid "few houses round it"
+msgstr "poucas casas ao redor"
+
+#: scripts/world/city_gen.gd
+msgctxt "script"
+msgid "houses round it"
+msgstr "casas ao redor"
+
+#: scripts/world/city_gen.gd
+msgctxt "script"
+msgid "old towns all round it"
+msgstr "bairros antigos ao redor"

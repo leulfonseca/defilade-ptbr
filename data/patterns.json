@@ -887,5 +887,95 @@
         "AB  THE FARM"
       ]
     }
+  },
+  {
+    "id": "save_date",
+    "regex": "^(\\d{1,2}) (JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC) (\\d{2}:\\d{2})$",
+    "replace_pt_BR": "$1 $T2 $3",
+    "tests": {
+      "match": [
+        {
+          "in": "27 DEC 12:30",
+          "pt_BR": "27 DEZ 12:30"
+        }
+      ],
+      "no_match": [
+        "27 DEC",
+        "DEC 12:30"
+      ]
+    },
+    "contains": ":"
+  },
+  {
+    "id": "map_distance",
+    "regex": "^(\\d+(?:\\.\\d+)? (?:km|KM|m|M))$",
+    "replace_pt_BR": "$1",
+    "tests": {
+      "match": [
+        {
+          "in": "1.2 KM",
+          "pt_BR": "1.2 KM"
+        },
+        {
+          "in": "560 m",
+          "pt_BR": "560 m"
+        }
+      ],
+      "no_match": [
+        "1.2 KM AWAY",
+        "KM"
+      ]
+    }
+  },
+  {
+    "id": "mission_work_ours",
+    "regex": "^OUR (TRENCH|COMMS|PIT|WIRE|MINES|TRAPS|NEST|SANDBAGS)$",
+    "replace_pt_BR": "$T1 (NÓS)",
+    "tests": {
+      "match": [
+        {
+          "in": "OUR TRENCH"
+        }
+      ],
+      "no_match": [
+        "OUR RAILHEAD",
+        "THEIR TRENCH"
+      ]
+    },
+    "key": "OUR"
+  },
+  {
+    "id": "mission_work_theirs",
+    "regex": "^THEIR (TRENCH|COMMS|PIT|WIRE|MINES|TRAPS|NEST|SANDBAGS)$",
+    "replace_pt_BR": "$T1 (ELES)",
+    "tests": {
+      "match": [
+        {
+          "in": "THEIR MINES"
+        }
+      ],
+      "no_match": [
+        "THEIR RAILHEAD",
+        "OUR MINES"
+      ]
+    },
+    "key": "THEIR"
+  },
+  {
+    "id": "map_size_metres",
+    "regex": "^(SMALLEST|SMALL|MEDIUM|LARGE|EXTRA LARGE|HUGE)(  \\d+ M)$",
+    "replace_pt_BR": "$T1$2",
+    "tests": {
+      "match": [
+        {
+          "in": "MEDIUM  560 M"
+        }
+      ],
+      "no_match": [
+        "MEDIUM",
+        "TOWN  560 M"
+      ]
+    },
+    "contains": "  "
   }
 ]
